@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/ListeningTest.unity
-    guid: 9c2dc5d358c12f74fac2ca20d7666acd
+    path: Assets/Scenes/Game.unity
+    guid: 4e17bbc65a5a2454c908caaff4c5534b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

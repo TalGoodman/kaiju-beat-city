@@ -1,0 +1,188 @@
+.screen {
+    flex-grow: 1;
+    color: rgb(240, 236, 255);
+}
+
+.play {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 40px;
+    justify-content: space-between;
+}
+
+.top {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.corner {
+    width: 420px;
+}
+
+.corner--right {
+    align-items: flex-end;
+}
+
+.small {
+    font-size: 24px;
+    color: rgb(200, 192, 236);
+}
+
+.goal {
+    font-size: 28px;
+    -unity-text-align: upper-center;
+}
+
+.score {
+    font-size: 52px;
+    -unity-font-style: bold;
+}
+
+.health-track {
+    height: 26px;
+    margin-top: 6px;
+    background-color: rgba(16, 12, 40, 0.75);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background-color: rgb(255, 61, 139);
+}
+
+.bottom {
+    align-items: center;
+}
+
+.combo {
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(16, 12, 40);
+    font-size: 40px;
+    height: 52px;
+    -unity-font-style: bold;
+    color: rgb(46, 230, 214);
+}
+
+.judge {
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(16, 12, 40);
+    font-size: 44px;
+    height: 58px;
+    -unity-font-style: bold;
+}
+
+.beat-track {
+    width: 620px;
+    height: 44px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 12, 40, 0.75);
+    border-radius: 22px;
+}
+
+.beat-target {
+    width: 44px;
+    height: 44px;
+    border-width: 5px;
+    border-color: rgb(255, 184, 48);
+    border-radius: 22px;
+}
+
+.beat-marker {
+    position: absolute;
+    top: 6px;
+    width: 10px;
+    height: 32px;
+    border-radius: 5px;
+    background-color: rgb(46, 230, 214);
+}
+
+.beat-marker--left {
+    left: 0;
+    translate: -50% 0;
+}
+
+.beat-marker--right {
+    right: 0;
+    translate: 50% 0;
+}
+
+.hurt-edge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 26px;
+    border-color: rgb(255, 61, 92);
+    opacity: 0;
+}
+
+.center {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding-bottom: 160px;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel {
+    width: 1040px;
+    padding: 40px 48px;
+    align-items: center;
+    background-color: rgba(16, 12, 40, 0.88);
+    border-radius: 24px;
+}
+
+.panel--clear {
+    background-color: rgba(16, 12, 40, 0);
+}
+
+.heading {
+    font-size: 76px;
+    -unity-font-style: bold;
+}
+
+.message {
+    font-size: 34px;
+    margin-top: 10px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.details {
+    font-size: 28px;
+    margin-top: 26px;
+    color: rgb(200, 192, 236);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.start-button {
+    font-size: 38px;
+    margin-top: 28px;
+    padding: 16px 72px;
+    color: rgb(16, 12, 40);
+    background-color: rgb(46, 230, 214);
+    border-width: 0;
+    border-radius: 14px;
+    -unity-font-style: bold;
+}
+
+.start-button:hover {
+    background-color: rgb(140, 246, 236);
+}
+
+.start-button:active {
+    background-color: rgb(255, 184, 48);
+}

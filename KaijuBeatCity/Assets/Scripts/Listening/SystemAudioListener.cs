@@ -18,7 +18,7 @@ namespace KaijuBeatCity.Listening
     /// Privacy: sound is only ever in memory, for under 3 seconds. Never save, log or send it.
     /// </summary>
     [DefaultExecutionOrder(-100)]
-    public sealed class SystemAudioListener : MonoBehaviour
+    public sealed class SystemAudioListener : MonoBehaviour, ISoundSource
     {
         public const int SampleRate = 48000;
 
