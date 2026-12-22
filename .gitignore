@@ -34,3 +34,6 @@ obj/
 # Crash reports
 sysinfo.txt
 mono_crash.*
+
+# Python cache from the Blender scripts
+__pycache__/
