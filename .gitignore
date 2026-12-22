@@ -1,0 +1,36 @@
+# Unity generated folders
+/KaijuBeatCity/[Ll]ibrary/
+/KaijuBeatCity/[Tt]emp/
+/KaijuBeatCity/[Oo]bj/
+/KaijuBeatCity/[Ll]ogs/
+/KaijuBeatCity/[Uu]ser[Ss]ettings/
+/KaijuBeatCity/[Mm]emoryCaptures/
+/KaijuBeatCity/[Rr]ecordings/
+/KaijuBeatCity/Screenshots/
+
+# Game builds
+/[Bb]uilds/
+/KaijuBeatCity/[Bb]uilds/
+
+# Native test program and compiler output (the DLL Unity uses is committed)
+/native/build/
+
+# .NET output
+bin/
+obj/
+
+# Editor project files
+.vs/
+.vscode/
+.idea/
+*.csproj.user
+/KaijuBeatCity/*.csproj
+/KaijuBeatCity/*.sln
+/KaijuBeatCity/*.slnx
+*.pidb
+*.booproj
+*.svd
+
+# Crash reports
+sysinfo.txt
+mono_crash.*
