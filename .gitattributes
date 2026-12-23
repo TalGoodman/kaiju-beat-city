@@ -12,7 +12,16 @@
 *.mat text eol=lf
 *.json text eol=lf
 
+*.shader text eol=lf
+*.hlsl text eol=lf
+*.uxml text eol=lf
+*.uss text eol=lf
+*.py text eol=lf
+
 *.dll binary
+*.fbx binary
+*.jpg binary
+*.exr binary
 *.png binary
 *.wav binary
 *.ogg binary

@@ -12,6 +12,7 @@ namespace KaijuBeatCity.Listening
 
         const float NoSamplesSeconds = 0.3f;
         const double LargestDrift = 0.1;
+        const float LoudnessPerSecond = 1.2f;
 
         [SerializeField] SystemAudioListener listener;
 
@@ -19,7 +20,7 @@ namespace KaijuBeatCity.Listening
         double offset;
         float sinceSamples;
 
-        public ISoundSource Source { get; set; }
+        public ISoundSource Source { get; private set; }
         public MusicFrame Frame { get; private set; }
         public BeatClock Beat { get; } = new BeatClock();
 
@@ -29,13 +30,38 @@ namespace KaijuBeatCity.Listening
         public bool Hearing { get; private set; }
         public float SilentSeconds { get; private set; }
 
+        /// <summary>How loud the music is, as an average level. Kept as one number, never as sound.</summary>
+        public float Loudness { get; private set; }
+
         /// <summary>While true, the beat carries on at the last known tempo and ignores what is heard.</summary>
         public bool HoldTempo { get; set; }
 
         void Awake()
         {
-            Source = listener;
-            analyzer = new MusicAnalyzer(SystemAudioListener.SampleRate);
+            ListenToComputer();
+        }
+
+        /// <summary>Hears everything the computer plays, except this game.</summary>
+        public void ListenToComputer()
+        {
+            if (!ReferenceEquals(Source, listener))
+            {
+                Use(listener, SystemAudioListener.SampleRate);
+            }
+        }
+
+        /// <summary>Hears a built-in song instead, and starts fresh even if it is the same one again.</summary>
+        public void ListenTo(ISoundSource source, int sampleRate)
+        {
+            Use(source, sampleRate);
+        }
+
+        void Use(ISoundSource source, int sampleRate)
+        {
+            Source = source;
+            offset = SongTime;
+            analyzer = new MusicAnalyzer(sampleRate);
+            Frame = analyzer.Current;
         }
 
         void Update()
@@ -53,9 +79,24 @@ namespace KaijuBeatCity.Listening
                 Frame = analyzer.Current;
             }
             SilentSeconds = Hearing ? 0f : SilentSeconds + deltaTime;
+            MeasureLoudness(deltaTime);
 
             UpdateSongTime(deltaTime);
             Beat.Advance(SongTime, Frame.NextBeatTime + offset, Hearing && !HoldTempo ? Frame.Tempo : 0f, deltaTime);
+        }
+
+        void MeasureLoudness(float deltaTime)
+        {
+            if (Source.SampleCount == 0 || !Hearing)
+            {
+                return;
+            }
+            float power = 0f;
+            for (int i = 0; i < Source.SampleCount; i++)
+            {
+                power += Source.Samples[i] * Source.Samples[i];
+            }
+            Loudness = Mathf.Lerp(Loudness, Mathf.Sqrt(power / Source.SampleCount), 1f - Mathf.Exp(-LoudnessPerSecond * deltaTime));
         }
 
         void UpdateSongTime(float deltaTime)

@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using KaijuBeatCity.Analysis;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace KaijuBeatCity.Game
 {
@@ -33,6 +35,8 @@ namespace KaijuBeatCity.Game
         readonly Stack<Transform> spareShots = new Stack<Transform>();
         float untilNext;
         int sent;
+
+        public event Action Fired;
 
         /// <summary>Nobody shoots and nobody new arrives.</summary>
         public bool HoldFire { get; set; }
@@ -194,6 +198,7 @@ namespace KaijuBeatCity.Game
             body.rotation = Quaternion.LookRotation(aim - from);
             body.GetComponent<TrailRenderer>().Clear();
             debris.Spark(from, 4, 6f);
+            Fired?.Invoke();
             shots.Add(new Shot
             {
                 Body = body,

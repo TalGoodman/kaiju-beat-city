@@ -32,8 +32,13 @@ namespace KaijuBeatCity.Game
         const float HurtGapSeconds = 0.4f;
         // A round ended after a few seconds is ranked as if it had lasted this long.
         const float ShortestRankedSeconds = 30f;
+        const float LandmarkAhead = 215f;
+        const float LandmarkReach = 11f;
+        const string ListenMode = "listen";
 
         [SerializeField] MusicFeed music;
+        [SerializeField] SongPlayer songs;
+        [SerializeField] SongList songList;
         [SerializeField] Kaiju kaiju;
         [SerializeField] City city;
         [SerializeField] Army army;
@@ -67,7 +72,9 @@ namespace KaijuBeatCity.Game
 
         GameInput input;
         float sinceSmash, sinceHurt, sinceLaser, waited, usualMid;
-        int countdownStart;
+        int countdownStart, resumedFrame = -1;
+        bool landmarkPlaced;
+        Vector3 landmark;
 
         public RoundState State { get; private set; } = RoundState.Title;
         public float Health { get; private set; } = FullHealth;
@@ -84,6 +91,18 @@ namespace KaijuBeatCity.Game
         public float BreakLeft { get; private set; }
         public bool OnBreak { get; private set; }
         public MusicFeed Music => music;
+        public SongList Songs => songList;
+
+        /// <summary>The built-in song of this round. Null when the game listens to the computer.</summary>
+        public SongList.Song Song { get; private set; }
+
+        public bool Paused { get; private set; }
+
+        /// <summary>The results screen says so.</summary>
+        public bool NewBest { get; private set; }
+
+        /// <summary>Each built-in song has its own best score. Listen mode has one for all music.</summary>
+        public int Best => GameSettings.Best(Song != null ? Song.Title : ListenMode);
 
         public float Multiplier => (1f + Mathf.Min(Combo, 30) * 0.1f) * (RageLeft > 0f ? 2f : 1f);
         public float DestructionPerMinute => Destruction * 60f / Mathf.Max(Seconds, ShortestRankedSeconds);
@@ -91,7 +110,7 @@ namespace KaijuBeatCity.Game
 
         /// <summary>On the beat or not, and by how many seconds. Negative is early.</summary>
         public event Action<bool, float> Smashed;
-        public event Action Hurt, Stepped, Raged, LaserFired, BreakStarted, BreakEnded, Started, Ended;
+        public event Action Hurt, Stepped, Raged, LaserFired, ShotFired, BreakStarted, BreakEnded, Started, Ended;
 
         /// <summary>How much fell in one hit.</summary>
         public event Action<float> Wrecked;
@@ -108,6 +127,7 @@ namespace KaijuBeatCity.Game
         void Awake()
         {
             input = new GameInput();
+            army.Fired += () => ShotFired?.Invoke();
         }
 
         void Start()
@@ -118,10 +138,20 @@ namespace KaijuBeatCity.Game
         void OnDestroy()
         {
             input.Dispose();
+            Time.timeScale = 1f;
         }
 
         void Update()
         {
+            if (input.Pause.WasPressedThisFrame() && State != RoundState.Title && State != RoundState.Won && State != RoundState.Lost)
+            {
+                SetPaused(!Paused);
+            }
+            // The key that chose "Carry on" must not also end the round or smash.
+            if (Paused || Time.frameCount <= resumedFrame + 1)
+            {
+                return;
+            }
             float deltaTime = Time.deltaTime;
             switch (State)
             {
@@ -138,7 +168,7 @@ namespace KaijuBeatCity.Game
                 case RoundState.Lost:
                     if (input.Restart.WasPressedThisFrame())
                     {
-                        StartRound();
+                        StartRound(Song);
                     }
                     break;
             }
@@ -146,14 +176,40 @@ namespace KaijuBeatCity.Game
             city.Tick(kaiju.Position, deltaTime);
         }
 
-        public void StartRound()
+        /// <param name="song">A built-in song, or null to listen to the computer.</param>
+        public void StartRound(SongList.Song song)
         {
+            songs.Stop();
+            Song = song;
+            if (song != null)
+            {
+                music.ListenTo(songs, song.Clip.frequency);
+                songs.Load(song.Clip);
+            }
+            else
+            {
+                music.ListenToComputer();
+            }
             ResetWorld();
             State = RoundState.WaitingForMusic;
         }
 
+        public void SetPaused(bool paused)
+        {
+            if (Paused && !paused)
+            {
+                resumedFrame = Time.frameCount;
+            }
+            Paused = paused;
+            Time.timeScale = paused ? 0f : 1f;
+            songs.Pause(paused);
+        }
+
         public void ShowTitle()
         {
+            SetPaused(false);
+            songs.Stop();
+            music.ListenToComputer();
             ResetWorld();
             State = RoundState.Title;
         }
@@ -163,7 +219,7 @@ namespace KaijuBeatCity.Game
             Health = FullHealth;
             Destruction = Score = Seconds = waited = RageLeft = BreakLeft = usualMid = 0f;
             Combo = BestCombo = 0;
-            OnBreak = false;
+            OnBreak = NewBest = landmarkPlaced = false;
             sinceSmash = sinceHurt = 1f;
             sinceLaser = 0f;
             music.HoldTempo = false;
@@ -177,6 +233,10 @@ namespace KaijuBeatCity.Game
 
         void WaitForMusic(float deltaTime)
         {
+            if (Song != null && !songs.Playing && songs.Ready)
+            {
+                songs.Play();
+            }
             if (!music.Hearing)
             {
                 return;
@@ -217,6 +277,7 @@ namespace KaijuBeatCity.Game
             Earn(trampled, 0.5f);
             Earn(army.Damage(kaiju.Position, kaiju.Radius + 1f), 1f);
 
+            MeetLandmark();
             kaiju.Walk(input.Steer.ReadValue<float>(), city.Touches(kaiju.Position, kaiju.Radius), music.Beat, deltaTime);
             city.Extend(kaiju.Position.z, music.Frame.Section);
 
@@ -255,6 +316,8 @@ namespace KaijuBeatCity.Game
         void Finish(RoundState result)
         {
             State = result;
+            NewBest = GameSettings.Record(Song != null ? Song.Title : ListenMode, Mathf.RoundToInt(Score));
+            songs.Stop();
             RageLeft = 0f;
             kaiju.Raging = false;
             laser.Stop();
@@ -302,6 +365,32 @@ namespace KaijuBeatCity.Game
             BreakEnded?.Invoke();
         }
 
+        /// <summary>
+        /// A built-in song's biggest drop is known. The tallest tower goes up where the kaiju will be by then,
+        /// and the kaiju hurries or slows down a little to get there on time.
+        /// </summary>
+        void MeetLandmark()
+        {
+            double left = Song != null ? songs.BiggestDrop - songs.Position : double.NaN;
+            if (!(left > 0))
+            {
+                kaiju.Pace = 1f;
+                return;
+            }
+            if (!landmarkPlaced)
+            {
+                float ahead = kaiju.UsualSpeed * (float)left + LandmarkReach;
+                if (kaiju.UsualSpeed > 0f && ahead < LandmarkAhead)
+                {
+                    landmarkPlaced = true;
+                    landmark = city.PlaceLandmark(kaiju.Position + Vector3.forward * ahead);
+                }
+                return;
+            }
+            float needed = (landmark.z - LandmarkReach - kaiju.Position.z) / Mathf.Max((float)left, 0.1f);
+            kaiju.Pace = Mathf.Clamp(needed / kaiju.UsualSpeed, 0.75f, 1.5f);
+        }
+
         void TickRage(float deltaTime)
         {
             // An advert that suddenly gets loud is not a drop.
@@ -311,6 +400,12 @@ namespace KaijuBeatCity.Game
                 kaiju.Roar(1.1f);
                 shockwaves.Send(kaiju.Position, 34f, 3f, RageColor, 1.1f);
                 shake.GenerateImpulse(1f);
+                if (city.Landmark != null && Vector3.Distance(city.Landmark.Home, kaiju.Position) < laserRange)
+                {
+                    sinceLaser = 0f;
+                    laser.Fire(city.Landmark);
+                    LaserFired?.Invoke();
+                }
                 Raged?.Invoke();
             }
             RageLeft = Mathf.Max(0f, RageLeft - deltaTime);

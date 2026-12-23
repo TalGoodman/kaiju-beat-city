@@ -55,6 +55,9 @@ namespace KaijuBeatCity.Game
         /// <summary>From 0 to 1, easing in and out.</summary>
         public float Rage => rage;
 
+        /// <summary>How fast it walks when nothing is in the way and nothing hurries it.</summary>
+        public float UsualSpeed { get; private set; }
+
         /// <summary>Speeds the walk up or down a little, to reach a landmark on time.</summary>
         public float Pace { get; set; } = 1f;
 
@@ -84,8 +87,8 @@ namespace KaijuBeatCity.Game
 
         public void Walk(float steer, bool blocked, BeatClock beat, float deltaTime)
         {
-            float speed = Mathf.Clamp(stride / (float)beat.Interval, slowest, fastest) * (1f + RageSpeed * rage) * Pace;
-            ForwardSpeed = speed * (blocked ? Mathf.Lerp(blockedSpeed, 0.75f, rage) : 1f);
+            UsualSpeed = Mathf.Clamp(stride / (float)beat.Interval, slowest, fastest) * (1f + RageSpeed * rage);
+            ForwardSpeed = UsualSpeed * Pace * (blocked ? Mathf.Lerp(blockedSpeed, 0.75f, rage) : 1f);
             sideSpeed = Mathf.SmoothDamp(sideSpeed, steer * steerSpeed, ref sideVelocity, steerEaseSeconds, Mathf.Infinity, deltaTime);
             Vector3 position = transform.position;
             position.z += ForwardSpeed * deltaTime;

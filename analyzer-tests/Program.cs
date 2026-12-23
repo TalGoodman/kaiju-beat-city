@@ -37,6 +37,7 @@ namespace KaijuBeatCity.Analysis.Tests
             Volume(longSong);
             BlockSize(longSong);
             Drops(required, others, loose);
+            SongScans();
             Check("7 Limits", limitsPassed, limits);
             OutputRules(required.Concat(others).Concat(cd).Concat(loose).ToList(), breaks);
             BeyondTheContract();
@@ -93,6 +94,31 @@ namespace KaijuBeatCity.Analysis.Tests
             int wrong = songs.Count(r => r.PredictionScore() < 0.9);
             Check(name, wrong == 0, $"at least {worst.PredictionScore():P0} within 50 ms (limit 90 %), worst in {worst.Song.Name}, hits at most {latest:0} ms off, started footsteps move by at most {songs.Max(r => r.WorstShiftMilliseconds()):0} ms"
                 + (wrong > 0 ? $", {wrong} songs wrong" : ""));
+        }
+
+        // ---- Built-in songs ----
+
+        static void SongScans()
+        {
+            int found = 0;
+            double farthest = 0;
+            foreach (Style style in Styles)
+            {
+                Song plain = Song.Make(style, 120, seed: 21, chordsOnlyFromBar: 8, chordsOnlyUntilBar: 12);
+                Song big = plain.QuietUntil(plain.DrumsReturn, 9);
+                foreach (bool bigFirst in new[] { true, false })
+                {
+                    Song song = bigFirst ? big.Then(1, plain) : plain.Then(1, big);
+                    double expected = plain.DrumsReturn + (bigFirst ? 0 : plain.Seconds + 1);
+                    double off = SongScan.FindBiggestDrop(song.Samples, song.SampleRate) - expected;
+                    farthest = Math.Max(farthest, Math.Abs(off));
+                    if (off >= 0 && off <= 0.5) found++;
+                }
+            }
+            Check("Built-in songs: the scan picks the bigger of two drops", found == 8, $"{found} of 8 songs, at most {farthest:0.00} s late (limit 0.5)");
+            Song steady = Song.Make(Style.House, 128, 40, seed: 22);
+            double none = SongScan.FindBiggestDrop(steady.Samples, steady.SampleRate);
+            Check("Built-in songs: no drop in a steady song", double.IsNaN(none), double.IsNaN(none) ? "none found" : $"found one at {none:0.0} s");
         }
 
         // ---- 3: silence ----

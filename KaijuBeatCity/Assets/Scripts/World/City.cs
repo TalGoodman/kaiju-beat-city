@@ -251,7 +251,8 @@ namespace KaijuBeatCity.Game
         }
 
         /// <summary>Puts the tallest tower where the kaiju will be when a built-in song drops.</summary>
-        public void PlaceLandmark(Vector3 spot)
+        /// <returns>Where it stands.</returns>
+        public Vector3 PlaceLandmark(Vector3 spot)
         {
             landmarkColumn = SideColumns + Mathf.Clamp(Mathf.RoundToInt(spot.x / ColumnWidth), -PlayColumns, PlayColumns);
             landmarkRow = Mathf.RoundToInt(spot.z / RowLength);
@@ -263,6 +264,7 @@ namespace KaijuBeatCity.Game
                     row.Cells[landmarkColumn] = MakeLandmark(row, 0.4f);
                 }
             }
+            return new Vector3((landmarkColumn - SideColumns) * ColumnWidth, 0f, landmarkRow * RowLength);
         }
 
         /// <summary>Billboards grow out of the city ahead.</summary>

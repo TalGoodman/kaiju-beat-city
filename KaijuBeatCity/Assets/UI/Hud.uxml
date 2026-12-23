@@ -1,39 +1,99 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="Hud.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:VisualElement name="hurtEdge" class="hurt-edge" picking-mode="Ignore" />
+        <ui:VisualElement name="hurtEdge" class="edge edge--hurt" picking-mode="Ignore" />
+        <ui:VisualElement name="rageEdge" class="edge edge--rage" picking-mode="Ignore" />
+
         <ui:VisualElement name="play" class="play" picking-mode="Ignore">
-            <ui:VisualElement class="top" picking-mode="Ignore">
+            <ui:VisualElement class="row" picking-mode="Ignore">
                 <ui:VisualElement class="corner">
-                    <ui:Label text="Health" class="small" />
-                    <ui:VisualElement class="health-track">
-                        <ui:VisualElement name="healthFill" class="health-fill" />
+                    <ui:Label text="WOMP" class="caption" />
+                    <ui:VisualElement class="bar">
+                        <ui:VisualElement name="healthFill" class="bar__fill bar__fill--health" />
+                    </ui:VisualElement>
+                    <ui:Label name="combo" class="combo" />
+                </ui:VisualElement>
+                <ui:VisualElement class="middle" picking-mode="Ignore">
+                    <ui:Label text="Survive the song. Smash everything." class="goal" />
+                    <ui:VisualElement name="banner" class="banner">
+                        <ui:Label name="bannerTitle" class="banner__title" />
+                        <ui:VisualElement class="bar bar--thin">
+                            <ui:VisualElement name="bannerFill" class="bar__fill" />
+                        </ui:VisualElement>
+                        <ui:Label name="bannerText" class="banner__text" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label text="Survive the song. Smash everything." class="goal" />
                 <ui:VisualElement class="corner corner--right">
                     <ui:Label name="score" text="0" class="score" />
-                    <ui:Label name="time" text="0:00" class="small" />
+                    <ui:Label name="time" text="0:00" class="caption" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="bottom" picking-mode="Ignore">
-                <ui:Label name="combo" class="combo" />
                 <ui:Label name="judge" class="judge" />
-                <ui:VisualElement class="beat-track">
-                    <ui:VisualElement name="leftMarker" class="beat-marker beat-marker--left" />
-                    <ui:VisualElement name="rightMarker" class="beat-marker beat-marker--right" />
-                    <ui:VisualElement name="beatTarget" class="beat-target" />
+                <ui:VisualElement class="track">
+                    <ui:VisualElement name="leftMarker" class="marker marker--left" />
+                    <ui:VisualElement name="rightMarker" class="marker marker--right" />
+                    <ui:VisualElement name="beatTarget" class="target" />
                 </ui:VisualElement>
-                <ui:Label name="music" class="small" />
+                <ui:Label name="music" class="caption" />
+                <ui:Label text="A / D steer    SPACE smash    B commercial break    ENTER end    ESC pause" class="keys" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="center" picking-mode="Ignore">
-            <ui:VisualElement name="panel" class="panel">
-                <ui:Label name="heading" text="Kaiju Beat City" class="heading" />
-                <ui:Label name="message" class="message" />
-                <ui:Button name="startButton" text="Start" class="start-button" focusable="false" />
-                <ui:Label name="details" class="details" />
+
+        <ui:VisualElement name="count" class="center" picking-mode="Ignore">
+            <ui:Label name="countNumber" class="count" />
+            <ui:Label name="countText" class="count__text" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="title" class="page page--left">
+            <ui:Label text="KAIJU" class="logo logo--pink" />
+            <ui:Label text="BEAT CITY" class="logo logo--cyan" />
+            <ui:Label text="Survive the song. Smash everything." class="tagline" />
+            <ui:Button name="listenButton" text="Play with my music" class="button button--main" />
+            <ui:Button name="songsButton" text="Play a built-in song" class="button" />
+            <ui:Button name="settingsButton" text="Settings" class="button" />
+            <ui:Button name="quitButton" text="Quit" class="button" />
+            <ui:Label name="best" class="note" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="songsPage" class="page page--center">
+            <ui:VisualElement class="panel">
+                <ui:Label text="Built-in songs" class="heading" />
+                <ui:Label text="The city already knows these songs. Watch for the tallest tower." class="message" />
+                <ui:VisualElement name="songButtons" class="list" />
+                <ui:Button name="songsBack" text="Back" class="button" />
             </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="panelPage" class="page page--center">
+            <ui:VisualElement class="panel">
+                <ui:Label name="rank" class="rank" />
+                <ui:Label name="heading" class="heading" />
+                <ui:Label name="message" class="message" />
+                <ui:Label name="details" class="details" />
+                <ui:Button name="panelMain" class="button button--main" />
+                <ui:Button name="panelSettings" text="Settings" class="button" />
+                <ui:Button name="panelTitle" text="Main menu" class="button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="settingsPage" class="page page--center">
+            <ui:VisualElement class="panel">
+                <ui:Label text="Settings" class="heading" />
+                <ui:Slider name="volume" label="Game sounds" low-value="0" high-value="1" class="setting" />
+                <ui:Toggle name="reduceFlashing" label="Reduce flashing" class="setting" />
+                <ui:Toggle name="fullscreen" label="Fullscreen" class="setting" />
+                <ui:Label text="Game sounds always stay quieter than your music. To change the music, use the player it comes from." class="details" />
+                <ui:Button name="settingsBack" text="Back" class="button button--main" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="warningPage" class="page page--dark">
+            <ui:Label text="Flashing lights" class="heading" />
+            <ui:Label text="This game has flashing lights and patterns that move with the music. If you are sensitive to them, turn on Reduce flashing." class="message message--narrow" />
+            <ui:Toggle name="warningFlashing" label="Reduce flashing" class="setting" />
+            <ui:Button name="warningGo" text="Continue" class="button button--main" />
+            <ui:Label text="The game listens to the music your computer plays. The sound stays in memory for a few seconds at most, and is never saved or sent." class="details message--narrow" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
