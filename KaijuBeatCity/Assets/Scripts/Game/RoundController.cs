@@ -22,10 +22,11 @@ namespace KaijuBeatCity.Game
         public const float FullHealth = 100f;
         public const float RageSeconds = 8f;
         public const float LongestBreakSeconds = 60f;
+        // Music that plays in a loop never goes quiet, so a round also has a time limit.
+        public const float LongestRoundSeconds = 300f;
 
         const float BeatWindow = 0.12f;
         const float PressGapSeconds = 0.15f;
-        const float LongestRoundSeconds = 600f;
         const float WaitForBeatSeconds = 10f;
         const int CountdownBeats = 4;
         const float TrampleDamagePerSecond = 80f;
@@ -83,6 +84,16 @@ namespace KaijuBeatCity.Game
         public int Combo { get; private set; }
         public int BestCombo { get; private set; }
         public float Seconds { get; private set; }
+
+        /// <summary>Until the round ends by itself: the time limit, or the end of a built-in song if that comes first.</summary>
+        public float SecondsLeft
+        {
+            get
+            {
+                float limit = LongestRoundSeconds - Seconds;
+                return Mathf.Max(0f, Song != null ? Mathf.Min(limit, Song.Clip.length - (float)songs.Position) : limit);
+            }
+        }
 
         /// <summary>Seconds of rage mode left.</summary>
         public float RageLeft { get; private set; }

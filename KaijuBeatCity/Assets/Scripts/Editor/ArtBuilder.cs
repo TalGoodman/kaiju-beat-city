@@ -247,6 +247,8 @@ namespace KaijuBeatCity.EditorTools
             catalog.Houses = Blocks(buildings, "Suburb", 3);
             catalog.MidRises = Blocks(buildings, "MidRise", 3);
             catalog.Towers = Blocks(buildings, "Tower", 3);
+            ShareBetween(catalog.MidRises, "MidRise1", 1f);
+            ShareBetween(catalog.Towers, "TowerOffice", 2f);
             catalog.Billboards = Blocks(props, "Billboard", 1);
             catalog.Streets = Enumerable.Range(0, 3).Select(i => Model(street, $"Street{i}", 3)).ToArray();
             catalog.Lots = Enumerable.Range(0, 4).Select(i => Model(street, $"Lot{i}", 2)).ToArray();
@@ -270,6 +272,16 @@ namespace KaijuBeatCity.EditorTools
                 .OrderBy(name => name, StringComparer.Ordinal)
                 .Select(name => Block(parts, name, levels))
                 .ToArray();
+        }
+
+        /// <summary>The same building with different signs counts as only a few buildings, however many signs there are.</summary>
+        static void ShareBetween(CityArt.Block[] blocks, string start, float asMany)
+        {
+            CityArt.Block[] same = blocks.Where(block => block.Name.StartsWith(start)).ToArray();
+            foreach (CityArt.Block block in same)
+            {
+                block.Share = asMany / same.Length;
+            }
         }
 
         static CityArt.Block Block(Dictionary<string, MeshRenderer> parts, string name, int levels)

@@ -32,6 +32,8 @@ namespace KaijuBeatCity.Game
         [Serializable]
         public sealed class Block : Model
         {
+            /// <summary>Chance to be used when it is picked. Lower for buildings that only differ in their sign.</summary>
+            public float Share = 1f;
             public float HalfWidth, HalfDepth, Height;
             public Shape[] Pieces;
             public Vector3[] PieceCenters;

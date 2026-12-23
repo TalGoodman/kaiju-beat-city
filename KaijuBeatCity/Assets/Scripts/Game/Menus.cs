@@ -149,7 +149,15 @@ namespace KaijuBeatCity.Game
             {
                 FillPanel();
             }
-            wanted?.Q<Button>(className: "button--main")?.Focus();
+            if (Over && wanted == panelPage)
+            {
+                // Someone still hitting Space or Enter must not skip the results.
+                (panelMain.panel.focusController.focusedElement as VisualElement)?.Blur();
+            }
+            else
+            {
+                wanted?.Q<Button>(className: "button--main")?.Focus();
+            }
         }
 
         bool Over => round.State == RoundState.Won || round.State == RoundState.Lost;

@@ -116,11 +116,17 @@ half3 StreetLamps(float3 position, half3 normal)
     return warm + tint * spill * 0.35;
 }
 
+// In rage mode the sky and everything far away turn red together, so the skyline keeps its background.
+half3 RageSky(half3 color)
+{
+    return lerp(color, color * 0.55 + _KaijuRage.rgb * 0.1, _KaijuRage.w);
+}
+
 half3 Haze(half3 color, float3 position)
 {
     float away = distance(position, GetCameraPositionWS());
     float amount = saturate(pow(away / _KaijuHaze.w, 1.15) * 0.92);
-    return lerp(color, _KaijuHaze.rgb, amount);
+    return lerp(color, RageSky(_KaijuHaze.rgb), amount);
 }
 
 // Windows and signs, moved by the music.

@@ -11,6 +11,9 @@ from kit import FLOOR, Part, aim, empty, turn
 
 SHOP_HEIGHT = 1.35
 WORDS = ["NOODLES", "PHARMACY", "BOOKS", "CAFE", "VINYL", "PIZZA", "TAILOR", "BAKERY", "KEYS", "FLOWERS", "RADIO", "SUSHI", "LAUNDRY", "TEA", "CAMERAS", "BAR"]
+# Made-up names for the big letters on office roofs. Some offices have none.
+OFFICE_SIGNS = [("RADIO", "NeonAmber"), ("DISCO", "NeonPink"), ("MOON TEA", "NeonCyan"), ("BIG NAP", "NeonAmber"), ("", "NeonAmber")]
+TOWER_SIGNS = [("TEMPO", "NeonCyan"), ("WOBBLE", "NeonPink"), ("FIZZLE", "NeonAmber"), ("", "NeonAmber")]
 NEONS = ["NeonCyan", "NeonAmber", "NeonPink", "NeonAmber", "NeonCyan"]
 
 
@@ -238,9 +241,9 @@ def tenement(part, rng, rect, floors, mat, escape=None, tank=True, units=2):
     return top
 
 
-def mid_rise(index, word="RADIO", neon="NeonAmber"):
+def mid_rise(index, word="", neon="NeonAmber"):
     rng = random.Random(f"{index}{word}")
-    part = Part(f"MidRise{index}{word.title()}")
+    part = Part(f"MidRise{index}{word.title().replace(' ', '')}")
     if index == 0:  # Two brick tenements.
         a, b = (-1.75, 0, 3.4, 7.2), (1.75, 0.2, 3.4, 6.8)
         tenement(part, rng, a, 8, "Brick", 3)
@@ -420,8 +423,8 @@ def tower_terraces():
 
 def buildings():
     """Low, medium and tall, for calm, medium and heavy music."""
-    return ([suburb(i) for i in range(4)], [*(mid_rise(i) for i in range(6)), mid_rise(1, "")],
-            [tower_glass(), tower_deco(), tower_twins(), tower_office("TEMPO", "NeonCyan"), tower_office("", "NeonAmber"), tower_flats(), tower_terraces()])
+    return ([suburb(i) for i in range(4)], [*(mid_rise(i) for i in (0, 2, 3, 4, 5)), *(mid_rise(1, *sign) for sign in OFFICE_SIGNS)],
+            [tower_glass(), tower_deco(), tower_twins(), *(tower_office(*sign) for sign in TOWER_SIGNS), tower_flats(), tower_terraces()])
 
 
 # ---------------------------------------------------------------- streets

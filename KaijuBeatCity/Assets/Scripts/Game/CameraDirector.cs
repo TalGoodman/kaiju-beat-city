@@ -8,6 +8,8 @@ namespace KaijuBeatCity.Game
     public sealed class CameraDirector : MonoBehaviour
     {
         const float OrbitSpeed = 7f;
+        // The menu is on the left, so Womp stands on the right.
+        const float MenuSide = 5f;
 
         [SerializeField] RoundController round;
         [SerializeField] Kaiju kaiju;
@@ -15,8 +17,8 @@ namespace KaijuBeatCity.Game
         [SerializeField] CinemachineCamera follow, orbit;
         [SerializeField] CinemachineFollow followBody;
         [SerializeField] Volume rageVolume;
-        [SerializeField] Vector3 offset = new Vector3(0f, 21f, -27f);
-        [SerializeField] Vector3 rageOffset = new Vector3(0f, 25f, -33f);
+        [SerializeField] Vector3 offset = new Vector3(0f, 20f, -33f);
+        [SerializeField] Vector3 rageOffset = new Vector3(0f, 24f, -39f);
         [SerializeField] Vector3 orbitOffset = new Vector3(0f, 8.5f, 25f);
         [SerializeField] float orbitHeight = 7.2f;
         [SerializeField] float fieldOfView = 46f, ragePush = 6f;
@@ -33,7 +35,8 @@ namespace KaijuBeatCity.Game
                 angle += OrbitSpeed * Time.unscaledDeltaTime;
                 Vector3 center = kaiju.Position;
                 Vector3 position = center + Quaternion.Euler(0f, angle, 0f) * orbitOffset;
-                orbit.transform.SetPositionAndRotation(position, Quaternion.LookRotation(center + Vector3.up * orbitHeight - position));
+                var toward = Quaternion.LookRotation(center + Vector3.up * orbitHeight - position);
+                orbit.transform.SetPositionAndRotation(position + toward * Vector3.left * MenuSide, toward);
             }
             followBody.FollowOffset = Vector3.Lerp(offset, rageOffset, kaiju.Rage);
             float push = GameSettings.ReduceFlashing ? 0f : look.BeatPulse * 1.2f * kaiju.Rage;

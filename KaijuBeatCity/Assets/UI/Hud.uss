@@ -40,6 +40,11 @@
     color: rgb(170, 194, 232);
     -unity-font-style: bold;
     letter-spacing: 2px;
+    text-shadow: 0 2px 5px rgba(4, 7, 15, 0.95);
+}
+
+.caption--soon {
+    color: rgb(255, 178, 70);
 }
 
 .goal {
@@ -172,21 +177,21 @@
 .keys {
     margin-top: 6px;
     font-size: 20px;
-    color: rgba(170, 194, 232, 0.8);
+    color: rgb(190, 208, 238);
+    text-shadow: 0 2px 5px rgba(4, 7, 15, 0.95);
 }
 
 .edge {
-    border-width: 28px;
     opacity: 0;
+    background-size: 100% 100%;
 }
 
 .edge--hurt {
-    border-color: rgb(255, 61, 92);
+    -unity-background-image-tint-color: rgb(255, 50, 80);
 }
 
 .edge--rage {
-    border-width: 14px;
-    border-color: rgb(255, 120, 30);
+    -unity-background-image-tint-color: rgb(255, 110, 30);
 }
 
 .center {
@@ -227,7 +232,6 @@
     padding-left: 130px;
     width: 960px;
     right: auto;
-    background-color: rgba(4, 7, 15, 0.32);
 }
 
 .page--center {

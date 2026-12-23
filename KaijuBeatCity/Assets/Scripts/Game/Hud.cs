@@ -12,6 +12,7 @@ namespace KaijuBeatCity.Game
         const float NoMusicSeconds = 4f;
         const float JudgeSeconds = 0.45f;
         const float HurtSeconds = 0.35f;
+        const float LastSeconds = 10f;
 
         static readonly Color OnBeatColor = new Color32(255, 226, 150, 255);
         static readonly Color OffBeatColor = new Color32(170, 194, 232, 255);
@@ -20,6 +21,7 @@ namespace KaijuBeatCity.Game
 
         VisualElement play, count, healthFill, leftMarker, rightMarker, beatTarget, hurtEdge, rageEdge, banner, bannerFill;
         Label score, time, judge, combo, music, countNumber, countText, bannerTitle, bannerText;
+        Texture2D edge;
         float judgeLeft, hurtLeft, comboPop, shownScore, shownHealth;
 
         void OnEnable()
@@ -34,6 +36,8 @@ namespace KaijuBeatCity.Game
             hurtEdge = root.Q("hurtEdge");
             rageEdge = root.Q("rageEdge");
             banner = root.Q("banner");
+            edge = MakeEdge();
+            hurtEdge.style.backgroundImage = rageEdge.style.backgroundImage = edge;
             bannerFill = root.Q("bannerFill");
             score = root.Q<Label>("score");
             time = root.Q<Label>("time");
@@ -52,6 +56,7 @@ namespace KaijuBeatCity.Game
         {
             round.Smashed -= ShowJudgement;
             round.Hurt -= ShowHurt;
+            Destroy(edge);
         }
 
         void ShowJudgement(bool onBeat, float error)
@@ -106,7 +111,8 @@ namespace KaijuBeatCity.Game
             shownScore = Mathf.Lerp(shownScore, round.Score, 1f - Mathf.Exp(-12f * deltaTime));
             shownHealth = Mathf.MoveTowards(shownHealth, round.Health / RoundController.FullHealth, 0.6f * deltaTime);
             score.text = Mathf.RoundToInt(shownScore).ToString("N0");
-            time.text = Clock(round.Seconds);
+            time.text = $"{Clock(Mathf.Ceil(round.SecondsLeft))} left";
+            time.EnableInClassList("caption--soon", round.SecondsLeft <= LastSeconds);
             healthFill.style.width = Length.Percent(shownHealth * 100f);
             combo.text = round.Combo > 1 ? $"{round.Combo} combo  x{round.Multiplier:0.0}" : round.Multiplier > 1f ? $"x{round.Multiplier:0.0}" : "";
 
@@ -122,7 +128,7 @@ namespace KaijuBeatCity.Game
         {
             bool rage = round.RageLeft > 0f;
             Show(banner, rage || round.OnBreak);
-            rageEdge.style.opacity = rage ? 0.55f * Mathf.Clamp01(round.RageLeft) : 0f;
+            rageEdge.style.opacity = rage ? 0.32f * Mathf.Clamp01(round.RageLeft) : 0f;
             if (!rage && !round.OnBreak)
             {
                 return;
@@ -147,6 +153,27 @@ namespace KaijuBeatCity.Game
             music.text = round.OnBreak ? "The beat goes on"
                 : tempo > 0f ? $"{tempo:0} BPM, {round.Music.Frame.Section.ToString().ToLowerInvariant()} part"
                 : "No steady beat found yet";
+        }
+
+        /// <summary>Clear in the middle and white towards the sides, so a colour can glow around the screen.</summary>
+        static Texture2D MakeEdge()
+        {
+            const int width = 128, height = 72;
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float across = Mathf.Abs(x / (width - 1f) * 2f - 1f), up = Mathf.Abs(y / (height - 1f) * 2f - 1f);
+                    float far = Mathf.Pow(Mathf.Pow(across, 4f) + Mathf.Pow(up, 4f), 0.25f);
+                    float alpha = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.82f, 1.2f, far));
+                    pixels[y * width + x] = new Color32(255, 255, 255, (byte)(alpha * 255f));
+                }
+            }
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return texture;
         }
 
         static void Show(VisualElement element, bool visible)

@@ -133,10 +133,11 @@ def gamify(thing):
             spot = ((i % 8 + 0.5) / 8, (i // 8 + 0.5) / 8)
             for loop in polygon.loop_indices:
                 uv[loop].uv = spot
-    data.polygons.foreach_set("material_index", np.array([groups.index(group(names[s])) for s in slots], np.int32))
     data.materials.clear()
     for name in groups:
         data.materials.append(plain(name))
+    # Clearing the list puts every face back on the first material, so this comes last.
+    data.polygons.foreach_set("material_index", np.array([groups.index(group(names[s])) for s in slots], np.int32))
     return thing
 
 
@@ -230,10 +231,18 @@ def pieces(thing, name):
 
 
 def write(folder, name, things):
+    """Blender's exporter turns parts that hang on another part the wrong way, so all parts go in side by side.
+
+    The prefabs in Unity hang them together again.
+    """
     bpy.ops.object.select_all(action="DESELECT")
-    for thing in things:
-        for part in (thing, *thing.children_recursive):
-            part.select_set(True)
+    bpy.context.view_layer.update()
+    parts = [part for thing in things for part in (thing, *thing.children_recursive)]
+    places = [part.matrix_world.copy() for part in parts]
+    for part, place in zip(parts, places):
+        part.parent = None
+        part.matrix_world = place
+        part.select_set(True)
     path = os.path.join(folder, f"{name}.fbx")
     bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={"EMPTY", "MESH"}, apply_unit_scale=True,
                              apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", bake_space_transform=True,

@@ -8,7 +8,7 @@ Shader "Kaiju/Night Sky"
         _Horizon("Horizon", Color) = (0.184, 0.337, 0.494, 1)
         _Moon("Moon", Color) = (0.95, 0.93, 0.9, 1)
         _Label("Moon label", Color) = (0.93, 0.6, 0.42, 1)
-        _MoonAt("Moon direction and size", Vector) = (-0.1, 0.19, 1, 0.073)
+        _MoonAt("Moon direction and size", Vector) = (-0.26, 0.13, 1, 0.066)
     }
 
     SubShader
@@ -76,7 +76,7 @@ Shader "Kaiju/Night Sky"
                     color += _Moon.rgb * 0.1 * smoothstep(1.4, 1.0, away);
                     color = lerp(color, record, smoothstep(edge, -edge, away - 1.0));
                 }
-                color = lerp(color, color * (1.0 - _KaijuRage.w * 0.45) + _KaijuRage.rgb * 0.12, _KaijuRage.w);
+                color = RageSky(color);
                 return half4(color * GetPreExposureMultiplier(), 1.0);
             }
             ENDHLSL

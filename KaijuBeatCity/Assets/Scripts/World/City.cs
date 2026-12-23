@@ -405,11 +405,11 @@ namespace KaijuBeatCity.Game
             switch (Choose(section, Random.value))
             {
                 case BuildingKind.House:
-                    return Take(BuildingKind.House, art.Houses[NextPick(art.Houses.Length)], spot, 30f, 1f, wait, grown);
+                    return Take(BuildingKind.House, NextPick(art.Houses), spot, 30f, 1f, wait, grown);
                 case BuildingKind.MidRise:
-                    return Take(BuildingKind.MidRise, art.MidRises[NextPick(art.MidRises.Length)], spot, 90f, 4f, wait, grown);
+                    return Take(BuildingKind.MidRise, NextPick(art.MidRises), spot, 90f, 4f, wait, grown);
                 default:
-                    return Take(BuildingKind.Tower, art.Towers[NextPick(art.Towers.Length)], spot, 190f, 12f, wait, grown);
+                    return Take(BuildingKind.Tower, NextPick(art.Towers), spot, 190f, 12f, wait, grown);
             }
         }
 
@@ -428,6 +428,16 @@ namespace KaijuBeatCity.Game
         {
             lastPick = (lastPick + Random.Range(1, Mathf.Max(2, count))) % count;
             return lastPick;
+        }
+
+        CityArt.Block NextPick(CityArt.Block[] blocks)
+        {
+            CityArt.Block picked = blocks[NextPick(blocks.Length)];
+            for (int i = 0; i < 20 && Random.value > picked.Share; i++)
+            {
+                picked = blocks[NextPick(blocks.Length)];
+            }
+            return picked;
         }
 
         Building MakeLandmark(Row row, float wait)

@@ -17,7 +17,7 @@ namespace KaijuBeatCity.Game
         [SerializeField] LineRenderer beam;
         [SerializeField] Light glow;
         [SerializeField] float width = 2.2f;
-        [SerializeField] float lightPower = 900f;
+        [SerializeField] float lightPower = 550f;
 
         Building target;
         Vector3 bottom, end;
