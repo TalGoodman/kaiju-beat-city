@@ -1,0 +1,1037 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e1414e922f84f41b7fcb2dc30966f2, type: 3}
+  m_Name: CityArt
+  m_EditorClassIdentifier: Assembly-CSharp::KaijuBeatCity.Game.CityArt
+  Houses:
+  - Name: Suburb0
+    Levels:
+    - Mesh: {fileID: 190838267996768348, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -4975039681010054609, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -4287531642062301392, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 3.72
+    Pieces:
+    - Mesh: {fileID: -3685702825831100357, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 2168135528789866050, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -723490836643237326, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 7417383311270506314, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    PieceCenters:
+    - {x: -2.0480778, y: 1.9, z: -2.09}
+    - {x: -2.0102513, y: 1.9, z: 2.09}
+    - {x: 2.0449948, y: 1.9, z: -2.09}
+    - {x: 2.0809486, y: 1.9, z: 2.1030436}
+  - Name: Suburb1
+    Levels:
+    - Mesh: {fileID: -8355433998302660620, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 9022375822101508213, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 7563012837479053748, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 3.72
+    Pieces:
+    - Mesh: {fileID: 1561706019053494532, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -6041700661966177737, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -373613906799690933, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 9178835835372321328, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    PieceCenters:
+    - {x: -2.072039, y: 1.9, z: -2.09}
+    - {x: -1.9158208, y: 1.9, z: 2.09}
+    - {x: 2.0520413, y: 1.9, z: -2.09}
+    - {x: 1.9516039, y: 1.9, z: 2.09}
+  - Name: Suburb2
+    Levels:
+    - Mesh: {fileID: -7503628710522317387, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -7133866437698816344, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 8927265097774676096, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 3.72
+    Pieces:
+    - Mesh: {fileID: 2546475961945165035, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 8211019123859962078, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 719318188709895443, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 4270752935336899935, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    PieceCenters:
+    - {x: -2.0356526, y: 0.8466955, z: -2.09}
+    - {x: -1.9411454, y: 1.9, z: 2.09}
+    - {x: 2.032787, y: 1.9, z: -2.09}
+    - {x: 2.0590117, y: 1.9, z: 2.09}
+  - Name: Suburb3
+    Levels:
+    - Mesh: {fileID: 6125933079902598209, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 4388531150025472083, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -7835988910192678943, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 3.72
+    Pieces:
+    - Mesh: {fileID: 6699493988554617257, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -1007475470240389746, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -3990692084201131399, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 4098937627385836940, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    PieceCenters:
+    - {x: -2.0042613, y: 1.9, z: -2.09}
+    - {x: -2.0696795, y: 1.9, z: 2.09}
+    - {x: 1.9555044, y: 1.9, z: -2.09}
+    - {x: 1.9948858, y: 1.9, z: 2.09}
+  MidRises:
+  - Name: MidRise0Radio
+    Levels:
+    - Mesh: {fileID: 1482388700717207658, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -2829791618082531260, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -4802122156538124811, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 11.915
+    Pieces:
+    - Mesh: {fileID: -459105970338756719, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -4290674468975457697, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -3259151017981290700, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 4830991882651805407, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -3084649114833124659, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 928836138316333407, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    PieceCenters:
+    - {x: -0.013800383, y: 2.808179, z: 1.3364396}
+    - {x: -0, y: 2.2384653, z: -0.9298444}
+    - {x: 1.7880956, y: 6.270361, z: 0.100000024}
+    - {x: -1.7890085, y: 5.4552417, z: 0.22375}
+    - {x: -0.12050009, y: 9.182741, z: 1.448354}
+    - {x: -0.12050009, y: 9.055447, z: -1.4681654}
+  - Name: MidRise1
+    Levels:
+    - Mesh: {fileID: 1915801066667147005, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8725786428017335004, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2000991457265683556, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 12.865
+    Pieces:
+    - Mesh: {fileID: 707696755854313842, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 429889710929285005, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6002630819590204301, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -1196739648429338471, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -6649293978173709390, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -1798001851978667507, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.22015846, y: 2.6705856, z: 1.6885738}
+    - {x: -0.22015834, y: 2.1116607, z: -1.5091369}
+    - {x: 1.4872962, y: 6.3378572, z: 0}
+    - {x: -1.351546, y: 6.7491302, z: -0.00000023841858}
+    - {x: -0, y: 9.948908, z: 1.1112497}
+    - {x: 0.00000023841858, y: 9.871336, z: -1.2148952}
+  - Name: MidRise1Radio
+    Levels:
+    - Mesh: {fileID: 747038830170721255, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -6458469890041176317, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 1288615158602964140, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 14.6
+    Pieces:
+    - Mesh: {fileID: -8253590327080555474, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8711675469300123791, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -6951834319395761015, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -4761490000187177958, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 5985165975987273473, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 2679612566469403987, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.22015846, y: 3.08435, z: 2.0521758}
+    - {x: -0.22015834, y: 2.9010084, z: -1.6469047}
+    - {x: 0.24826014, y: 8.0442505, z: 0}
+    - {x: -0.85333395, y: 7.4809523, z: -0.00000023841858}
+    - {x: -0, y: 10.82414, z: 1.0457501}
+    - {x: 0.00000023841858, y: 10.204898, z: -0.7914244}
+  - Name: MidRise2Radio
+    Levels:
+    - Mesh: {fileID: 1159686752189983545, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 4577996224476325570, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6532197772530175805, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 17.9
+    Pieces:
+    - Mesh: {fileID: 5252921915572941928, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8793032263455378575, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 3447514759946656771, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 7637923468437754764, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8650811437326453425, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6783550376294800788, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: 0.43909144, y: 3.1048381, z: 1.5440687}
+    - {x: -0.43909144, y: 3.2898412, z: -1.6189677}
+    - {x: 1.8113115, y: 9.333458, z: 0.13999999}
+    - {x: -2.1212673, y: 9.151422, z: 0.13999999}
+    - {x: -0.41499996, y: 14.749271, z: 1.3819691}
+    - {x: -0, y: 12.723806, z: -1.7253804}
+  - Name: MidRise3Radio
+    Levels:
+    - Mesh: {fileID: -1967889347450465497, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 3245591253363540418, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6364703790460730292, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 3.990317
+    Height: 13.37
+    Pieces:
+    - Mesh: {fileID: -5976190673303956424, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8316883754323233379, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 2311537198824804637, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -607758335923480728, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 2671935047201923598, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -6637322387987927106, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.17849994, y: 2.5573125, z: 1.6576585}
+    - {x: 0.08719134, y: 2.252267, z: -1.1014513}
+    - {x: 1.5873983, y: 6.8905363, z: 0}
+    - {x: -1.3975191, y: 7.079657, z: -0.00000011920929}
+    - {x: -0, y: 9.363499, z: 1.519139}
+    - {x: -0, y: 10.937712, z: -1.0011095}
+  - Name: MidRise4Radio
+    Levels:
+    - Mesh: {fileID: 1353863514434501823, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 2631552574145224082, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 5013502876732385022, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 17.74
+    Pieces:
+    - Mesh: {fileID: 4002029181788980605, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 1343547582943028743, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -7617827171690336232, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -560421023227672427, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 986786495579832139, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -404604040869506338, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.024999976, y: 2.8686848, z: 1.7831001}
+    - {x: -0.17680001, y: 2.8366387, z: -1.9276693}
+    - {x: 0.7460433, y: 8.711006, z: 0}
+    - {x: -1.06503, y: 9.12107, z: -0.099999905}
+    - {x: -1.95, y: 12.9061165, z: 2.0114114}
+    - {x: -1.95, y: 14.771551, z: -1.4490539}
+  - Name: MidRise5Radio
+    Levels:
+    - Mesh: {fileID: 2254710583424632763, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -6871995563020752175, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 5028047521212241693, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 3.9743
+    Height: 11.915
+    Pieces:
+    - Mesh: {fileID: -8884258559934975667, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -7452125581386394009, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 6460247835004716086, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 644306579272618436, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: -157471365617420926, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    - Mesh: {fileID: 4650233862040034947, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+    PieceCenters:
+    - {x: -0.00000011920929, y: 2.057218, z: 1.4599086}
+    - {x: -0.24265838, y: 2.6583092, z: -1.7352731}
+    - {x: 0.90918803, y: 6.2813354, z: 0.044999957}
+    - {x: -1.4460869, y: 6.341735, z: 0.22714996}
+    - {x: 1.125, y: 9.227581, z: 0.64684904}
+    - {x: 1.125, y: 9.270546, z: -1.1118978}
+  Towers:
+  - Name: TowerDeco
+    Levels:
+    - Mesh: {fileID: 3262916450613291699, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 4109621368859224031, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 7081619306509547654, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 32.1
+    Pieces:
+    - Mesh: {fileID: 7975059313118379496, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -3913978569261021582, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -5322871457466864096, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8651252743147134155, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -994355933044684643, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2989509883602760653, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -328959103307612939, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -3720939542027500387, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: 0.027499795, y: 4.683109, z: 1.0848076}
+    - {x: 0.027499914, y: 4.805292, z: -1.5635676}
+    - {x: 0.6879554, y: 12.420092, z: 0.07500017}
+    - {x: -0.70573413, y: 11.725577, z: 0}
+    - {x: -0, y: 19.48238, z: 0.65916574}
+    - {x: -0, y: 19.99516, z: -0.7236336}
+    - {x: -0, y: 27.36572, z: 0.35000002}
+    - {x: -0.9812532, y: 27.4661, z: -0.08810568}
+  - Name: TowerFlats
+    Levels:
+    - Mesh: {fileID: -3260848299131411325, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -430922119234631108, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8724225931149753531, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.490317
+    HalfDepth: 3.890317
+    Height: 29.52
+    Pieces:
+    - Mesh: {fileID: 6276849307170079611, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -7022427383049389760, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -3423267144012368106, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -5199856865489279520, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -3341273982685147491, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8564777215671085034, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -5057852687506579967, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -568047328995527262, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0, y: 3.8247123, z: 1.5523589}
+    - {x: -0, y: 4.1224403, z: -1.4764727}
+    - {x: 0.25082517, y: 11.876249, z: 0}
+    - {x: -0.9761076, y: 10.761581, z: -0.00000011920929}
+    - {x: -0, y: 18.809727, z: 1.0541298}
+    - {x: -0, y: 18.547255, z: -1.1283116}
+    - {x: 0.87309706, y: 25.492046, z: 0.00000011920929}
+    - {x: -1.1389077, y: 24.930824, z: -0.00000011920929}
+  - Name: TowerGlass
+    Levels:
+    - Mesh: {fileID: 8707979664841709733, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -760355455003753884, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 3676178696703066903, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 32.49
+    Pieces:
+    - Mesh: {fileID: 8372128049009943240, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8272399122040819863, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6978481556587134915, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -1332007289710429012, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8795832247860577510, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -3356287418685752255, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -7592137220686902935, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -244301942469181240, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.2426585, y: 4.4561043, z: 1.5195832}
+    - {x: -0.2426585, y: 4.6268277, z: -0.87861776}
+    - {x: 0.4187559, y: 13.209506, z: -0.19999993}
+    - {x: -0.14401913, y: 12.369392, z: -0.20000017}
+    - {x: -0.00000011920929, y: 19.79959, z: 0.8179594}
+    - {x: 0.00000011920929, y: 19.897022, z: -1.0668607}
+    - {x: 0.30649817, y: 26.290663, z: -0.19999993}
+    - {x: -0.68917096, y: 28.068121, z: -0.20000017}
+  - Name: TowerOffice
+    Levels:
+    - Mesh: {fileID: 6103318384564152359, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2156278524378758145, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2385431652049067224, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 30.29
+    Pieces:
+    - Mesh: {fileID: 6378867811607804968, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 886897035583740067, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -5386275530189765849, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 1371898888246644110, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2976846616546495469, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8139801468029123879, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8849488883832820799, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2631824244766365509, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0, y: 4.821518, z: 2.094973}
+    - {x: -0, y: 4.430106, z: -2.002473}
+    - {x: 0.3586334, y: 11.450891, z: 0.00000011920929}
+    - {x: -0.6415117, y: 11.141022, z: -0.00000011920929}
+    - {x: -0.00000011920929, y: 18.933538, z: 1.7107186}
+    - {x: 0.00000011920929, y: 18.962162, z: -1.4950457}
+    - {x: 0.81246513, y: 25.9333, z: 0.00000011920929}
+    - {x: -0.65936434, y: 26.16703, z: -0.00000011920929}
+  - Name: TowerOfficeTempo
+    Levels:
+    - Mesh: {fileID: 3881748332300824747, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 8055736326485437419, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 5254829434379918601, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 30.29
+    Pieces:
+    - Mesh: {fileID: -1940960448839335119, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8472520706693424694, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 9145042699896746356, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -8027552313196834196, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -1053376276667867121, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -1852160669743473714, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -981807226083775449, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 5221661616250397739, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0, y: 4.7419696, z: 1.0367426}
+    - {x: -0, y: 4.460677, z: -0.89964175}
+    - {x: 0.8737849, y: 11.40313, z: 0.00000011920929}
+    - {x: -0.76494884, y: 11.809053, z: -0.00000011920929}
+    - {x: -0.00000011920929, y: 19.624098, z: 0.9888656}
+    - {x: 0.00000011920929, y: 19.107752, z: -0.9578403}
+    - {x: 1.1705356, y: 25.725601, z: 0.00000011920929}
+    - {x: -1.4218553, y: 25.896414, z: -0.00000011920929}
+  - Name: TowerTerraces
+    Levels:
+    - Mesh: {fileID: 509113663446805599, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 3824183645566181372, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -123856708092863682, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 29.14
+    Pieces:
+    - Mesh: {fileID: -3489621524693413499, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -1527981144967292105, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 4140036872029089833, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -5132917887129096126, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 3327155805663474107, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6115922310389963282, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -6867014317591540460, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -6515771463197298398, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.24265838, y: 4.1210117, z: 0.91180956}
+    - {x: 0.0025000572, y: 3.7009442, z: -1.2165736}
+    - {x: 0.34347165, y: 10.833211, z: 0.00000011920929}
+    - {x: -0.61200535, y: 10.957575, z: -0.035000205}
+    - {x: -0.58500016, y: 18.791046, z: 0.7860019}
+    - {x: -0.56499994, y: 18.474417, z: -0.9342289}
+    - {x: -0.7967229, y: 23.30909, z: -1.2219231}
+    - {x: -1.65, y: 24.898144, z: -0.05496621}
+  - Name: TowerTwins
+    Levels:
+    - Mesh: {fileID: -3247785988326469874, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2177795125632185346, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -7330862952587052468, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 4
+    Height: 31.99
+    Pieces:
+    - Mesh: {fileID: -1815283267171867944, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -9081571011723165026, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 5165387584745807690, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 9199558226323848824, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -4963663209700306352, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 7244012779476825417, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: -2949418798060865893, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 6304774169696818634, guid: cd4c2841b259f2d4dbffe1cf58b9a478, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    PieceCenters:
+    - {x: -0.24265862, y: 4.2796545, z: 1.3074738}
+    - {x: -0, y: 4.7973013, z: -1.0788417}
+    - {x: 1.2530625, y: 12.872045, z: -0.5000001}
+    - {x: -1.3045204, y: 12.203775, z: 0.49999988}
+    - {x: -0, y: 19.770155, z: 0.84462345}
+    - {x: -0, y: 19.187672, z: -0.75681067}
+    - {x: 1.4964898, y: 27.07522, z: -0.5000001}
+    - {x: -1.2520636, y: 25.695724, z: 0.98749995}
+  Billboards:
+  - Name: Billboard0
+    Levels:
+    - Mesh: {fileID: -5416513267024032155, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 1.8500001
+    Height: 12.700001
+    Pieces:
+    - Mesh: {fileID: 1604214392363219279, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -4622796761375705933, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -3642072756498057911, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 3529500427098651171, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 6113262589765503863, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 6302963889793907010, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    PieceCenters:
+    - {x: -0, y: -1.5806243, z: -0.3}
+    - {x: 3.2, y: -0.6755817, z: -0.3}
+    - {x: 2.5986862, y: 6.0628424, z: -0.025000036}
+    - {x: -2.919821, y: 7.375906, z: -0.6250001}
+    - {x: 2.484838, y: 9.804966, z: 0.65}
+    - {x: -1.7359089, y: 10.479338, z: -0.6500001}
+  - Name: Billboard1
+    Levels:
+    - Mesh: {fileID: 5708233354466200155, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 2.0100002
+    Height: 12.700001
+    Pieces:
+    - Mesh: {fileID: -233956997769080490, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -8098239798138437348, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 34772930616287238, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 2920184083742264490, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 1668203572142783323, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 4058696050993403588, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    PieceCenters:
+    - {x: -0, y: -2.0258646, z: -0.3}
+    - {x: -0, y: 1.4931245, z: -0.3}
+    - {x: 3.009529, y: 6.461864, z: 0.62499994}
+    - {x: -2.5912354, y: 6.3887467, z: -0.6500002}
+    - {x: 1.466114, y: 10.410685, z: 0.73}
+    - {x: -1.0498735, y: 10.46496, z: -0.7300002}
+  - Name: Billboard2
+    Levels:
+    - Mesh: {fileID: -1654239942380637112, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    HalfWidth: 3.7
+    HalfDepth: 1.5760846
+    Height: 12.700001
+    Pieces:
+    - Mesh: {fileID: -5575913042534552943, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 1660964783288114068, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -6562706254663664687, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+    - Mesh: {fileID: 2031030674503757478, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 4193059793174791646, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -7051878173447933681, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    PieceCenters:
+    - {x: 3.2, y: 0.71837234, z: -0.3}
+    - {x: -0, y: -1.4395082, z: -0.3}
+    - {x: 2.5478597, y: 6.5977955, z: 0.40888155}
+    - {x: -2.3536751, y: 7.1007757, z: -0.51304245}
+    - {x: 1.177625, y: 10.610308, z: 0.51304233}
+    - {x: -0.07928157, y: 10.561161, z: -0.5130424}
+  Streets:
+  - Name: Street0
+    Levels:
+    - Mesh: {fileID: 7282307373253321955, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -6034362562443620271, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 118215719119880663, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: b8d4936a4c061564f8a1393a5cc2d192, type: 2}
+  - Name: Street1
+    Levels:
+    - Mesh: {fileID: 123453665643755025, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 4740880083106137994, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -7035277700634945783, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: b8d4936a4c061564f8a1393a5cc2d192, type: 2}
+  - Name: Street2
+    Levels:
+    - Mesh: {fileID: -3918145015131093629, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: 2667715757950967766, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+    - Mesh: {fileID: -5528128635736661829, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: cb4951342e8f0cb46ac51b4db8bc45f6, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: b8d4936a4c061564f8a1393a5cc2d192, type: 2}
+  Lots:
+  - Name: Lot0
+    Levels:
+    - Mesh: {fileID: -4366903357875073049, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: f42334791d0f2d2439339bc26f17d5c8, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+    - Mesh: {fileID: 1178078458000407575, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: f42334791d0f2d2439339bc26f17d5c8, type: 2}
+      - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+  - Name: Lot1
+    Levels:
+    - Mesh: {fileID: 6496443463770910481, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+    - Mesh: {fileID: -413511302458883566, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: 8166ab341910d364a80447f1a7cf2f57, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+  - Name: Lot2
+    Levels:
+    - Mesh: {fileID: 3813562503440084575, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 32b294aa4abfe5d49a6eee140f308e4c, type: 2}
+      - {fileID: 2100000, guid: b8d4936a4c061564f8a1393a5cc2d192, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+    - Mesh: {fileID: 3127494254958944376, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 32b294aa4abfe5d49a6eee140f308e4c, type: 2}
+      - {fileID: 2100000, guid: b8d4936a4c061564f8a1393a5cc2d192, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+  - Name: Lot3
+    Levels:
+    - Mesh: {fileID: 5342347998562569639, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+    - Mesh: {fileID: 3334370526511579890, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+      Materials:
+      - {fileID: 2100000, guid: 7b4cac407d6ab3240b61966422884eba, type: 2}
+      - {fileID: 2100000, guid: d2d0fd8904278b44f9d5ffc0ccd58c40, type: 2}
+  Chunks:
+  - Mesh: {fileID: 9018015630165581413, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+    Materials:
+    - {fileID: 2100000, guid: 8d64d8bed1dc720478ff13bb984765a5, type: 2}
+  - Mesh: {fileID: 7204775793832318731, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+    Materials:
+    - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+  - Mesh: {fileID: -8153031615046311938, guid: 4a4b2808784a855478ef5d6000f260ce, type: 3}
+    Materials:
+    - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}
+  Skyline:
+    Mesh: {fileID: 6495208629735201446, guid: 1bd266f68b79576449e7c89467d9160f, type: 3}
+    Materials:
+    - {fileID: 2100000, guid: 9eaf290448cb62842ab88fd5c22a125c, type: 2}

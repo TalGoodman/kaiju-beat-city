@@ -12,6 +12,8 @@ namespace KaijuBeatCity.Game
         public InputAction Smash { get; }
         public InputAction EndRound { get; }
         public InputAction Restart { get; }
+        public InputAction Break { get; }
+        public InputAction Pause { get; }
 
         public GameInput()
         {
@@ -22,6 +24,8 @@ namespace KaijuBeatCity.Game
             EndRound = map.AddAction("End round", InputActionType.Button, "<Keyboard>/enter");
             EndRound.AddBinding("<Keyboard>/numpadEnter");
             Restart = map.AddAction("Restart", InputActionType.Button, "<Keyboard>/r");
+            Break = map.AddAction("Commercial Break", InputActionType.Button, "<Keyboard>/b");
+            Pause = map.AddAction("Pause", InputActionType.Button, "<Keyboard>/escape");
             map.Enable();
         }
 

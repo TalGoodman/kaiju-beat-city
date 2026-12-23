@@ -1,4 +1,4 @@
-"""Small modelling toolkit: palette, materials and a mesh builder. Used by build_art.py."""
+"""Small modelling toolkit: palette, materials and a mesh builder. Used by preview.py and export.py."""
 import math
 
 import bmesh
@@ -10,6 +10,9 @@ from mathutils.bvhtree import BVHTree
 import textures
 
 FLOOR, BAY, SHOP = 0.95, 0.82, 1.65
+
+# How much detail to build. None is for pictures. In the game, 0 is close, 1 is further away and 2 is far away.
+LEVEL = None
 
 # The one fixed palette. Lime always means danger.
 PALETTE = {
@@ -234,16 +237,22 @@ class Part:
         return self
 
     def box(self, at, size, mat, bevel=0.0, rot=None, taper=1.0, slope=0.0):
+        if LEVEL == 2 and (max(size) < 0.7 or sorted(size)[1] < 0.12):
+            return self
         shape = bmesh.new()
         bmesh.ops.create_cube(shape, size=1)
         for v in shape.verts:
             k = taper if v.co.z > 0 else 1.0
             v.co = Vector((v.co.x * size[0] * k, v.co.y * size[1] * k, v.co.z * size[2] + (slope * v.co.x * 2 if v.co.z > 0 else 0)))
-        if bevel:
-            bmesh.ops.bevel(shape, geom=shape.edges[:], offset=bevel, segments=2, profile=0.5, affect="EDGES")
+        if bevel and (LEVEL is None or LEVEL == 0 and bevel > 0.025):
+            bmesh.ops.bevel(shape, geom=shape.edges[:], offset=bevel, segments=2 if LEVEL is None else 1, profile=0.5, affect="EDGES")
         return self._add(shape, Matrix.Translation(at) @ (rot or Matrix()), mat, False)
 
     def ball(self, at, radii, mat, rot=None, detail=24, bend=None, smooth=True):
+        if LEVEL == 2 and (radii if not hasattr(radii, "__len__") else max(radii)) < 0.25:
+            return self
+        if LEVEL:
+            detail = min(detail, 6)
         shape = bmesh.new()
         bmesh.ops.create_uvsphere(shape, u_segments=detail, v_segments=detail // 2, radius=1)
         if bend:
@@ -265,8 +274,10 @@ class Part:
 
     def pipe(self, points, radius, mat):
         """A soft cable through the points."""
+        if LEVEL == 2:
+            return self
         curve = bpy.data.curves.new("pipe", "CURVE")
-        curve.dimensions, curve.bevel_depth, curve.bevel_resolution, curve.resolution_u = "3D", radius, 3, 8
+        curve.dimensions, curve.bevel_depth, curve.bevel_resolution, curve.resolution_u = "3D", radius, 3 if LEVEL is None else 0, 8 if LEVEL is None else 3
         line = curve.splines.new("BEZIER")
         line.bezier_points.add(len(points) - 1)
         for point, position in zip(line.bezier_points, points):
@@ -308,6 +319,10 @@ class Part:
 
     def tube(self, at, bottom, top, height, mat, rot=None, sides=24, smooth=True):
         """A cylinder or cone centred on its own middle."""
+        if LEVEL == 2 and max(bottom, top) < 0.2:
+            return self
+        if LEVEL:
+            sides = min(sides, 8)
         shape = bmesh.new()
         bmesh.ops.create_cone(shape, cap_ends=True, segments=sides, radius1=bottom, radius2=max(top, 0.001), depth=height)
         self._add(shape, Matrix.Translation(at) @ (rot or Matrix()), mat, smooth)
@@ -318,6 +333,10 @@ class Part:
         return self
 
     def ring(self, at, radius, thickness, mat, rot=None, sides=32, tube_sides=10):
+        if LEVEL == 2:
+            return self
+        if LEVEL is not None:
+            sides, tube_sides = min(sides, 14), min(tube_sides, 4)
         shape = bmesh.new()
         rows = []
         for i in range(sides):
@@ -336,6 +355,8 @@ class Part:
 
     def lathe(self, at, profile, mat, rot=None, sides=40):
         """Spins a profile of (radius, height) pairs, listed from the outside bottom to the middle."""
+        if LEVEL:
+            sides = min(sides, 6)
         shape = bmesh.new()
         rows = []
         for radius, height in profile:
@@ -360,15 +381,18 @@ class Part:
             j = (i + 1) % 4
             shape.faces.new((front[j], front[i], back[i], back[j]))
         bmesh.ops.recalc_face_normals(shape, faces=shape.faces[:])
-        bmesh.ops.bevel(shape, geom=shape.edges[:], offset=0.12, segments=2, profile=0.5, affect="EDGES")
+        if LEVEL is None:
+            bmesh.ops.bevel(shape, geom=shape.edges[:], offset=0.12, segments=2, profile=0.5, affect="EDGES")
         return self._add(shape, Matrix.Translation(at), mat, False)
 
     def text(self, words, at, size, mat, rot=None, depth=0.08, stacked=False):
+        if LEVEL and size < (0.3 if LEVEL == 1 else 0.6):
+            return self
         curve = bpy.data.curves.new("words", "FONT")
         curve.body = "\n".join(words) if stacked else words
         curve.size = size
-        curve.extrude = depth
-        curve.resolution_u = 2
+        curve.extrude = 0 if LEVEL else depth
+        curve.resolution_u = 2 if LEVEL is None else 1
         curve.align_x, curve.align_y = "CENTER", "CENTER"
         curve.space_line = 0.8
         curve.offset = size * 0.018
@@ -404,7 +428,9 @@ class Part:
     def finish(self, pivot=(0, 0, 0), parent=None, scale=1.0):
         pivot = Vector(pivot)
         self.mesh.transform(Matrix.Scale(scale, 4))
-        uv = self.mesh.loops.layers.uv["UVMap"]
+        # At low detail a small model can end up with no parts at all.
+        layers = self.mesh.loops.layers.uv
+        uv = layers.get("UVMap") or layers.new("UVMap")
         for face in self.mesh.faces:
             repeat = textures.TILES.get(self.materials[face.material_index], (0, 0, 0))[2]
             if repeat:

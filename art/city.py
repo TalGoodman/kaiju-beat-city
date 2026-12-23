@@ -517,6 +517,71 @@ def chunks():
     return made
 
 
+def bench():
+    part = Part("Bench")
+    part.box((0, 0, 0.2), (0.9, 0.26, 0.04), "Awning").box((0, 0.13, 0.36), (0.9, 0.04, 0.2), "Awning", rot=turn(x=-10))
+    for x in (-0.36, 0.36):
+        part.box((x, 0, 0.1), (0.05, 0.24, 0.2), "SteelDark")
+    return part.finish()
+
+
+def stall(index):
+    """A night market stall with a striped roof."""
+    part = Part(f"Stall{index}")
+    stripe, light = (("Awning", "NeonAmber"), ("Leaf", "NeonPink"), ("WallBlue", "NeonCyan"))[index]
+    part.box((0, 0, 0.32), (1.5, 0.8, 0.6), "Cabinet", 0.03).box((0, 0, 0.65), (1.6, 0.9, 0.06), "Cream")
+    for i in range(6):
+        part.box(((i - 2.5) * 0.23, -0.1, 0.75), (0.18, 0.5, 0.14), ("Gold", "Awning", "Leaf")[(i + index) % 3], 0.02)
+    for x in (-0.76, 0.76):
+        for y in (-0.42, 0.42):
+            part.box((x, y, 0.75), (0.04, 0.04, 1.5), "SteelDark")
+    for i in range(7):
+        part.box(((i - 3) * 0.25, 0, 1.52), (0.25, 1.3, 0.05), stripe if i % 2 else "Cream", rot=turn(x=9))
+    part.box((0, -0.6, 1.4), (1.7, 0.03, 0.05), light)
+    return part.finish()
+
+
+def fountain():
+    part = Part("Fountain")
+    part.lathe((0, 0, 0.1), [(1.5, 0), (1.5, 0.35), (1.3, 0.38), (1.28, 0.2), (0, 0.2)], "Cement", sides=20)
+    part.tube((0, 0, 0.31), 1.28, 1.28, 0.02, "WindowCyan", sides=20)
+    part.lathe((0, 0, 0.3), [(0.22, 0), (0.12, 0.6), (0.7, 0.8), (0.66, 0.86), (0, 0.78)], "Cement", sides=14)
+    part.ball((0, 0, 1.2), (0.16, 0.16, 0.24), "WindowCyan", detail=8)
+    return part.finish()
+
+
+def lot_ground(index):
+    """The floor of an empty lot: a park, a car park, a market square or a ball court."""
+    part = Part(f"LotGround{index}")
+    if index == 0:
+        part.box((0, 0, 0.13), (7.4, 8.2, 0.08), "Lawn", 0.02)
+        part.box((0, 0, 0.16), (0.9, 8.2, 0.05), "Paving").box((0, 0, 0.165), (7.4, 0.9, 0.05), "Paving")
+        part.tube((0, 0, 0.17), 1.9, 1.9, 0.06, "Paving", sides=24)
+    elif index == 1:
+        part.box((0, 0, 0.12), (7.3, 8.1, 0.06), "Tar")
+        for i in range(6):
+            for y in (-2.9, 2.9):
+                part.box(((i - 2.5) * 1.25, y, 0.155), (0.05, 1.9, 0.02), "Paint")
+    elif index == 2:
+        part.box((0, 0, 0.13), (7.5, 8.3, 0.06), "Paving")
+    else:
+        part.box((0, 0, 0.13), (6.8, 7.8, 0.06), "WallTeal").box((0, 0, 0.165), (5.4, 6.8, 0.03), "WallRose")
+        for x, y, w, d in ((0, 3.4, 5.4, 0.06), (0, -3.4, 5.4, 0.06), (2.7, 0, 0.06, 6.8), (-2.7, 0, 0.06, 6.8), (0, 0, 5.4, 0.06)):
+            part.box((x, y, 0.185), (w, d, 0.02), "Paint")
+        for i in range(20):
+            a = i / 20 * math.tau
+            part.box((math.cos(a) * 0.9, math.sin(a) * 0.9, 0.185), (0.06, 0.3, 0.02), "Paint", rot=turn(z=math.degrees(a)))
+    return part.finish()
+
+
+def hoop():
+    part = Part("Hoop")
+    part.tube((0, 0.5, 1.0), 0.05, 0.05, 2.0, "SteelDark", sides=8).box((0, 0.25, 1.9), (0.05, 0.5, 0.05), "SteelDark")
+    part.box((0, 0, 1.95), (1.0, 0.05, 0.65), "Cream").box((0, -0.03, 1.85), (0.4, 0.02, 0.26), "Awning")
+    part.ring((0, -0.24, 1.72), 0.2, 0.02, "NeonAmber", sides=12, tube_sides=4)
+    return part.finish()
+
+
 PRODUCTS = [
     ("SOUP\nSHOES", "SLURP AS YOU STROLL", "NeonPink", "WallPlum"),
     ("MAYBE\nGLUE", "IT MIGHT HOLD", "NeonCyan", "WallBlue"),

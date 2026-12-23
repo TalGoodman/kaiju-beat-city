@@ -29,10 +29,13 @@ namespace KaijuBeatCity.Listening
         public bool Hearing { get; private set; }
         public float SilentSeconds { get; private set; }
 
+        /// <summary>While true, the beat carries on at the last known tempo and ignores what is heard.</summary>
+        public bool HoldTempo { get; set; }
+
         void Awake()
         {
             Source = listener;
-            analyzer = new StandInAnalyzer(SystemAudioListener.SampleRate);
+            analyzer = new MusicAnalyzer(SystemAudioListener.SampleRate);
         }
 
         void Update()
@@ -52,7 +55,7 @@ namespace KaijuBeatCity.Listening
             SilentSeconds = Hearing ? 0f : SilentSeconds + deltaTime;
 
             UpdateSongTime(deltaTime);
-            Beat.Advance(SongTime, Frame.NextBeatTime + offset, Hearing ? Frame.Tempo : 0f, deltaTime);
+            Beat.Advance(SongTime, Frame.NextBeatTime + offset, Hearing && !HoldTempo ? Frame.Tempo : 0f, deltaTime);
         }
 
         void UpdateSongTime(float deltaTime)

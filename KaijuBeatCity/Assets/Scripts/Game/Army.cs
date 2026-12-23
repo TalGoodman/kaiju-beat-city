@@ -34,9 +34,12 @@ namespace KaijuBeatCity.Game
         float untilNext;
         int sent;
 
+        /// <summary>Nobody shoots and nobody new arrives.</summary>
+        public bool HoldFire { get; set; }
+
         sealed class Vehicle
         {
-            public Transform Body;
+            public Transform Body, Turret, Rotor;
             public bool Flies;
             public float Reload, Age, Side;
         }
@@ -62,12 +65,16 @@ namespace KaijuBeatCity.Game
             shots.Clear();
             untilNext = SafeSeconds;
             sent = 0;
+            HoldFire = false;
         }
 
         /// <returns>Damage the kaiju took this frame.</returns>
         public float Tick(Kaiju kaiju, float roundSeconds, MusicSection section, float deltaTime)
         {
-            untilNext -= deltaTime * (section == MusicSection.Calm ? 1f / quietGapFactor : 1f);
+            if (!HoldFire)
+            {
+                untilNext -= deltaTime * (section == MusicSection.Calm ? 1f / quietGapFactor : 1f);
+            }
             if (untilNext <= 0f)
             {
                 untilNext = Mathf.Lerp(firstGapSeconds, lastGapSeconds, roundSeconds / gapShrinkSeconds);
@@ -81,7 +88,7 @@ namespace KaijuBeatCity.Game
                     vehicles.RemoveAt(i);
                 }
             }
-            return TickShots(kaiju.Position, deltaTime);
+            return TickShots(kaiju, deltaTime);
         }
 
         public Wreckage Damage(Vector3 center, float radius)
@@ -95,7 +102,10 @@ namespace KaijuBeatCity.Game
                     continue;
                 }
                 wreckage.Add(vehicles[i].Flies ? 5f : 3f);
-                debris.Burst(vehicles[i].Body.position, 1.5f, 7);
+                Vector3 wreck = vehicles[i].Body.position;
+                debris.Burst(wreck, 1.5f, 5);
+                debris.Spark(wreck, 14, 13f);
+                debris.Puff(wreck, 5f, Vector3.up * 4f);
                 Store(vehicles[i]);
                 vehicles.RemoveAt(i);
             }
@@ -123,6 +133,8 @@ namespace KaijuBeatCity.Game
             vehicles.Add(new Vehicle
             {
                 Body = body,
+                Turret = body.Find("Turret"),
+                Rotor = body.Find("Rotor"),
                 Flies = flies,
                 Reload = Random.Range(0.5f, 1.5f),
                 Side = Random.Range(0f, Mathf.PI * 2f)
@@ -141,17 +153,27 @@ namespace KaijuBeatCity.Game
                 var hover = new Vector3(target.x + 15f * Mathf.Sin(vehicle.Age * 0.6f + vehicle.Side), 11f, target.z + ahead);
                 position = Vector3.Lerp(position, hover, 1f - Mathf.Exp(-2.2f * deltaTime));
                 vehicle.Body.position = position;
+                vehicle.Rotor.Rotate(0f, 1100f * deltaTime, 0f, Space.Self);
             }
             Vector3 toKaiju = target - position;
             toKaiju.y = 0f;
             if (toKaiju.sqrMagnitude > 0.01f)
             {
-                vehicle.Body.rotation = Quaternion.LookRotation(toKaiju);
+                // A tank turns its turret, a helicopter turns and dips its nose.
+                Quaternion aim = Quaternion.LookRotation(toKaiju);
+                if (vehicle.Flies)
+                {
+                    vehicle.Body.rotation = aim * Quaternion.Euler(9f, 0f, 0f);
+                }
+                else
+                {
+                    vehicle.Turret.rotation = aim;
+                }
             }
 
             float distance = position.z - target.z;
             vehicle.Reload -= deltaTime;
-            if (vehicle.Reload <= 0f && distance > 9f && distance < TankRange)
+            if (vehicle.Reload <= 0f && !HoldFire && distance > 9f && distance < TankRange)
             {
                 vehicle.Reload = vehicle.Flies ? helicopterReload : tankReload;
                 Fire(vehicle, kaiju);
@@ -161,7 +183,8 @@ namespace KaijuBeatCity.Game
 
         void Fire(Vehicle vehicle, Kaiju kaiju)
         {
-            Vector3 from = vehicle.Body.position + (vehicle.Flies ? Vector3.down : Vector3.up * 1.6f) + vehicle.Body.forward * 2.5f;
+            Transform gun = vehicle.Flies ? vehicle.Body : vehicle.Turret;
+            Vector3 from = gun.position + (vehicle.Flies ? Vector3.down : Vector3.up * 0.4f) + gun.forward * 2.6f;
             Vector3 aim = kaiju.Position + Vector3.up * AimHeight;
             float seconds = Vector3.Distance(from, aim) / (shotSpeed + kaiju.ForwardSpeed);
             aim.z += kaiju.ForwardSpeed * seconds;
@@ -169,6 +192,8 @@ namespace KaijuBeatCity.Game
             Transform body = Take(spareShots, shotPrefab);
             body.position = from;
             body.rotation = Quaternion.LookRotation(aim - from);
+            body.GetComponent<TrailRenderer>().Clear();
+            debris.Spark(from, 4, 6f);
             shots.Add(new Shot
             {
                 Body = body,
@@ -178,7 +203,7 @@ namespace KaijuBeatCity.Game
             });
         }
 
-        float TickShots(Vector3 kaiju, float deltaTime)
+        float TickShots(Kaiju kaiju, float deltaTime)
         {
             float damage = 0f;
             for (int i = shots.Count - 1; i >= 0; i--)
@@ -189,13 +214,14 @@ namespace KaijuBeatCity.Game
                 shot.Body.position = position;
                 shots[i] = shot;
 
-                float x = position.x - kaiju.x, z = position.z - kaiju.z;
-                float reach = Kaiju.Radius + ShotRadius;
+                float x = position.x - kaiju.Position.x, z = position.z - kaiju.Position.z;
+                float reach = kaiju.Radius + ShotRadius;
                 bool hit = x * x + z * z < reach * reach;
                 if (hit)
                 {
                     damage += shot.Damage;
-                    debris.Burst(position, 0.5f, 2);
+                    debris.Spark(position, 12, 11f);
+                    debris.Puff(position, 2.5f, Vector3.up * 2f);
                 }
                 if (hit || shot.Life <= 0f || z < -15f)
                 {
