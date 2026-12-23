@@ -54,6 +54,7 @@
             <ui:Button name="settingsButton" text="Settings" class="button" />
             <ui:Button name="quitButton" text="Quit" class="button" />
             <ui:Label name="best" class="note" />
+            <ui:Label text="With your music, the game listens to what your computer plays. Nothing is saved or sent." class="small-print" />
         </ui:VisualElement>
 
         <ui:VisualElement name="songsPage" class="page page--center">
@@ -88,12 +89,5 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:VisualElement name="warningPage" class="page page--dark">
-            <ui:Label text="Flashing lights" class="heading" />
-            <ui:Label text="This game has flashing lights and patterns that move with the music. If you are sensitive to them, turn on Reduce flashing." class="message message--narrow" />
-            <ui:Toggle name="warningFlashing" label="Reduce flashing" class="setting" />
-            <ui:Button name="warningGo" text="Continue" class="button button--main" />
-            <ui:Label text="The game listens to the music your computer plays. The sound stays in memory for a few seconds at most, and is never saved or sent." class="details message--narrow" />
-        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

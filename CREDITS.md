@@ -22,3 +22,8 @@ blender --background --factory-startup --python music/songs.py -- KaijuBeatCity/
 Womp, the city, the army and the billboards are made by the Python scripts in
 `art/`, with Blender. The stomps, roars and crashes are made in code while the
 game runs.
+
+## Code by others
+
+- [miniaudio](https://miniaud.io) by David Reid, used to listen to the
+  computer's sound. Public domain or MIT No Attribution, as you prefer.

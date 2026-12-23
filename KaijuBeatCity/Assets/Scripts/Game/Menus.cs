@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace KaijuBeatCity.Game
 {
-    /// <summary>The warning at startup, the title, the song list, settings, pause and results.</summary>
+    /// <summary>The title, the song list, settings, pause and results.</summary>
     [RequireComponent(typeof(UIDocument))]
     [DefaultExecutionOrder(90)]
     public sealed class Menus : MonoBehaviour
@@ -14,24 +14,23 @@ namespace KaijuBeatCity.Game
         [SerializeField] RoundController round;
         [SerializeField] GameSounds sounds;
 
-        VisualElement warningPage, title, songsPage, panelPage, settingsPage, songButtons;
+        VisualElement title, songsPage, panelPage, settingsPage, songButtons;
         VisualElement[] pages;
         Label best, rank, heading, message, details;
         Button panelMain, songsButton;
         Slider volume;
-        Toggle reduceFlashing, warningFlashing, fullscreen;
+        Toggle reduceFlashing, fullscreen;
         VisualElement shown;
-        bool warned, inSettings, inSongs;
+        bool inSettings, inSongs;
 
         void OnEnable()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
-            warningPage = root.Q("warningPage");
             title = root.Q("title");
             songsPage = root.Q("songsPage");
             panelPage = root.Q("panelPage");
             settingsPage = root.Q("settingsPage");
-            pages = new[] { title, songsPage, panelPage, settingsPage, warningPage };
+            pages = new[] { title, songsPage, panelPage, settingsPage };
             songButtons = root.Q("songButtons");
             best = root.Q<Label>("best");
             rank = root.Q<Label>("rank");
@@ -39,7 +38,6 @@ namespace KaijuBeatCity.Game
             message = root.Q<Label>("message");
             details = root.Q<Label>("details");
 
-            OnClick(root, "warningGo", () => warned = true);
             OnClick(root, "listenButton", () => round.StartRound(null));
             songsButton = OnClick(root, "songsButton", () => inSongs = true);
             OnClick(root, "songsBack", () => inSongs = false);
@@ -52,14 +50,11 @@ namespace KaijuBeatCity.Game
 
             volume = root.Q<Slider>("volume");
             reduceFlashing = root.Q<Toggle>("reduceFlashing");
-            warningFlashing = root.Q<Toggle>("warningFlashing");
             fullscreen = root.Q<Toggle>("fullscreen");
             volume.RegisterValueChangedCallback(change => GameSettings.Volume = change.newValue);
             volume.RegisterCallback<PointerCaptureOutEvent>(_ => sounds.Click());
             reduceFlashing.RegisterValueChangedCallback(change => GameSettings.ReduceFlashing = change.newValue);
-            warningFlashing.RegisterValueChangedCallback(change => GameSettings.ReduceFlashing = change.newValue);
             fullscreen.RegisterValueChangedCallback(change => GameSettings.Fullscreen = change.newValue);
-            warningFlashing.SetValueWithoutNotify(GameSettings.ReduceFlashing);
             FillSongs();
             foreach (VisualElement page in pages)
             {
@@ -164,10 +159,6 @@ namespace KaijuBeatCity.Game
 
         VisualElement Wanted()
         {
-            if (!warned)
-            {
-                return warningPage;
-            }
             if (inSettings)
             {
                 return settingsPage;

@@ -240,12 +240,6 @@
     background-color: rgba(4, 7, 15, 0.5);
 }
 
-.page--dark {
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(6, 11, 24);
-}
-
 .logo {
     font-size: 168px;
     -unity-font-style: bold;
@@ -304,10 +298,6 @@
     -unity-text-align: middle-center;
 }
 
-.message--narrow {
-    max-width: 1000px;
-}
-
 .details {
     margin-top: 6px;
     margin-bottom: 14px;
@@ -321,6 +311,17 @@
     margin-top: 26px;
     font-size: 28px;
     color: rgb(255, 178, 70);
+}
+
+.small-print {
+    position: absolute;
+    left: 130px;
+    bottom: 34px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 22px;
+    color: rgb(214, 226, 250);
+    background-color: rgba(6, 11, 24, 0.8);
 }
 
 .list {
