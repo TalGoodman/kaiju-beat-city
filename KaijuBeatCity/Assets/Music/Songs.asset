@@ -12,4 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18656e1128af35f429107b33a6e2d071, type: 3}
   m_Name: Songs
   m_EditorClassIdentifier: Assembly-CSharp::KaijuBeatCity.Listening.SongList
-  Songs: []
+  Songs:
+  - Title: Moon Tea
+    Artist: Kaiju Beat City
+    Licence: Made for this game
+    Clip: {fileID: 8300000, guid: 059c916012425a44a827bb12add82007, type: 3}
+  - Title: Traffic Jam Disco
+    Artist: Kaiju Beat City
+    Licence: Made for this game
+    Clip: {fileID: 8300000, guid: 53fb3d9f696dcf94a8c5de93fca84126, type: 3}
+  - Title: Big Womp
+    Artist: Kaiju Beat City
+    Licence: Made for this game
+    Clip: {fileID: 8300000, guid: b261f569306bd064cb923b965080da4e, type: 3}

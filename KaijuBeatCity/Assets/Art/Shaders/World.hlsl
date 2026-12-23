@@ -125,7 +125,7 @@ half3 RageSky(half3 color)
 half3 Haze(half3 color, float3 position)
 {
     float away = distance(position, GetCameraPositionWS());
-    float amount = saturate(pow(away / _KaijuHaze.w, 1.15) * 0.92);
+    float amount = saturate(pow(max(away / _KaijuHaze.w, 0.0001), 1.15) * 0.92);
     return lerp(color, RageSky(_KaijuHaze.rgb), amount);
 }
 

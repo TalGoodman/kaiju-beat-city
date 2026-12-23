@@ -73,6 +73,9 @@ namespace KaijuBeatCity.Game
         /// <summary>The tower that stands where a built-in song drops. Null when there is none.</summary>
         public Building Landmark { get; private set; }
 
+        /// <summary>The tallest tower shakes but stands while this is on, so that it falls on the drop and not before.</summary>
+        public bool LandmarkHolds { get; set; }
+
         sealed class Row
         {
             public int Index, Level;
@@ -309,6 +312,10 @@ namespace KaijuBeatCity.Game
 
         Wreckage Hurt(Row row, int column, float damage, bool showFlash, Vector3 from)
         {
+            if (LandmarkHolds && row.Cells[column] == Landmark)
+            {
+                damage = 0f;
+            }
             var wreckage = new Wreckage();
             Building building = row.Cells[column];
             building.Hurt(damage, showFlash, from);

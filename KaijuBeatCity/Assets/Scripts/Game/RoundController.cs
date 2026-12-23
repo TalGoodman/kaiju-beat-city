@@ -386,6 +386,7 @@ namespace KaijuBeatCity.Game
         void MeetLandmark()
         {
             double left = Song != null ? songs.BiggestDrop - songs.Position : double.NaN;
+            city.LandmarkHolds = left > BeatWindow;
             if (!(left > 0))
             {
                 kaiju.Pace = 1f;
