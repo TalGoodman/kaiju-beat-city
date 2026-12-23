@@ -25,12 +25,14 @@ namespace KaijuBeatCity.Game
         // Music that plays in a loop never goes quiet, so a round also has a time limit.
         public const float LongestRoundSeconds = 300f;
 
-        const float BeatWindow = 0.12f;
+        public const float BeatWindow = 0.12f;
         const float PressGapSeconds = 0.15f;
         const float WaitForBeatSeconds = 10f;
         const int CountdownBeats = 4;
         const float TrampleDamagePerSecond = 80f;
         const float HurtGapSeconds = 0.4f;
+        // After an off-beat smash a press sooner than this many beats is weak too, so hammering Space never pays.
+        const float RecoveryBeats = 0.55f;
         // A round ended after a few seconds is ranked as if it had lasted this long.
         const float ShortestRankedSeconds = 30f;
         const float LandmarkAhead = 215f;
@@ -63,7 +65,7 @@ namespace KaijuBeatCity.Game
         [SerializeField, Range(0f, 1f)] float laserLevel = 0.6f, laserJump = 0.18f;
 
         [Header("Rank: destruction per minute")]
-        [SerializeField] float rankS = 680f;
+        [SerializeField] float rankS = 620f;
         [SerializeField] float rankA = 430f, rankB = 250f, rankC = 120f;
 
         static readonly Color StepColor = new Color32(70, 200, 255, 255);
@@ -74,7 +76,7 @@ namespace KaijuBeatCity.Game
         GameInput input;
         float sinceSmash, sinceHurt, sinceLaser, waited, usualMid;
         int countdownStart, resumedFrame = -1;
-        bool landmarkPlaced;
+        bool landmarkPlaced, missed;
         Vector3 landmark;
 
         public RoundState State { get; private set; } = RoundState.Title;
@@ -232,6 +234,7 @@ namespace KaijuBeatCity.Game
             Combo = BestCombo = 0;
             OnBreak = NewBest = landmarkPlaced = false;
             sinceSmash = sinceHurt = 1f;
+            missed = false;
             sinceLaser = 0f;
             music.HoldTempo = false;
             kaiju.Place(Vector3.zero);
@@ -457,8 +460,10 @@ namespace KaijuBeatCity.Game
 
         void Smash()
         {
+            bool recovering = missed && sinceSmash < RecoveryBeats * music.Beat.Interval;
             sinceSmash = 0f;
-            bool onBeat = music.Beat.TryHit(music.SongTime, BeatWindow, out float error);
+            bool onBeat = music.Beat.TryHit(music.SongTime, BeatWindow, out float error) && !recovering;
+            missed = !onBeat;
             Combo = onBeat ? Combo + 1 : 0;
             BestCombo = Mathf.Max(BestCombo, Combo);
 

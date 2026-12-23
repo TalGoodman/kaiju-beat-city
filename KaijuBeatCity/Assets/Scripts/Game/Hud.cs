@@ -63,7 +63,7 @@ namespace KaijuBeatCity.Game
         {
             judgeLeft = JudgeSeconds;
             comboPop = onBeat ? 1f : 0f;
-            judge.text = onBeat ? "ON THE BEAT!" : error < 0f ? "Too early" : "Too late";
+            judge.text = onBeat ? "ON THE BEAT!" : Mathf.Abs(error) <= RoundController.BeatWindow ? "Not so fast!" : error < 0f ? "Too early" : "Too late";
             judge.style.color = onBeat ? OnBeatColor : OffBeatColor;
         }
 
