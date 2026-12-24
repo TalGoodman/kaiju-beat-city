@@ -15,16 +15,18 @@ namespace KaijuBeatCity.Game
         const float LastSeconds = 10f;
         const float KeysSeconds = 20f;
         const float RefusedSeconds = 1.6f;
+        const float ReadySeconds = 4f;
 
         static readonly Color OnBeatColor = new Color32(255, 226, 150, 255);
         static readonly Color OffBeatColor = new Color32(170, 194, 232, 255);
 
         [SerializeField] RoundController round;
 
-        VisualElement play, count, keys, healthFill, leftMarker, rightMarker, beatTarget, hurtEdge, rageEdge, banner, bannerFill;
-        Label score, time, judge, combo, music, countNumber, countText, bannerTitle, bannerText;
+        VisualElement play, count, keys, healthFill, leftMarker, rightMarker, beatTarget, hurtEdge, rageEdge, banner, bannerFill, recharge, rechargeFill;
+        Label score, time, judge, combo, music, countNumber, countText, bannerTitle, bannerText, rechargeText;
         Texture2D edge;
-        float judgeLeft, hurtLeft, comboPop, shownScore, shownHealth;
+        float judgeLeft, hurtLeft, comboPop, shownScore, shownHealth, readyLeft;
+        bool recharging;
 
         void OnEnable()
         {
@@ -42,6 +44,8 @@ namespace KaijuBeatCity.Game
             edge = MakeEdge();
             hurtEdge.style.backgroundImage = rageEdge.style.backgroundImage = edge;
             bannerFill = root.Q("bannerFill");
+            recharge = root.Q("recharge");
+            rechargeFill = root.Q("rechargeFill");
             score = root.Q<Label>("score");
             time = root.Q<Label>("time");
             judge = root.Q<Label>("judge");
@@ -51,6 +55,7 @@ namespace KaijuBeatCity.Game
             countText = root.Q<Label>("countText");
             bannerTitle = root.Q<Label>("bannerTitle");
             bannerText = root.Q<Label>("bannerText");
+            rechargeText = root.Q<Label>("rechargeText");
             round.Smashed += ShowJudgement;
             round.Hurt += ShowHurt;
             round.BreakRefused += ShowRefused;
@@ -84,7 +89,7 @@ namespace KaijuBeatCity.Game
         {
             judgeLeft = RefusedSeconds;
             comboPop = 0f;
-            judge.text = $"Next break in {Mathf.CeilToInt(round.BreakRecharge)} s";
+            judge.text = "Break not ready yet";
             judge.style.color = OffBeatColor;
         }
 
@@ -96,6 +101,7 @@ namespace KaijuBeatCity.Game
             UpdateCount(state);
             UpdateNumbers(Time.deltaTime);
             UpdateBanner();
+            UpdateRecharge(Time.deltaTime);
             UpdateBeat();
         }
 
@@ -113,7 +119,8 @@ namespace KaijuBeatCity.Game
                     : problem;
                 shownScore = 0f;
                 shownHealth = 1f;
-                judgeLeft = hurtLeft = 0f;
+                judgeLeft = hurtLeft = readyLeft = 0f;
+                recharging = false;
             }
             else if (state == RoundState.Countdown)
             {
@@ -147,6 +154,25 @@ namespace KaijuBeatCity.Game
             judge.style.opacity = Mathf.Clamp01(judgeLeft / JudgeSeconds * 2f);
             judge.style.scale = new Scale(Vector3.one * (1f + comboPop * 0.25f));
             hurtEdge.style.opacity = hurtLeft / HurtSeconds * 0.8f * FlashLimit.Strength;
+        }
+
+        /// <summary>After a Commercial Break this counts down to the next one, and then says for a moment that it is ready.</summary>
+        void UpdateRecharge(float deltaTime)
+        {
+            bool wasRecharging = recharging;
+            recharging = !round.OnBreak && round.BreakRecharge > 0f;
+            readyLeft = round.OnBreak ? 0f
+                : wasRecharging && !recharging ? ReadySeconds
+                : Mathf.Max(0f, readyLeft - deltaTime);
+            bool ready = readyLeft > 0f;
+            Show(recharge, recharging || ready);
+            if (!recharging && !ready)
+            {
+                return;
+            }
+            rechargeText.text = ready ? "Break ready: press B" : $"Next break in {Mathf.CeilToInt(round.BreakRecharge)} s";
+            rechargeText.EnableInClassList("recharge__text--ready", ready);
+            rechargeFill.style.width = Length.Percent(round.BreakCharge * 100f);
         }
 
         void UpdateBanner()

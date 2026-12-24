@@ -12,6 +12,12 @@
                         <ui:VisualElement name="healthFill" class="bar__fill bar__fill--health" />
                     </ui:VisualElement>
                     <ui:Label name="combo" class="combo" />
+                    <ui:VisualElement name="recharge" class="recharge">
+                        <ui:Label name="rechargeText" class="recharge__text" />
+                        <ui:VisualElement class="bar bar--recharge">
+                            <ui:VisualElement name="rechargeFill" class="bar__fill bar__fill--advert" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement class="middle" picking-mode="Ignore">
                     <ui:Label text="Survive the song. Smash everything." class="goal" />

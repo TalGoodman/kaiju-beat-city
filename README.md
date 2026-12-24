@@ -50,7 +50,8 @@ much less than smashing them.
 
 **Adverts in your music?** Press `B`. Billboards rise, Womp gets furious, the
 army holds its fire, and smashing billboards scores double. A break lasts up to
-60 seconds. The next one is ready after as long as the last one took.
+60 seconds. The next one is ready after as long as the last one took, but at
+least 10 seconds. A countdown under Womp's health shows how long is left.
 
 **Flashing lights:** the game has bright lights that move with the music. It
 never flashes the whole screen more than 3 times a second. **Settings** has a

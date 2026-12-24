@@ -84,7 +84,7 @@ namespace KaijuBeatCity.Game
         static readonly Color WeakColor = new Color32(90, 90, 130, 255);
 
         GameInput input;
-        float sinceSmash, sinceHurt, sinceLaser, waited, usualMid, breakTook;
+        float sinceSmash, sinceHurt, sinceLaser, waited, usualMid, breakTook, rechargeTime;
         Transform eye;
         int countdownStart, resumedFrame = -1;
         bool landmarkPlaced, missed;
@@ -117,6 +117,9 @@ namespace KaijuBeatCity.Game
 
         /// <summary>Seconds until the next Commercial Break can start.</summary>
         public float BreakRecharge { get; private set; }
+
+        /// <summary>From 0, just after a break, to 1 when the next one is ready.</summary>
+        public float BreakCharge => BreakRecharge > 0f ? 1f - BreakRecharge / rechargeTime : 1f;
 
         /// <summary>How long the player has been waiting without any music.</summary>
         public float WaitedForMusic { get; private set; }
@@ -411,7 +414,7 @@ namespace KaijuBeatCity.Game
             }
             OnBreak = false;
             BreakLeft = 0f;
-            BreakRecharge = Mathf.Max(ShortestRechargeSeconds, breakTook);
+            BreakRecharge = rechargeTime = Mathf.Max(ShortestRechargeSeconds, breakTook);
             music.HoldTempo = false;
             city.EndBreak();
             BreakEnded?.Invoke();
