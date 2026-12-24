@@ -38,6 +38,20 @@ namespace KaijuBeatCity.Analysis.Tests
             return worst;
         }
 
+        /// <summary>How often the tempo changed to about half or double after the warm-up.</summary>
+        public int OctaveJumps()
+        {
+            int jumps = 0;
+            double before = 0;
+            foreach (MusicFrame frame in Frames)
+            {
+                if (frame.Time < WarmUp || frame.Tempo <= 0) continue;
+                if (before > 0 && Math.Abs(Math.Log(frame.Tempo / before, 2)) > 0.8) jumps++;
+                before = frame.Tempo;
+            }
+            return jumps;
+        }
+
         /// <summary>
         /// Beat times that would have started a footstep: the first moment NextBeatTime comes within
         /// 200 ms counts, once per predicted beat, even if the prediction jumps afterwards.

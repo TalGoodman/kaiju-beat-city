@@ -47,6 +47,24 @@ namespace KaijuBeatCity.Analysis.Tests
             Kick = "X-----------", Snare = "----x---x---", ClosedHat = "x-x-x-x-x-x-", OpenHat = "------------",
             Bass = "x-----x---x-"
         };
+        public static readonly Style HalfTime = new Style
+        {
+            Name = "half time",
+            Kick = "X---------x-----", Snare = "--------X-------", ClosedHat = "x-x-x-x-x-x-x-x-", OpenHat = "----------------",
+            Bass = "x-----x---x-----"
+        };
+        public static readonly Style HalfTimeBusyHats = new Style
+        {
+            Name = "half time, busy hats",
+            Kick = "X-----x---X-----", Snare = "--------X-------", ClosedHat = "xxxxxxxxxxxxxxxx", OpenHat = "----------------",
+            Bass = "x---x-----x-x---"
+        };
+        public static readonly Style DoubleTime = new Style
+        {
+            Name = "double time",
+            Kick = "X---X---X---X---", Snare = "--X---X---X---X-", ClosedHat = "x-x-x-x-x-x-x-x-", OpenHat = "----------------",
+            Bass = "x-x-x-x-x-x-x-x-"
+        };
         public static readonly Style NoDrums = new Style
         {
             Name = "no drums",
@@ -115,11 +133,11 @@ namespace KaijuBeatCity.Analysis.Tests
 
         public static Song Make(Style style, double tempo, double seconds = 40, int sampleRate = 48000, int seed = 1,
             double hitWobble = 0.006, double tempoWobble = 0.005, double noise = 0.003, double start = 0.3,
-            int chordsOnlyFromBar = 0, int chordsOnlyUntilBar = 0)
+            int chordsOnlyFromBar = 0, int chordsOnlyUntilBar = 0, Style otherFeel = null, int barsPerFeel = 8)
         {
             var song = new Song
             {
-                Name = $"{style.Name} {tempo:0.#}",
+                Name = $"{style.Name}{(otherFeel != null ? " and " + otherFeel.Name : "")} {tempo:0.#}",
                 SampleRate = sampleRate,
                 Samples = new float[(int)(seconds * sampleRate)],
                 Tempo = tempo
@@ -134,8 +152,11 @@ namespace KaijuBeatCity.Analysis.Tests
             // Two notes per chord sound at once with a low one, changing every bar.
             double[] roots = { 55.0, 43.65, 65.41, 49.0 };
             int steps = style.Kick.Length;
+            Style first = style;
             for (int bar = 0; TimeOf(bar * steps / 4.0) < seconds; bar++)
             {
+                // Verse and chorus: the drums change, and the tempo does not.
+                if (otherFeel != null) style = bar / barsPerFeel % 2 == 0 ? first : otherFeel;
                 double root = roots[bar % roots.Length];
                 double barStart = TimeOf(bar * steps / 4.0), barEnd = TimeOf((bar + 1) * steps / 4.0);
                 band.Pad(barStart, barEnd - barStart, root * 4, 0.035 * style.PadLevel);

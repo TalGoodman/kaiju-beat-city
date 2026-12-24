@@ -43,6 +43,14 @@ namespace KaijuBeatCity.Analysis
         const double SettledSeconds = 8;
         const double Stubbornness = 0.7;         // how sure the judge must be to change a settled beat
 
+        // Verses often have half as many drum hits as choruses, though the beat stays the same. So the
+        // choice between half and double follows the judge's average opinion over a while. It can be put
+        // right once. After that the song keeps its tempo unless the opinion is strong and lasting.
+        const double OpinionSeconds = 8, OpinionSecondsLater = 25;
+        const double SureOfSecondJump = 2.5;
+        const double FirstGuessSeconds = 5;      // a change this early in a song is not held against it
+        const double SameSongHabit = 1.5;        // how much a beat found again leans to the tempo before
+
         const double NearBeatSeconds = 0.06;     // hits this close to a beat adjust it
         const double FaintHitShare = 0.4;        // hits much weaker than usual do not
         const double MostUncertainty = 0.04;     // how much further to look after a part without drums
@@ -70,6 +78,10 @@ namespace KaijuBeatCity.Analysis
         double usualHits;                        // strength of the hits on a typical beat
         double averagePeriod, sinceClearHit, uncertainty;          // seconds
         double proof, rivalSeconds, strongSeconds, weakSeconds, lockedSeconds;
+        double opinion, opinionSeconds;          // the judge's average answer, above 0 for the faster beat
+        double songPeriod;                       // the beat length this song settled on, or 0
+        double songSeconds;                      // since this song's beat was first found
+        int jumps;                               // between half and double, after the first guess
 
         struct Candidate
         {
@@ -118,8 +130,16 @@ namespace KaijuBeatCity.Analysis
             steps = 0;
         }
 
-        /// <summary>Forgets the beat and everything heard, but not the time.</summary>
+        /// <summary>Forgets the song: its beat and everything heard, but not the time.</summary>
         public void Unlock()
+        {
+            LoseBeat();
+            songPeriod = songSeconds = 0;
+            jumps = 0;
+        }
+
+        /// <summary>Starts looking for the beat again, in what may still be the same song.</summary>
+        void LoseBeat()
         {
             Array.Clear(onsets, 0, memory);
             judge.Clear();
@@ -132,6 +152,7 @@ namespace KaijuBeatCity.Analysis
             usualHits = sinceClearHit = uncertainty = 0;
             averagePeriod = 0;
             proof = rivalSeconds = strongSeconds = weakSeconds = lockedSeconds = 0;
+            opinion = opinionSeconds = 0;
         }
 
         /// <param name="time">The moment the latest onset values describe.</param>
@@ -142,6 +163,7 @@ namespace KaijuBeatCity.Analysis
             steps++;
             if (heard < memory) heard++;
             if (Locked) lockedSeconds += hop;
+            songSeconds += hop;
             if (heard * hop < FirstSearchSeconds) return;
 
             if (searchStep == 0) TakeSnapshot(time);
@@ -270,7 +292,7 @@ namespace KaijuBeatCity.Analysis
             // The longer a beat was clear, the longer it is carried on, for quiet parts without drums.
             if (weakSeconds > Math.Min(PatienceSeconds, 2 + strongSeconds))
             {
-                Unlock();
+                LoseBeat();
                 return;
             }
 
@@ -300,8 +322,15 @@ namespace KaijuBeatCity.Analysis
             {
                 double slow = canBeFaster ? candidate.Period : candidate.Period * 2;
                 double doubt = judge.TwiceAsFast(candidate.Beat, slow);
-                if (Locked) doubt += Period < slow * 0.75 ? stubbornness : -stubbornness;
-                candidate.Period = doubt > 0 ? slow / 2 : slow;
+                if (Locked && Related(candidate, new Candidate { Period = Period }))
+                    candidate.Period = Faster(doubt, Period < slow * 0.75, stubbornness) ? slow / 2 : slow;
+                else
+                {
+                    if (Locked) doubt += Period < slow * 0.75 ? stubbornness : -stubbornness;
+                    else if (songPeriod > 0 && Related(candidate, new Candidate { Period = songPeriod }))
+                        doubt += songPeriod < slow * 0.75 ? SameSongHabit : -SameSongHabit;
+                    candidate.Period = doubt > 0 ? slow / 2 : slow;
+                }
             }
 
             double onBeat = judge.OnTheBeat(candidate.Beat, candidate.Period);
@@ -309,6 +338,18 @@ namespace KaijuBeatCity.Analysis
                 onBeat += Math.Abs(OffGrid(candidate.Beat, GridBeat, Period)) < Period / 4 ? stubbornness : -stubbornness;
             if (onBeat < 0) candidate.Beat += candidate.Period / 2;
             return candidate;
+        }
+
+        /// <summary>Whether the beat should be the faster one of half and double, given what it is now.</summary>
+        bool Faster(double doubt, bool isFaster, double stubbornness)
+        {
+            double elapsed = StepsPerSearch * hop;
+            opinionSeconds = Math.Min(jumps == 0 ? OpinionSeconds : OpinionSecondsLater, opinionSeconds + elapsed);
+            opinion += (doubt - opinion) * elapsed / opinionSeconds;
+            double against = isFaster ? -opinion : opinion;
+            bool jump = jumps == 0 ? against > stubbornness
+                : jumps == 1 && opinionSeconds >= OpinionSecondsLater && against > SureOfSecondJump;
+            return jump ? !isFaster : isFaster;
         }
 
         /// <summary>True when one grid has the same, half or double the tempo of the other.</summary>
@@ -326,6 +367,18 @@ namespace KaijuBeatCity.Analysis
 
         void LockTo(Candidate candidate)
         {
+            bool sameSong = songPeriod > 0 && Related(candidate, new Candidate { Period = songPeriod });
+            if (!sameSong)
+            {
+                jumps = 0;
+                songSeconds = 0;
+            }
+            else if (Math.Abs(candidate.Period / songPeriod - 1) > 0.3)
+            {
+                if (songSeconds > FirstGuessSeconds) jumps++;
+                opinionSeconds = 0;
+            }
+            songPeriod = candidate.Period;
             Locked = true;
             Period = candidate.Period;
             GridBeat = candidate.Beat;

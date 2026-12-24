@@ -37,6 +37,8 @@ no packages, prints one line per check with the measured number, and returns a n
 any check fails.
 
 1. **Tempo:** within 3 BPM at 80, 120 and 160 BPM. Half or double tempo counts as wrong.
+   When the drums change between half time and full time but the tempo stays, `Tempo` may change
+   between half and double at most once in a song.
 2. **Predicted beats:** at least 90% within 50 ms, after the first 8 seconds. The prediction that
    counts is the `NextBeatTime` held 200 ms before the real beat, because footsteps start that early.
    Extra predictions with no real beat near them count as misses.

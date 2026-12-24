@@ -33,6 +33,7 @@ namespace KaijuBeatCity.Analysis.Tests
 
             Tempo(required, others, cd, loose);
             PredictedBeats(required, others, cd, loose, breaks);
+            ChangingFeel();
             Silence();
             Volume(longSong);
             BlockSize(longSong);
@@ -75,6 +76,25 @@ namespace KaijuBeatCity.Analysis.Tests
             int wrong = songs.Count(r => r.TempoError() > 3);
             Check(name, wrong == 0, $"at most {worst.TempoError():0.0} BPM off in {songs.Count()} songs after 8 s (limit 3), worst in {worst.Song.Name}"
                 + (wrong > 0 ? $", {wrong} songs wrong" : ""));
+        }
+
+        /// <summary>
+        /// Many songs play half time in the verse and full time in the chorus. People keep tapping the same
+        /// beat, so the tempo may be put right once, and must not go back and forth after that.
+        /// </summary>
+        static void ChangingFeel()
+        {
+            var pairs = new[]
+            {
+                (Style.Rock, Style.HalfTime), (Style.HalfTime, Style.Rock), (Style.House, Style.HalfTimeBusyHats),
+                (Style.HalfTimeBusyHats, Style.House), (Style.HipHop, Style.DoubleTime), (Style.DoubleTime, Style.Rock)
+            };
+            var songs = Play(from pair in pairs from tempo in new double[] { 72, 90, 140, 160 }
+                select (Func<Song>)(() => Song.Make(pair.Item1, tempo, 80, seed: 6, otherFeel: pair.Item2)));
+            Recording worst = songs.OrderByDescending(r => r.OctaveJumps()).First();
+            Check("1 Tempo stays put when the drums change feel", worst.OctaveJumps() <= 1,
+                $"at most {worst.OctaveJumps()} change between half and double in {songs.Count} songs of 80 s (limit 1), "
+                + $"{songs.Count(r => r.OctaveJumps() == 0)} songs without any, worst in {worst.Song.Name}");
         }
 
         static void PredictedBeats(List<Recording> required, List<Recording> others, List<Recording> cd, List<Recording> loose, List<Recording> breaks)
