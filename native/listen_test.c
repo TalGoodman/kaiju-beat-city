@@ -8,6 +8,9 @@
  *       Plays its own tone at own_hz while listening, then prints how loud both
  *       tones were in what it heard. Mode 0 hears everything except itself,
  *       mode 1 hears everything.
+ *   listen_test others
+ *       Plays its own tone, quieter than the others, and says whether another
+ *       program is playing.
  *
  * Only two loudness numbers are printed. No sound is stored.
  */
@@ -23,6 +26,7 @@
 typedef struct {
     double phase;
     double step;
+    float level;
 } Tone;
 
 static void on_tone(ma_device* device, void* output, const void* input, ma_uint32 frames)
@@ -33,14 +37,14 @@ static void on_tone(ma_device* device, void* output, const void* input, ma_uint3
     (void)input;
 
     for (i = 0; i < frames; i++) {
-        float s = TONE_LEVEL * (float)sin(tone->phase);
+        float s = tone->level * (float)sin(tone->phase);
         out[i * 2] = s;
         out[i * 2 + 1] = s;
         tone->phase = fmod(tone->phase + tone->step, TWO_PI);
     }
 }
 
-static int start_tone(ma_device* device, Tone* tone, double hz)
+static int start_tone(ma_device* device, Tone* tone, double hz, float level)
 {
     ma_device_config config = ma_device_config_init(ma_device_type_playback);
     config.playback.format = ma_format_f32;
@@ -49,6 +53,7 @@ static int start_tone(ma_device* device, Tone* tone, double hz)
     config.dataCallback = on_tone;
     config.pUserData = tone;
     tone->phase = 0.0;
+    tone->level = level;
     tone->step = TWO_PI * hz / KL_SAMPLE_RATE;
     if (ma_device_init(NULL, &config, device) != MA_SUCCESS) {
         return 0;
@@ -62,12 +67,25 @@ int main(int argc, char** argv)
     Tone tone;
 
     if (argc == 4 && strcmp(argv[1], "tone") == 0) {
-        if (!start_tone(&player, &tone, atof(argv[2]))) {
+        if (!start_tone(&player, &tone, atof(argv[2]), TONE_LEVEL)) {
             printf("could not play the tone\n");
             return 2;
         }
         Sleep((DWORD)(atof(argv[3]) * 1000.0));
         ma_device_uninit(&player);
+        return 0;
+    }
+
+    if (argc == 2 && strcmp(argv[1], "others") == 0) {
+        int others;
+        if (!start_tone(&player, &tone, 700.0, TONE_LEVEL * 0.4f)) {
+            printf("could not play the tone\n");
+            return 2;
+        }
+        Sleep(300);
+        others = kl_others_playing();
+        ma_device_uninit(&player);
+        printf("another program is playing: %s\n", others ? "yes" : "no");
         return 0;
     }
 
@@ -83,7 +101,7 @@ int main(int argc, char** argv)
         hz[0] = atof(argv[4]);
         hz[1] = atof(argv[5]);
         printf("windows build %d, mode %s\n", kl_windows_build(), argv[2]);
-        if (!start_tone(&player, &tone, hz[0])) {
+        if (!start_tone(&player, &tone, hz[0], TONE_LEVEL)) {
             printf("could not play the tone\n");
             return 2;
         }

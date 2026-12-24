@@ -50,7 +50,9 @@ namespace KaijuBeatCity.Game
         const float BuildAhead = 236f;
         const float KeepBehind = 40f;
         const float PassedBehind = 6f;
-        const float ClearStart = 30f;
+        const float ClearStart = 30f, ClearTitle = 45f;
+        const int ClearSide = 2, ClearTitleSide = 3;
+        const float SightMargin = 2f;
         const float SkylineAhead = 244f;
         const float BillboardSize = 0.8f, BillboardHealth = 60f, BillboardValue = 8f;
         const float LandmarkSize = 1.45f, LandmarkHealth = 100f, LandmarkValue = 60f;
@@ -66,7 +68,7 @@ namespace KaijuBeatCity.Game
         readonly Stack<Building> spare = new Stack<Building>();
         readonly List<Building> leaving = new List<Building>();
         MusicSection shownSection;
-        bool breakOn;
+        bool breakOn, onTitle;
         int lastPick;
         int landmarkRow = int.MinValue, landmarkColumn;
 
@@ -92,8 +94,10 @@ namespace KaijuBeatCity.Game
             }
         }
 
-        public void Clear()
+        /// <param name="forTitle">Leaves more room around the kaiju, because the camera circles it.</param>
+        public void Clear(bool forTitle)
         {
+            onTitle = forTitle;
             foreach (Row row in rows)
             {
                 Remove(row);
@@ -137,11 +141,15 @@ namespace KaijuBeatCity.Game
             skyline.position = new Vector3(0f, 0f, kaijuZ + SkylineAhead);
         }
 
-        public void Tick(Vector3 kaiju, float deltaTime)
+        /// <param name="eye">Where the camera is.</param>
+        /// <param name="chest">The part of the kaiju that has to stay in view.</param>
+        public void Tick(Vector3 kaiju, Vector3 eye, Vector3 chest, float deltaTime)
         {
             foreach (Row row in rows)
             {
                 SetStreetLevel(row, kaiju.z);
+                float along = Mathf.InverseLerp(eye.z, chest.z, row.Z);
+                Vector3 sight = Vector3.Lerp(eye, chest, along);
                 bool passed = row.Z < kaiju.z - PassedBehind;
                 foreach (Building building in row.Cells)
                 {
@@ -149,8 +157,10 @@ namespace KaijuBeatCity.Game
                     {
                         continue;
                     }
-                    // Tall things behind the kaiju duck, so they never block the camera.
-                    if (passed && building.Height > 6f && building.Standing)
+                    // Tall things behind the kaiju duck, and so does anything else in the way of the camera.
+                    bool hides = !onTitle && along > 0f && along < 1f && building.Height > sight.y
+                        && Mathf.Abs(building.Home.x - sight.x) < building.HalfWidth + SightMargin;
+                    if ((passed && building.Height > 6f || hides) && building.Standing && building != Landmark)
                     {
                         building.Leave();
                     }
@@ -170,7 +180,8 @@ namespace KaijuBeatCity.Game
         }
 
         /// <summary>Hurts every building the circle reaches.</summary>
-        public Wreckage Damage(Vector3 center, float radius, float damage, bool showFlash)
+        /// <param name="smashed">By a smash, and not by a footstep. Only that scores double for billboards.</param>
+        public Wreckage Damage(Vector3 center, float radius, float damage, bool smashed)
         {
             var wreckage = new Wreckage();
             foreach (Row row in rows)
@@ -183,7 +194,7 @@ namespace KaijuBeatCity.Game
                 {
                     if (Reaches(row.Cells[i], center, radius))
                     {
-                        wreckage.Add(Hurt(row, i, damage, showFlash, center));
+                        wreckage.Add(Hurt(row, i, damage, smashed, center));
                     }
                 }
             }
@@ -310,7 +321,7 @@ namespace KaijuBeatCity.Game
             return x * x + z * z <= radius * radius;
         }
 
-        Wreckage Hurt(Row row, int column, float damage, bool showFlash, Vector3 from)
+        Wreckage Hurt(Row row, int column, float damage, bool smashed, Vector3 from)
         {
             if (LandmarkHolds && row.Cells[column] == Landmark)
             {
@@ -318,10 +329,10 @@ namespace KaijuBeatCity.Game
             }
             var wreckage = new Wreckage();
             Building building = row.Cells[column];
-            building.Hurt(damage, showFlash, from);
+            building.Hurt(damage, smashed, from);
             if (!building.Standing)
             {
-                wreckage.Add(building.Value, building.Kind == BuildingKind.Billboard ? 2f : 1f);
+                wreckage.Add(building.Value, building.Kind == BuildingKind.Billboard && smashed ? 2f : 1f);
                 debris.Collapse(building, from);
                 row.Cells[column] = null;
                 Store(building);
@@ -403,7 +414,7 @@ namespace KaijuBeatCity.Game
             }
             Vector3 spot = row.Spot(column);
             int side = Mathf.Abs(column - SideColumns);
-            bool clear = Mathf.Abs(row.Z) < ClearStart && side <= 2;
+            bool clear = onTitle ? Mathf.Abs(row.Z) < ClearTitle && side <= ClearTitleSide : Mathf.Abs(row.Z) < ClearStart && side <= ClearSide;
             float empty = side > PlayColumns ? 0.1f : section == MusicSection.Calm ? 0.42f : 0.36f;
             if (clear || Random.value < empty)
             {

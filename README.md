@@ -7,6 +7,12 @@ You wreck a neon city in time with whatever music your computer is playing.
 
 A Windows game made in Unity.
 
+## How to start it
+
+There is no download yet, so [build it](#how-to-build-it) first. Then
+double-click `KaijuBeatCity.exe` in the folder you built it into. The very first
+start takes longer than later ones, about 20 seconds.
+
 ## How to play
 
 **Survive the song. Smash everything.**
@@ -18,11 +24,13 @@ A Windows game made in Unity.
 | `B` | Start or end a Commercial Break |
 | `Enter` | End the round |
 | `R` | Play again |
-| `Esc` | Pause |
+| `Esc` | Pause, or go back one page in the menus |
 
 Womp walks by itself. Tanks and helicopters shoot, and more of them come during
-quiet parts. If you are still standing when the song ends, you win. Your rank
-comes from destruction per minute, so short and long songs count the same.
+quiet parts. A long combo heals you faster. If you are still standing when the
+song ends, you win and get a rank. The rank comes from destruction per minute,
+so short and long songs count the same. Walking through buildings counts for
+much less than smashing them.
 
 **Two ways to play**
 
@@ -41,27 +49,35 @@ comes from destruction per minute, so short and long songs count the same.
 - Calm music builds suburbs ahead, and heavy music builds skyscrapers.
 
 **Adverts in your music?** Press `B`. Billboards rise, Womp gets furious, the
-army holds its fire, and smashing billboards scores double.
+army holds its fire, and smashing billboards scores double. A break lasts up to
+60 seconds. The next one is ready after as long as the last one took.
 
 **Flashing lights:** the game has bright lights that move with the music. It
-never flashes the whole screen more than 3 times a second, and **Settings** has
-a **Reduce flashing** switch.
+never flashes the whole screen more than 3 times a second. **Settings** has a
+**Reduce flashing** switch, which dims the flashes and keeps the lights in the
+windows still. Falling buildings and the moving camera still change the picture.
 
 ## Privacy
 
 To follow your music, the game listens to the sound your computer is playing.
 It does not use the microphone.
 
-- The sound stays in memory for less than 3 seconds, and is then overwritten.
+- The sound stays in memory for less than 3 seconds, and is then wiped.
 - It is never saved, logged or sent anywhere.
-- The game makes no network connections of its own.
+- It also listens on the title screen and in the menus, because the city already
+  moves with your music there. It does not listen during a built-in song.
+- When your music seems to stop, the game looks at the volume meters of other
+  programs, to tell a pause from a fault such as a change of headphones.
+- The game makes no network connections of its own. On the very first start,
+  Windows itself may check a certificate online.
 
 It leaves its own sounds out, so Womp's roars do not set Womp off.
 
 ## What you need
 
 - 64-bit Windows 11. On older versions the game cannot leave its own sounds out
-  of what it hears, so it turns its effects down and tells you why.
+  of what it hears, so it plays its effects very quietly and tells you why. That
+  part was tried on Windows 11 by forcing it, not on an older Windows.
 - A graphics card. It was built and tested on an NVIDIA RTX 4060 Laptop.
 
 ## How to build it
@@ -75,6 +91,7 @@ change them.
 
 - **Listening code** (`native/`): install [Zig](https://ziglang.org), close
   Unity, and run `native\build.ps1 -Zig <path to zig.exe>`.
+- **Letters:** choose **Kaiju Beat City > Rebuild font** in Unity.
 - **Models and textures** (`art/`) and **songs** (`music/`): Python scripts run
   with [Blender](https://www.blender.org) 5.2.
 

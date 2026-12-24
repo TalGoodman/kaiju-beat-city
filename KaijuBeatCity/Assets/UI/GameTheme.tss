@@ -1,1 +1,7 @@
 @import url("unity-theme://default");
+
+/* The game's own ready-made letters. See FontBuilder.cs. Unity's newer text generator can't use them. */
+:root, .unity-text-element {
+    -unity-font-definition: url("Fonts/GameFont.asset");
+    -unity-text-generator: standard;
+}

@@ -16,14 +16,15 @@
  * disk, logged or sent anywhere.
  *
  * THREADS: the audio thread only writes into the ring buffer and never calls
- * out of this file. Every exported function must be called from one thread
- * (Unity's main thread).
+ * out of this file. kl_start, kl_stop, kl_read and kl_is_running must never run
+ * at the same time as each other. kl_others_playing may run beside them.
  */
 #define COBJMACROS
 #include <initguid.h>
 #include <windows.h>
 #include <mmdeviceapi.h>
 #include <audioclient.h>
+#include <audiopolicy.h>
 #include <avrt.h>
 
 #include <stdatomic.h>
@@ -49,6 +50,16 @@
 #define KL_RING_FRAMES 131072u /* 2.73 s. Must be a power of two. */
 #define KL_RING_MASK   (KL_RING_FRAMES - 1u)
 #define KL_SAFETY      8192u   /* Keeps the reader clear of the writer. */
+
+#define KL_PLAYING_PEAK 0.0002f /* Quieter than this counts as not playing. */
+
+/* The meter of a program that listens or records, such as OBS, moves with what it
+ * hears, so it can echo the game's own sounds. Only looks in which someone else is
+ * clearly louder than the game count, and one such look is not enough. */
+#define KL_LOUDER_THAN_GAME 1.5f
+#define KL_LOOKS            10
+#define KL_LOOKS_NEEDED     3
+#define KL_LOOK_GAP_MS      30
 
 /* Listening modes. Keep in step with SystemAudioListener.cs. */
 #define KL_MODE_EXCLUDE_SELF 0
@@ -365,7 +376,115 @@ static void stop_everything(void)
     }
 }
 
+/* ---- Is anyone else playing? Volume meters only: no sound is read here. ---- */
+
+/* The compiler's Windows headers leave this one out. The layout is Microsoft's (endpointvolume.h). */
+static const GUID KL_IID_METER = { 0xC02216F6, 0x8C67, 0x4B5B, { 0x9D, 0x00, 0xD0, 0x08, 0xE7, 0x3E, 0x00, 0x64 } };
+
+typedef struct KlMeter KlMeter;
+typedef struct {
+    HRESULT (STDMETHODCALLTYPE* QueryInterface)(KlMeter* self, REFIID id, void** object);
+    ULONG (STDMETHODCALLTYPE* AddRef)(KlMeter* self);
+    ULONG (STDMETHODCALLTYPE* Release)(KlMeter* self);
+    HRESULT (STDMETHODCALLTYPE* GetPeakValue)(KlMeter* self, float* peak);
+    HRESULT (STDMETHODCALLTYPE* GetMeteringChannelCount)(KlMeter* self, UINT* count);
+    HRESULT (STDMETHODCALLTYPE* GetChannelsPeakValues)(KlMeter* self, UINT32 count, float* peaks);
+    HRESULT (STDMETHODCALLTYPE* QueryHardwareSupport)(KlMeter* self, DWORD* mask);
+} KlMeterTable;
+struct KlMeter {
+    const KlMeterTable* table;
+};
+
+/* Raises own and others to the loudest meter found on this device. */
+static void read_meters(IMMDevice* device, float* own, float* others)
+{
+    IAudioSessionManager2* manager = NULL;
+    IAudioSessionEnumerator* sessions = NULL;
+    int count = 0, i;
+
+    if (FAILED(IMMDevice_Activate(device, &IID_IAudioSessionManager2, CLSCTX_ALL, NULL, (void**)&manager))) {
+        return;
+    }
+    if (SUCCEEDED(IAudioSessionManager2_GetSessionEnumerator(manager, &sessions))) {
+        IAudioSessionEnumerator_GetCount(sessions, &count);
+        for (i = 0; i < count; i++) {
+            IAudioSessionControl* control = NULL;
+            IAudioSessionControl2* session = NULL;
+            KlMeter* meter = NULL;
+            DWORD process = 0;
+            float peak = 0.0f;
+            if (FAILED(IAudioSessionEnumerator_GetSession(sessions, i, &control))) {
+                continue;
+            }
+            if (SUCCEEDED(IAudioSessionControl_QueryInterface(control, &IID_IAudioSessionControl2, (void**)&session)) &&
+                SUCCEEDED(IAudioSessionControl2_GetProcessId(session, &process)) &&
+                SUCCEEDED(IAudioSessionControl_QueryInterface(control, &KL_IID_METER, (void**)&meter)) &&
+                SUCCEEDED(meter->table->GetPeakValue(meter, &peak))) {
+                float* loudest = process == GetCurrentProcessId() ? own : others;
+                if (peak > *loudest) {
+                    *loudest = peak;
+                }
+            }
+            if (meter) {
+                meter->table->Release(meter);
+            }
+            if (session) {
+                IAudioSessionControl2_Release(session);
+            }
+            IAudioSessionControl_Release(control);
+        }
+        IAudioSessionEnumerator_Release(sessions);
+    }
+    IAudioSessionManager2_Release(manager);
+}
+
+static int others_louder_now(IMMDeviceEnumerator* devices)
+{
+    IMMDeviceCollection* active = NULL;
+    UINT count = 0, i;
+    float own = 0.0f, others = 0.0f;
+
+    if (FAILED(IMMDeviceEnumerator_EnumAudioEndpoints(devices, eRender, DEVICE_STATE_ACTIVE, &active))) {
+        return 0;
+    }
+    IMMDeviceCollection_GetCount(active, &count);
+    for (i = 0; i < count; i++) {
+        IMMDevice* device = NULL;
+        if (SUCCEEDED(IMMDeviceCollection_Item(active, i, &device))) {
+            read_meters(device, &own, &others);
+            IMMDevice_Release(device);
+        }
+    }
+    IMMDeviceCollection_Release(active);
+    return others > KL_PLAYING_PEAK && others > own * KL_LOUDER_THAN_GAME;
+}
+
 /* ---- Exports ---- */
+
+/*
+ * 1 when another program is playing, going by the volume meters, otherwise 0. It
+ * looks for up to a third of a second, so call it beside the game and not in it.
+ */
+KL_API int kl_others_playing(void)
+{
+    IMMDeviceEnumerator* devices = NULL;
+    HRESULT com = CoInitializeEx(NULL, COINIT_MULTITHREADED);
+    int found = 0, look;
+
+    if (SUCCEEDED(CoCreateInstance(&CLSID_MMDeviceEnumerator, NULL, CLSCTX_ALL, &IID_IMMDeviceEnumerator, (void**)&devices))) {
+        for (look = 0; look < KL_LOOKS && found < KL_LOOKS_NEEDED; look++) {
+            if (look > 0) {
+                Sleep(KL_LOOK_GAP_MS);
+            }
+            found += others_louder_now(devices);
+        }
+        IMMDeviceEnumerator_Release(devices);
+    }
+    if (SUCCEEDED(com)) {
+        CoUninitialize();
+    }
+    return found >= KL_LOOKS_NEEDED;
+}
 
 KL_API void kl_stop(void)
 {

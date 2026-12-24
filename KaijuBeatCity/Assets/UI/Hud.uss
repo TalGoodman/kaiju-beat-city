@@ -24,11 +24,18 @@
 }
 
 .corner {
+    padding: 14px 22px 16px 22px;
+    background-color: rgba(6, 12, 28, 0.66);
+    border-radius: 20px;
+}
+
+.corner--left {
     width: 440px;
 }
 
 .corner--right {
     align-items: flex-end;
+    min-width: 300px;
 }
 
 .middle {
@@ -43,14 +50,23 @@
     text-shadow: 0 2px 5px rgba(4, 7, 15, 0.95);
 }
 
+.caption--music {
+    margin-top: 4px;
+    font-size: 22px;
+    letter-spacing: 0;
+    -unity-font-style: normal;
+}
+
 .caption--soon {
     color: rgb(255, 178, 70);
 }
 
 .goal {
+    padding: 8px 22px;
+    background-color: rgba(6, 12, 28, 0.66);
+    border-radius: 18px;
     font-size: 26px;
-    color: rgb(206, 220, 246);
-    text-shadow: 0 2px 6px rgba(4, 7, 15, 0.9);
+    color: rgb(214, 226, 250);
 }
 
 .score {
@@ -92,7 +108,8 @@
 }
 
 .combo {
-    margin-top: 10px;
+    height: 48px;
+    margin-top: 8px;
     font-size: 40px;
     -unity-font-style: bold;
     color: rgb(18, 220, 230);
@@ -175,10 +192,14 @@
 }
 
 .keys {
-    margin-top: 6px;
-    font-size: 20px;
-    color: rgb(190, 208, 238);
-    text-shadow: 0 2px 5px rgba(4, 7, 15, 0.95);
+    position: absolute;
+    left: 44px;
+    bottom: 34px;
+    padding: 14px 22px;
+    background-color: rgba(6, 12, 28, 0.72);
+    border-radius: 18px;
+    font-size: 24px;
+    color: rgb(214, 226, 250);
 }
 
 .edge {
@@ -207,6 +228,9 @@
 }
 
 .count__text {
+    padding: 12px 28px;
+    border-radius: 20px;
+    background-color: rgba(6, 12, 28, 0.72);
     font-size: 38px;
     -unity-text-align: middle-center;
     white-space: normal;
@@ -308,9 +332,12 @@
 }
 
 .note {
-    margin-top: 26px;
-    font-size: 28px;
-    color: rgb(255, 178, 70);
+    margin-top: 22px;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 26px;
+    color: rgb(255, 196, 110);
+    background-color: rgba(6, 11, 24, 0.8);
 }
 
 .small-print {

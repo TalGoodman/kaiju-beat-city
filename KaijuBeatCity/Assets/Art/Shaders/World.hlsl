@@ -136,7 +136,8 @@ half3 Lights(half3 glow, float2 uv, float3 position, uint user)
     float seed = Hash(floor(home * 0.5) + 11.0);
     float broken = ((user >> 8) & 255u) / 255.0;
     half beat = _KaijuMusic.x, high = _KaijuMusic.z, flicker = _KaijuMusic.w;
-    float tick = floor(_KaijuClock * lerp(3.0, 9.0, flicker));
+    // Going out and on again takes two ticks, so no light blinks more than 3 times a second.
+    float tick = floor(_KaijuClock * 5.0);
     if (_Windows.x > 0.0)
     {
         float2 window = floor(uv * _Windows.xy) + floor(seed * 97.0);

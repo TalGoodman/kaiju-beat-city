@@ -22,6 +22,10 @@ namespace KaijuBeatCity.Game
         public const float FullHealth = 100f;
         public const float RageSeconds = 8f;
         public const float LongestBreakSeconds = 60f;
+        // The next break has to charge for as long as the last one took, but at least this long.
+        const float ShortestRechargeSeconds = 10f;
+        // A built-in song has really ended when its clip has, so it needs no long wait for silence.
+        const float SongTailSeconds = 1f;
         // Music that plays in a loop never goes quiet, so a round also has a time limit.
         public const float LongestRoundSeconds = 300f;
 
@@ -37,6 +41,12 @@ namespace KaijuBeatCity.Game
         const float ShortestRankedSeconds = 30f;
         const float LandmarkAhead = 215f;
         const float LandmarkReach = 11f;
+        // Walking alone wrecks things too, but it must not earn a rank.
+        const float WalkingShare = 0.3f;
+        // Combos up to this one heal more and more, so good rhythm alone can carry you through a song.
+        const int HealingCombo = 16;
+        const float ShakeWhenReduced = 0.3f;
+        const float ChestHeight = 5f;
         const string ListenMode = "listen";
 
         [SerializeField] MusicFeed music;
@@ -56,7 +66,7 @@ namespace KaijuBeatCity.Game
         [SerializeField] float weakRadius = 6f;
         [SerializeField] float weakDamage = 30f;
         [SerializeField] float reachAhead = 6f;
-        [SerializeField] float healPerFullHit = 1f;
+        [SerializeField] float healPerFullHit = 1f, healAtFullCombo = 3f;
 
         [Header("Laser breath")]
         [SerializeField] float laserRange = 72f;
@@ -65,8 +75,8 @@ namespace KaijuBeatCity.Game
         [SerializeField, Range(0f, 1f)] float laserLevel = 0.6f, laserJump = 0.18f;
 
         [Header("Rank: destruction per minute")]
-        [SerializeField] float rankS = 620f;
-        [SerializeField] float rankA = 430f, rankB = 250f, rankC = 120f;
+        [SerializeField] float rankS = 680f;
+        [SerializeField] float rankA = 450f, rankB = 280f, rankC = 140f;
 
         static readonly Color StepColor = new Color32(70, 200, 255, 255);
         static readonly Color FullColor = new Color32(255, 184, 48, 255);
@@ -74,7 +84,8 @@ namespace KaijuBeatCity.Game
         static readonly Color WeakColor = new Color32(90, 90, 130, 255);
 
         GameInput input;
-        float sinceSmash, sinceHurt, sinceLaser, waited, usualMid;
+        float sinceSmash, sinceHurt, sinceLaser, waited, usualMid, breakTook;
+        Transform eye;
         int countdownStart, resumedFrame = -1;
         bool landmarkPlaced, missed;
         Vector3 landmark;
@@ -103,6 +114,15 @@ namespace KaijuBeatCity.Game
         /// <summary>Seconds of Commercial Break left.</summary>
         public float BreakLeft { get; private set; }
         public bool OnBreak { get; private set; }
+
+        /// <summary>Seconds until the next Commercial Break can start.</summary>
+        public float BreakRecharge { get; private set; }
+
+        /// <summary>How long the player has been waiting without any music.</summary>
+        public float WaitedForMusic { get; private set; }
+
+        /// <summary>A page such as Settings is open, and Escape closes that instead of pausing.</summary>
+        public bool PageOpen { get; set; }
         public MusicFeed Music => music;
         public SongList Songs => songList;
 
@@ -123,7 +143,7 @@ namespace KaijuBeatCity.Game
 
         /// <summary>On the beat or not, and by how many seconds. Negative is early.</summary>
         public event Action<bool, float> Smashed;
-        public event Action Hurt, Stepped, Raged, LaserFired, ShotFired, BreakStarted, BreakEnded, Started, Ended;
+        public event Action Hurt, Stepped, Raged, LaserFired, ShotFired, BreakStarted, BreakEnded, BreakRefused, Started, Ended;
 
         /// <summary>How much fell in one hit.</summary>
         public event Action<float> Wrecked;
@@ -145,7 +165,8 @@ namespace KaijuBeatCity.Game
 
         void Start()
         {
-            ResetWorld();
+            eye = Camera.main.transform;
+            ResetWorld(true);
         }
 
         void OnDestroy()
@@ -156,7 +177,7 @@ namespace KaijuBeatCity.Game
 
         void Update()
         {
-            if (input.Pause.WasPressedThisFrame() && State != RoundState.Title && State != RoundState.Won && State != RoundState.Lost)
+            if (input.Pause.WasPressedThisFrame() && !PageOpen && State != RoundState.Title && State != RoundState.Won && State != RoundState.Lost)
             {
                 SetPaused(!Paused);
             }
@@ -186,7 +207,9 @@ namespace KaijuBeatCity.Game
                     break;
             }
             kaiju.Pose(music.Beat, music.SongTime, State == RoundState.Playing, music.Frame, deltaTime);
-            city.Tick(kaiju.Position, deltaTime);
+            Vector3 chest = kaiju.Position + Vector3.up * (ChestHeight * kaiju.Size);
+            city.Tick(kaiju.Position, eye.position, chest, deltaTime);
+            debris.KeepClear(eye.position, chest);
         }
 
         /// <param name="song">A built-in song, or null to listen to the computer.</param>
@@ -203,7 +226,7 @@ namespace KaijuBeatCity.Game
             {
                 music.ListenToComputer();
             }
-            ResetWorld();
+            ResetWorld(false);
             State = RoundState.WaitingForMusic;
         }
 
@@ -223,14 +246,14 @@ namespace KaijuBeatCity.Game
             SetPaused(false);
             songs.Stop();
             music.ListenToComputer();
-            ResetWorld();
+            ResetWorld(true);
             State = RoundState.Title;
         }
 
-        void ResetWorld()
+        void ResetWorld(bool forTitle)
         {
             Health = FullHealth;
-            Destruction = Score = Seconds = waited = RageLeft = BreakLeft = usualMid = 0f;
+            Destruction = Score = Seconds = waited = RageLeft = BreakLeft = BreakRecharge = WaitedForMusic = usualMid = 0f;
             Combo = BestCombo = 0;
             OnBreak = NewBest = landmarkPlaced = false;
             sinceSmash = sinceHurt = 1f;
@@ -241,7 +264,7 @@ namespace KaijuBeatCity.Game
             laser.Stop();
             debris.Clear();
             army.Clear();
-            city.Clear();
+            city.Clear(forTitle);
             city.Extend(0f, music.Frame.Section);
         }
 
@@ -253,8 +276,10 @@ namespace KaijuBeatCity.Game
             }
             if (!music.Hearing)
             {
+                WaitedForMusic += deltaTime;
                 return;
             }
+            WaitedForMusic = 0f;
             waited += deltaTime;
             if (music.Frame.Tempo > 0f || waited >= WaitForBeatSeconds)
             {
@@ -286,9 +311,9 @@ namespace KaijuBeatCity.Game
             TickBreak(deltaTime);
             TickRage(deltaTime);
 
-            // Pushing through a building is slow and worth half.
+            // Pushing through a building is slow and worth little.
             Wreckage trampled = city.Damage(kaiju.Position, kaiju.Radius, TrampleDamagePerSecond * kaiju.Size * deltaTime, false);
-            Earn(trampled, 0.5f);
+            Earn(trampled, WalkingShare);
             Earn(army.Damage(kaiju.Position, kaiju.Radius + 1f), 1f);
 
             MeetLandmark();
@@ -311,7 +336,10 @@ namespace KaijuBeatCity.Game
 
         void FinishIfOver()
         {
-            bool songOver = music.SilentSeconds >= MusicFeed.SongOverSeconds && !OnBreak;
+            // Between two adverts it can be quiet for a while. A built-in song has none, and just ends.
+            bool songOver = Song != null
+                ? !songs.Playing && music.SilentSeconds >= SongTailSeconds
+                : music.SilentSeconds >= MusicFeed.SongOverSeconds && !OnBreak;
             if (Health <= 0f)
             {
                 Finish(RoundState.Lost);
@@ -321,7 +349,7 @@ namespace KaijuBeatCity.Game
                 Seconds = Mathf.Max(0f, Seconds - music.SilentSeconds);
                 Finish(RoundState.Won);
             }
-            else if (Seconds >= LongestRoundSeconds || input.EndRound.WasPressedThisFrame())
+            else if (Seconds >= LongestRoundSeconds || input.EndRound.WasPressedThisFrame() && !GameInput.AltHeld)
             {
                 Finish(RoundState.Won);
             }
@@ -330,7 +358,8 @@ namespace KaijuBeatCity.Game
         void Finish(RoundState result)
         {
             State = result;
-            NewBest = GameSettings.Record(Song != null ? Song.Title : ListenMode, Mathf.RoundToInt(Score));
+            // The goal is to survive, so only a round you survive can be your best.
+            NewBest = result == RoundState.Won && GameSettings.Record(Song != null ? Song.Title : ListenMode, Mathf.RoundToInt(Score));
             songs.Stop();
             RageLeft = 0f;
             kaiju.Raging = false;
@@ -341,6 +370,8 @@ namespace KaijuBeatCity.Game
 
         void TickBreak(float deltaTime)
         {
+            BreakRecharge = Mathf.Max(0f, BreakRecharge - deltaTime);
+            breakTook += deltaTime;
             if (input.Break.WasPressedThisFrame())
             {
                 if (OnBreak)
@@ -348,12 +379,18 @@ namespace KaijuBeatCity.Game
                     EndBreak();
                     return;
                 }
+                if (BreakRecharge > 0f)
+                {
+                    BreakRefused?.Invoke();
+                    return;
+                }
                 OnBreak = true;
+                breakTook = 0f;
                 BreakLeft = LongestBreakSeconds;
                 music.HoldTempo = true;
                 city.StartBreak(kaiju.Position.z);
                 kaiju.Roar(1f);
-                shake.GenerateImpulse(0.6f);
+                Shake(0.6f);
                 BreakStarted?.Invoke();
             }
             else if (OnBreak)
@@ -374,6 +411,7 @@ namespace KaijuBeatCity.Game
             }
             OnBreak = false;
             BreakLeft = 0f;
+            BreakRecharge = Mathf.Max(ShortestRechargeSeconds, breakTook);
             music.HoldTempo = false;
             city.EndBreak();
             BreakEnded?.Invoke();
@@ -414,7 +452,7 @@ namespace KaijuBeatCity.Game
                 RageLeft = RageSeconds;
                 kaiju.Roar(1.1f);
                 shockwaves.Send(kaiju.Position, 34f, 3f, RageColor, 1.1f);
-                shake.GenerateImpulse(1f);
+                Shake(1f);
                 if (city.Landmark != null && Vector3.Distance(city.Landmark.Home, kaiju.Position) < laserRange)
                 {
                     sinceLaser = 0f;
@@ -451,9 +489,9 @@ namespace KaijuBeatCity.Game
         {
             float bass = music.Frame.Bass;
             float radius = (3.5f + 4.5f * bass) * kaiju.Size;
-            Earn(city.Damage(kaiju.Position, radius, 8f + 14f * bass, false), 0.5f);
+            Earn(city.Damage(kaiju.Position, radius, 8f + 14f * bass, false), WalkingShare);
             shockwaves.Send(kaiju.Position, radius + 1f, 0.7f + bass, RageLeft > 0f ? RageColor : StepColor, 0.2f + 0.5f * bass);
-            shake.GenerateImpulse(0.12f + 0.2f * bass);
+            Shake(0.12f + 0.2f * bass);
             Vector3 foot = kaiju.Position + new Vector3(music.Beat.Index % 2 == 0 ? 1.7f : -1.7f, 0.4f, 0.5f);
             debris.Puff(foot, 2.6f + 1.5f * bass, Vector3.up);
             Stepped?.Invoke();
@@ -475,18 +513,25 @@ namespace KaijuBeatCity.Game
             Earn(wreckage, 1f);
             if (onBeat && wreckage.Count > 0)
             {
-                Health = Mathf.Min(FullHealth, Health + healPerFullHit);
+                float heal = Mathf.Lerp(healPerFullHit, healAtFullCombo, Combo / (float)HealingCombo);
+                Health = Mathf.Min(FullHealth, Health + heal);
             }
 
             kaiju.Slam(onBeat);
             shockwaves.Send(center, radius, onBeat ? 2.8f : 0.8f, !onBeat ? WeakColor : RageLeft > 0f ? RageColor : FullColor, onBeat ? 0.9f : 0.2f);
-            shake.GenerateImpulse(onBeat ? 0.55f + Mathf.Min(0.6f, wreckage.Value * 0.02f) : 0.15f);
+            Shake(onBeat ? 0.55f + Mathf.Min(0.6f, wreckage.Value * 0.02f) : 0.15f);
             if (onBeat)
             {
                 debris.Burst(center, 3f, 6);
                 debris.Spark(center + Vector3.up, 8, 10f);
             }
             Smashed?.Invoke(onBeat, error);
+        }
+
+        // A shaking picture makes bright windows flicker too, so "Reduce flashing" calms it.
+        void Shake(float force)
+        {
+            shake.GenerateImpulse(force * (GameSettings.ReduceFlashing ? ShakeWhenReduced : 1f));
         }
 
         void Earn(Wreckage wreckage, float share)
@@ -509,7 +554,7 @@ namespace KaijuBeatCity.Game
             sinceHurt = 0f;
             Health = Mathf.Max(0f, Health - damage);
             kaiju.ShowHurt();
-            shake.GenerateImpulse(0.7f);
+            Shake(0.7f);
             Hurt?.Invoke();
         }
     }

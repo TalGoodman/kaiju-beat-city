@@ -12,7 +12,8 @@ namespace KaijuBeatCity.Listening
 
         const float NoSamplesSeconds = 0.3f;
         const double LargestDrift = 0.1;
-        const float LoudnessPerSecond = 1.2f;
+        // It follows a quieter song faster than a louder one, so the game's sounds never stay too loud.
+        const float LouderPerSecond = 1.2f, QuieterPerSecond = 3f;
 
         [SerializeField] SystemAudioListener listener;
 
@@ -28,7 +29,15 @@ namespace KaijuBeatCity.Listening
         public double SongTime { get; private set; }
 
         public bool Hearing { get; private set; }
+
+        /// <summary>How long the music has been silent. It waits while the sound is only lost.</summary>
         public float SilentSeconds { get; private set; }
+
+        /// <summary>The game can't hear the music just now, though it is probably still playing.</summary>
+        public bool Lost => Source.Lost;
+
+        /// <summary>The game's own sounds are heard along with the music, on older versions of Windows.</summary>
+        public bool HearsItself => ReferenceEquals(Source, listener) && listener.Mode == ListenMode.Everything;
 
         /// <summary>How loud the music is, as an average level. Kept as one number, never as sound.</summary>
         public float Loudness { get; private set; }
@@ -47,12 +56,17 @@ namespace KaijuBeatCity.Listening
             if (!ReferenceEquals(Source, listener))
             {
                 Use(listener, SystemAudioListener.SampleRate);
+                listener.enabled = true;
             }
         }
 
-        /// <summary>Hears a built-in song instead, and starts fresh even if it is the same one again.</summary>
+        /// <summary>
+        /// Hears a built-in song, and starts fresh even if it is the same one again. The game stops
+        /// listening to the computer meanwhile.
+        /// </summary>
         public void ListenTo(ISoundSource source, int sampleRate)
         {
+            listener.enabled = false;
             Use(source, sampleRate);
         }
 
@@ -72,13 +86,15 @@ namespace KaijuBeatCity.Listening
 
             sinceSamples = Source.SampleCount > 0 ? 0f : sinceSamples + deltaTime;
             Hearing = !Frame.Silent && sinceSamples < NoSamplesSeconds;
-            if (Hearing && SilentSeconds >= SongOverSeconds)
+            float silentBefore = SilentSeconds;
+            SilentSeconds = Hearing ? 0f : Lost ? SilentSeconds : SilentSeconds + deltaTime;
+            if (silentBefore < SongOverSeconds && SilentSeconds >= SongOverSeconds)
             {
+                // The song is over. This also clears the last bits of its sound from memory.
                 offset += Frame.Time;
                 analyzer.Reset();
                 Frame = analyzer.Current;
             }
-            SilentSeconds = Hearing ? 0f : SilentSeconds + deltaTime;
             MeasureLoudness(deltaTime);
 
             UpdateSongTime(deltaTime);
@@ -96,7 +112,9 @@ namespace KaijuBeatCity.Listening
             {
                 power += Source.Samples[i] * Source.Samples[i];
             }
-            Loudness = Mathf.Lerp(Loudness, Mathf.Sqrt(power / Source.SampleCount), 1f - Mathf.Exp(-LoudnessPerSecond * deltaTime));
+            float now = Mathf.Sqrt(power / Source.SampleCount);
+            float speed = now > Loudness ? LouderPerSecond : QuieterPerSecond;
+            Loudness = Mathf.Lerp(Loudness, now, 1f - Mathf.Exp(-speed * deltaTime));
         }
 
         void UpdateSongTime(float deltaTime)

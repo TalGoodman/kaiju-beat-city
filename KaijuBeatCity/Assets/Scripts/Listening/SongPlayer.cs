@@ -23,6 +23,7 @@ namespace KaijuBeatCity.Listening
 
         public float[] Samples { get; } = new float[LongestStep];
         public int SampleCount { get; private set; }
+        public bool Lost => false;
         public string Problem => null;
 
         public bool Ready => scan != null && scan.IsCompleted;

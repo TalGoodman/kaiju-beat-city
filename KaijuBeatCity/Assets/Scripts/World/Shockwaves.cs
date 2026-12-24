@@ -42,7 +42,7 @@ namespace KaijuBeatCity.Game
             ring.Radius = radius;
             ring.Width = width;
             ring.Age = 0f;
-            ring.Line.startColor = ring.Line.endColor = color;
+            ring.Line.startColor = ring.Line.endColor = Color.Lerp(Color.black, color, FlashLimit.Strength);
             ring.Line.widthMultiplier = 0f;
             ring.Line.enabled = true;
             look.SendWave(center, radius * 2.2f, hop);

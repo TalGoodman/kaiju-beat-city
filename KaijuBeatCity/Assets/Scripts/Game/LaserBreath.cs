@@ -73,14 +73,14 @@ namespace KaijuBeatCity.Game
             Vector3 toMouth = (kaiju.Mouth - bottom).normalized;
             end = bottom + Vector3.up * height * Mathf.Lerp(0.25f, 0.85f, climb) + new Vector3(toMouth.x, 0f, toMouth.z) * 3f;
             float left = 1f - Mathf.Clamp01((shot - BeamSeconds) / FadeSeconds);
-            float shiver = 1f + 0.12f * Mathf.Sin(age * 90f);
+            float shiver = GameSettings.ReduceFlashing ? 1f : 1f + 0.12f * Mathf.Sin(age * 90f);
             beam.enabled = true;
             beam.SetPosition(0, kaiju.Mouth);
             beam.SetPosition(1, end);
             beam.widthMultiplier = width * kaiju.Size * left * shiver * Mathf.Clamp01(shot / 0.05f);
             glow.enabled = true;
             glow.transform.position = end + new Vector3(toMouth.x, 0.3f, toMouth.z) * 2f;
-            glow.intensity = lightPower * left * shiver;
+            glow.intensity = lightPower * left * shiver * FlashLimit.Strength;
 
             if (shot > BeamSeconds)
             {

@@ -6,3 +6,4 @@
 - Check that every commit uses the email mask or the GitHub noreply address, never a personal one.
 
 ## Ideas after version 1
+- A volume setting for the built-in songs.

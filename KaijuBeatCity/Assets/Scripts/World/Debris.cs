@@ -14,6 +14,8 @@ namespace KaijuBeatCity.Game
         const float ChunkSeconds = 1.6f;
         const float PieceSeconds = 2.6f;
         const float SinkSeconds = 0.7f;
+        const float VanishSeconds = 0.18f;
+        const float SightRadius = 7.5f;
 
         [SerializeField] CityArt art;
         [SerializeField] MeshRenderer flyingPrefab;
@@ -22,6 +24,7 @@ namespace KaijuBeatCity.Game
         readonly Flying[] pieces = new Flying[Pieces];
         readonly Flying[] chunks = new Flying[Chunks];
         int nextPiece, nextChunk;
+        Vector3 eye, chest;
 
         struct Flying
         {
@@ -30,6 +33,14 @@ namespace KaijuBeatCity.Game
             public MeshRenderer Shown;
             public Vector3 Speed, Spin;
             public float Life, Size, Rest;
+            public bool Vanishing;
+        }
+
+        /// <summary>Pieces that fly between these two points shrink away, so they never hide the kaiju.</summary>
+        public void KeepClear(Vector3 camera, Vector3 kaiju)
+        {
+            eye = camera;
+            chest = kaiju;
         }
 
         void Awake()
@@ -74,6 +85,7 @@ namespace KaijuBeatCity.Game
                 piece.Size = building.Size;
                 piece.Rest = Mathf.Min(half.x, half.y) * building.Size * 0.6f;
                 piece.Life = PieceSeconds + Random.value * 0.5f;
+                piece.Vanishing = false;
                 piece.Body.gameObject.SetActive(true);
             }
 
@@ -115,6 +127,7 @@ namespace KaijuBeatCity.Game
 
         public void Spark(Vector3 position, int count, float speed)
         {
+            count = Mathf.CeilToInt(count * FlashLimit.Strength);
             for (int i = 0; i < count; i++)
             {
                 Vector3 way = Random.insideUnitSphere;
@@ -144,6 +157,13 @@ namespace KaijuBeatCity.Game
         {
             Move(pieces, true);
             Move(chunks, false);
+        }
+
+        bool Hides(Vector3 position)
+        {
+            Vector3 sight = chest - eye;
+            float along = Vector3.Dot(position - eye, sight) / Mathf.Max(sight.sqrMagnitude, 1f);
+            return along > -0.1f && along < 0.92f && (eye + sight * along - position).sqrMagnitude < SightRadius * SightRadius;
         }
 
         void Move(Flying[] pool, bool heavy)
@@ -178,6 +198,15 @@ namespace KaijuBeatCity.Game
                 }
                 one.Body.position = position;
                 one.Body.Rotate(one.Spin * deltaTime, Space.World);
+                if (heavy && !one.Vanishing && Hides(position))
+                {
+                    one.Vanishing = true;
+                    one.Life = Mathf.Min(one.Life, VanishSeconds);
+                }
+                if (one.Vanishing)
+                {
+                    one.Body.localScale = Vector3.one * (one.Size * Mathf.Clamp01(one.Life / VanishSeconds));
+                }
                 if (!heavy)
                 {
                     one.Body.localScale = Vector3.one * (one.Size * Mathf.Clamp01(one.Life / 0.4f));

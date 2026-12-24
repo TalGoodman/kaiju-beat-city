@@ -89,14 +89,18 @@ namespace KaijuBeatCity.Game
             delay = wait;
         }
 
-        public void Hurt(float damage, bool showFlash, Vector3 from)
+        /// <param name="smashed">By a smash or the laser, and not by a footstep.</param>
+        public void Hurt(float damage, bool smashed, Vector3 from)
         {
             Health = Mathf.Max(0f, Health - damage);
-            if (!showFlash)
+            if (!smashed)
             {
                 return;
             }
-            flash = FlashSeconds;
+            if (FlashLimit.Allow())
+            {
+                flash = FlashSeconds;
+            }
             shake = ShakeSeconds;
             Vector3 away = (Home - from).normalized;
             lean += new Vector2(away.z, -away.x) * (2.5f * damage / Mathf.Max(fullHealth, 1f));
@@ -121,7 +125,7 @@ namespace KaijuBeatCity.Game
             {
                 Pose();
             }
-            uint tell = Look.Pack(flash / FlashSeconds, Broken * 0.9f);
+            uint tell = Look.Pack(flash / FlashSeconds * FlashLimit.Strength, Broken * 0.9f);
             if (tell != told)
             {
                 told = tell;

@@ -23,6 +23,12 @@ Womp, the city, the army and the billboards are made by the Python scripts in
 `art/`, with Blender. The stomps, roars and crashes are made in code while the
 game runs.
 
+## Letters
+
+- [Liberation Sans](https://github.com/liberationfonts/liberation-fonts), under
+  the SIL Open Font License 1.1. The licence comes with the game, in
+  `KaijuBeatCity_Data/StreamingAssets/Licences`.
+
 ## Code by others
 
 - [miniaudio](https://miniaud.io) by David Reid, used to listen to the

@@ -28,7 +28,10 @@ namespace KaijuBeatCity.Game
         readonly float[] reach = new float[Waves];
         readonly float[] height = new float[Waves];
         int next;
-        float bass, high, clock;
+        // With "Reduce flashing" the lights in the windows stand still at this level.
+        const float CalmBass = 0.35f;
+
+        float bass, high, clock, sincePulse = 9f;
 
         /// <summary>From 0 to 1.</summary>
         public float Rage { get; set; }
@@ -73,14 +76,19 @@ namespace KaijuBeatCity.Game
                 }
             }
 
-            BeatPulse = Mathf.Exp(-music.Beat.Phase(music.SongTime) * 5f);
+            sincePulse += deltaTime;
+            if (music.Beat.BeatNow && FlashLimit.Allow())
+            {
+                sincePulse = 0f;
+            }
+            BeatPulse = Mathf.Exp(-sincePulse / (float)music.Beat.Interval * 5f) * FlashLimit.Strength;
             bass = Mathf.Lerp(bass, music.Frame.Bass, 1f - Mathf.Exp(-18f * deltaTime));
             high = Mathf.Lerp(high, music.Frame.High, 1f - Mathf.Exp(-18f * deltaTime));
             clock = Mathf.Repeat(clock + deltaTime, 600f);
 
             Color linearHaze = haze.linear, linearRage = rageColor.linear;
             Shader.SetGlobalVectorArray(WavesId, shown);
-            Shader.SetGlobalVector(MusicId, new Vector4(BeatPulse, bass, high, GameSettings.ReduceFlashing ? 0.2f : 1f));
+            Shader.SetGlobalVector(MusicId, GameSettings.ReduceFlashing ? new Vector4(BeatPulse, CalmBass, 0f, 0f) : new Vector4(BeatPulse, bass, high, 1f));
             Shader.SetGlobalVector(HazeId, new Vector4(linearHaze.r, linearHaze.g, linearHaze.b, hazeDistance));
             Shader.SetGlobalVector(RageId, new Vector4(linearRage.r, linearRage.g, linearRage.b, Rage));
             Shader.SetGlobalFloat(ClockId, clock);

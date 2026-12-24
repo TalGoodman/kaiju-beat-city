@@ -1,5 +1,6 @@
 using KaijuBeatCity.Listening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace KaijuBeatCity.Game
@@ -55,10 +56,19 @@ namespace KaijuBeatCity.Game
             volume.RegisterCallback<PointerCaptureOutEvent>(_ => sounds.Click());
             reduceFlashing.RegisterValueChangedCallback(change => GameSettings.ReduceFlashing = change.newValue);
             fullscreen.RegisterValueChangedCallback(change => GameSettings.Fullscreen = change.newValue);
+            root.RegisterCallback<NavigationSubmitEvent>(IgnoreAltEnter, TrickleDown.TrickleDown);
             FillSongs();
             foreach (VisualElement page in pages)
             {
                 page.style.display = DisplayStyle.None;
+            }
+        }
+
+        static void IgnoreAltEnter(NavigationSubmitEvent submit)
+        {
+            if (GameInput.AltHeld)
+            {
+                submit.StopImmediatePropagation();
             }
         }
 
@@ -117,6 +127,13 @@ namespace KaijuBeatCity.Game
             {
                 // Escape or R can start the round again while a page is open.
                 inSettings = inSongs = false;
+            }
+            // It still counts as open in the frame that closes it, so one press never does two things.
+            round.PageOpen = inSettings || inSongs;
+            if (round.PageOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                inSettings = inSongs = false;
+                sounds.Click();
             }
             VisualElement wanted = Wanted();
             if (wanted == shown)
@@ -182,9 +199,12 @@ namespace KaijuBeatCity.Game
                 panelMain.text = "Carry on";
                 return;
             }
-            rank.text = round.Rank;
-            heading.text = round.State == RoundState.Won ? "You survived!" : "The army got you";
-            message.text = $"Score {round.Score:N0}" + (round.NewBest ? "   New best!" : $"   (best {round.Best:N0})");
+            bool won = round.State == RoundState.Won;
+            rank.text = won ? round.Rank : "";
+            rank.style.display = won ? DisplayStyle.Flex : DisplayStyle.None;
+            heading.text = won ? "You survived!" : "The army got you";
+            message.text = $"Score {round.Score:N0}" + (round.NewBest ? "   New best!" : $"   (best {round.Best:N0})")
+                + (won ? "" : "\nSurvive the song to get a rank and a best score.");
             details.text = $"Best combo {round.BestCombo}\n${round.Destruction:N0}M destroyed in {Hud.Clock(round.Seconds)}, ${round.DestructionPerMinute:N0}M a minute";
             panelMain.text = "Play again (R)";
         }

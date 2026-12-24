@@ -23,7 +23,7 @@ namespace KaijuBeatCity.Game
         [SerializeField] float orbitHeight = 7.2f;
         [SerializeField] float fieldOfView = 46f, ragePush = 6f;
 
-        float angle = 24f;
+        float angle = 24f, breakTint;
 
         void LateUpdate()
         {
@@ -39,10 +39,11 @@ namespace KaijuBeatCity.Game
                 orbit.transform.SetPositionAndRotation(position + toward * Vector3.left * MenuSide, toward);
             }
             followBody.FollowOffset = Vector3.Lerp(offset, rageOffset, kaiju.Rage);
-            float push = GameSettings.ReduceFlashing ? 0f : look.BeatPulse * 1.2f * kaiju.Rage;
+            float push = look.BeatPulse * 1.2f * kaiju.Rage;
             follow.Lens.FieldOfView = fieldOfView + ragePush * kaiju.Rage - push;
             rageVolume.weight = kaiju.Rage;
-            look.Rage = Mathf.Max(kaiju.Rage, round.OnBreak ? 0.45f : 0f);
+            breakTint = Mathf.MoveTowards(breakTint, round.OnBreak ? 0.45f : 0f, Time.deltaTime);
+            look.Rage = Mathf.Max(kaiju.Rage, breakTint);
         }
     }
 }

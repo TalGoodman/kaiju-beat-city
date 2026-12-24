@@ -15,6 +15,9 @@ namespace KaijuBeatCity.Game
         public InputAction Break { get; }
         public InputAction Pause { get; }
 
+        /// <summary>Alt+Enter switches to full screen, so that Enter must not count for the game.</summary>
+        public static bool AltHeld => Keyboard.current != null && Keyboard.current.altKey.isPressed;
+
         public GameInput()
         {
             Steer = map.AddAction("Steer", InputActionType.Value);

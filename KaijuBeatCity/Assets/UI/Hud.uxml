@@ -6,7 +6,7 @@
 
         <ui:VisualElement name="play" class="play" picking-mode="Ignore">
             <ui:VisualElement class="row" picking-mode="Ignore">
-                <ui:VisualElement class="corner">
+                <ui:VisualElement class="corner corner--left">
                     <ui:Label text="WOMP" class="caption" />
                     <ui:VisualElement class="bar">
                         <ui:VisualElement name="healthFill" class="bar__fill bar__fill--health" />
@@ -26,6 +26,7 @@
                 <ui:VisualElement class="corner corner--right">
                     <ui:Label name="score" text="0" class="score" />
                     <ui:Label name="time" text="0:00" class="caption" />
+                    <ui:Label name="music" class="caption caption--music" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="bottom" picking-mode="Ignore">
@@ -35,8 +36,13 @@
                     <ui:VisualElement name="rightMarker" class="marker marker--right" />
                     <ui:VisualElement name="beatTarget" class="target" />
                 </ui:VisualElement>
-                <ui:Label name="music" class="caption" />
-                <ui:Label text="A / D steer    SPACE smash    B commercial break    ENTER end    ESC pause" class="keys" />
+            </ui:VisualElement>
+            <ui:VisualElement name="keys" class="keys" picking-mode="Ignore">
+                <ui:Label text="A / D or arrows: steer" />
+                <ui:Label text="Space: smash on the beat" />
+                <ui:Label text="B: Commercial Break" />
+                <ui:Label text="Enter: end the round" />
+                <ui:Label text="Esc: pause" />
             </ui:VisualElement>
         </ui:VisualElement>
 

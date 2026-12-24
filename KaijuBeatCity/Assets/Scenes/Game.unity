@@ -6498,6 +6498,7 @@ MonoBehaviour:
   weakDamage: 30
   reachAhead: 6
   healPerFullHit: 1
+  healAtFullCombo: 3
   laserRange: 72
   laserSide: 26
   laserGapSeconds: 6
@@ -6505,9 +6506,9 @@ MonoBehaviour:
   laserLevel: 0.6
   laserJump: 0.18
   rankS: 680
-  rankA: 430
-  rankB: 250
-  rankC: 120
+  rankA: 450
+  rankB: 280
+  rankC: 140
 --- !u!114 &2135936684
 MonoBehaviour:
   m_ObjectHideFlags: 0

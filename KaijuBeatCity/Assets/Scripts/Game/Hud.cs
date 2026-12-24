@@ -13,13 +13,15 @@ namespace KaijuBeatCity.Game
         const float JudgeSeconds = 0.45f;
         const float HurtSeconds = 0.35f;
         const float LastSeconds = 10f;
+        const float KeysSeconds = 20f;
+        const float RefusedSeconds = 1.6f;
 
         static readonly Color OnBeatColor = new Color32(255, 226, 150, 255);
         static readonly Color OffBeatColor = new Color32(170, 194, 232, 255);
 
         [SerializeField] RoundController round;
 
-        VisualElement play, count, healthFill, leftMarker, rightMarker, beatTarget, hurtEdge, rageEdge, banner, bannerFill;
+        VisualElement play, count, keys, healthFill, leftMarker, rightMarker, beatTarget, hurtEdge, rageEdge, banner, bannerFill;
         Label score, time, judge, combo, music, countNumber, countText, bannerTitle, bannerText;
         Texture2D edge;
         float judgeLeft, hurtLeft, comboPop, shownScore, shownHealth;
@@ -29,6 +31,7 @@ namespace KaijuBeatCity.Game
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             play = root.Q("play");
             count = root.Q("count");
+            keys = root.Q("keys");
             healthFill = root.Q("healthFill");
             leftMarker = root.Q("leftMarker");
             rightMarker = root.Q("rightMarker");
@@ -50,12 +53,14 @@ namespace KaijuBeatCity.Game
             bannerText = root.Q<Label>("bannerText");
             round.Smashed += ShowJudgement;
             round.Hurt += ShowHurt;
+            round.BreakRefused += ShowRefused;
         }
 
         void OnDisable()
         {
             round.Smashed -= ShowJudgement;
             round.Hurt -= ShowHurt;
+            round.BreakRefused -= ShowRefused;
             Destroy(edge);
         }
 
@@ -69,7 +74,18 @@ namespace KaijuBeatCity.Game
 
         void ShowHurt()
         {
-            hurtLeft = HurtSeconds;
+            if (FlashLimit.Allow())
+            {
+                hurtLeft = HurtSeconds;
+            }
+        }
+
+        void ShowRefused()
+        {
+            judgeLeft = RefusedSeconds;
+            comboPop = 0f;
+            judge.text = $"Next break in {Mathf.CeilToInt(round.BreakRecharge)} s";
+            judge.style.color = OffBeatColor;
         }
 
         void Update()
@@ -89,11 +105,12 @@ namespace KaijuBeatCity.Game
             if (state == RoundState.WaitingForMusic)
             {
                 countNumber.text = "";
+                string problem = feed.Source.Problem;
                 countText.text = round.Song != null ? $"{round.Song.Title}\n{round.Song.Artist}"
-                    : feed.Source.Problem
-                    ?? (feed.Hearing ? "Listening for the beat..."
-                    : feed.SilentSeconds > NoMusicSeconds ? "I can't hear any music.\nPlay a song on this computer, for example in Spotify or YouTube."
-                    : "Play some music");
+                    : problem == null ? Waiting(feed)
+                    // On older Windows the game still plays, only with quieter effects.
+                    : feed.HearsItself ? $"{Waiting(feed)}\n\n{problem}"
+                    : problem;
                 shownScore = 0f;
                 shownHealth = 1f;
                 judgeLeft = hurtLeft = 0f;
@@ -106,10 +123,18 @@ namespace KaijuBeatCity.Game
             }
         }
 
+        string Waiting(MusicFeed feed)
+        {
+            return feed.Hearing ? "Listening for the beat..."
+                : round.WaitedForMusic > NoMusicSeconds ? "I can't hear any music yet.\nPlay a song on this computer, for example in Spotify or YouTube.\nEsc opens the menu."
+                : "Play some music";
+        }
+
         void UpdateNumbers(float deltaTime)
         {
             shownScore = Mathf.Lerp(shownScore, round.Score, 1f - Mathf.Exp(-12f * deltaTime));
             shownHealth = Mathf.MoveTowards(shownHealth, round.Health / RoundController.FullHealth, 0.6f * deltaTime);
+            Show(keys, round.State == RoundState.Countdown || round.Seconds < KeysSeconds);
             score.text = Mathf.RoundToInt(shownScore).ToString("N0");
             time.text = $"{Clock(Mathf.Ceil(round.SecondsLeft))} left";
             time.EnableInClassList("caption--soon", round.SecondsLeft <= LastSeconds);
@@ -121,7 +146,7 @@ namespace KaijuBeatCity.Game
             comboPop = Mathf.MoveTowards(comboPop, 0f, deltaTime * 6f);
             judge.style.opacity = Mathf.Clamp01(judgeLeft / JudgeSeconds * 2f);
             judge.style.scale = new Scale(Vector3.one * (1f + comboPop * 0.25f));
-            hurtEdge.style.opacity = hurtLeft / HurtSeconds * 0.8f;
+            hurtEdge.style.opacity = hurtLeft / HurtSeconds * 0.8f * FlashLimit.Strength;
         }
 
         void UpdateBanner()
@@ -151,8 +176,9 @@ namespace KaijuBeatCity.Game
             beatTarget.style.scale = new Scale(Vector3.one * (1f + 0.35f * Mathf.Exp(-phase * 6f)));
             float tempo = round.Music.Frame.Tempo;
             music.text = round.OnBreak ? "The beat goes on"
+                : round.Music.Lost ? "Lost the sound for a moment..."
                 : tempo > 0f ? $"{tempo:0} BPM, {round.Music.Frame.Section.ToString().ToLowerInvariant()} part"
-                : "No steady beat found yet";
+                : "No steady beat yet";
         }
 
         /// <summary>Clear in the middle and white towards the sides, so a colour can glow around the screen.</summary>
