@@ -16,13 +16,15 @@ after **My check**. The phases carry on from the four in that prompt.
 5. The **Decider** agent judges each suggestion.
 6. You say yes or no. Only a yes becomes work.
 
-## Decisions for you
+## Decisions
 
-| Question | My pick | Why |
+Agreed with the owner on 31 December 2026.
+
+| Question | Decision | Why |
 |---|---|---|
-| Which address? | Our own domain name | The address is built into every copy of the game. A free address could change, and then the button in old copies stops working |
-| May others reuse the code? | Not for now: no licence file | People can still read the code and play the game. You can allow more later, but you can't really take it back |
-| Do `build-prompt.md` and this plan stay in the public repo? | Yes | They show how the game was made. They mention your laptop's model and your remarks about costs, but no addresses or passwords |
+| Which address? | A free one from Cloudflare, ending in `workers.dev` | No yearly fee. See "Keeping a free address working" below |
+| May others reuse the code? | Not for now: no licence file | People can still read the code and play the game. More can be allowed later, but it can't really be taken back |
+| Do `build-prompt.md` and this plan stay in the public repo? | Yes | They show how the game was made. They mention the laptop's model and remarks about costs, but no addresses or passwords |
 
 ## Phase 5: Go public
 
@@ -48,13 +50,17 @@ Actions. So version 1 explains the warning on the download page.
    button, the Windows warning, the flashing lights note and privacy. It has the game's midnight blue
    look, works on phones, and has no trackers and no adverts.
 2. Show it to you on your laptop first.
-3. With your yes: open a Cloudflare account, choose the address, and put the page online. The upload
+3. With your yes: open a free Cloudflare account, choose the address, and put the page online. The upload
    runs from your laptop with Cloudflare's own tool, installed in `C:\claude-dev\tools`.
 
 > **My check:** open the page on your phone and your laptop, and download the game from it.
 
-Sign up with your email mask. Cloudflare hides the owner's name and address in the public domain
-register for free, but state and country stay visible.
+Sign up with your email mask. The account's own name becomes part of the free address, so we pick a
+neutral one and not your name.
+
+**Keeping a free address working:** the address is built into every copy of the game, and it lives as
+long as the Cloudflare account and its chosen name do. So we choose the name once and don't change it.
+If the site ever moves, a small page stays at the old address and sends people on to the new one.
 
 ## Phase 7: Feedback
 
@@ -117,7 +123,7 @@ phases 7 and 8: it tries to break the form and to trick the agents, and writes a
 |---|---|
 | Website, mailbox, database, check for humans | Free plan. It allows 100,000 mailbox calls a day and a 500 MB database. Past a limit the form stops until the next day, and there is no bill |
 | Download | Free on GitHub |
-| Domain name | A yearly fee, sold by Cloudflare without a markup. You see the exact price before you pay |
+| Address | Free, as part of the same plan |
 | The agents | They use your normal Claude limit: up to two short runs a day, compared with 24 or more a day if they ran every hour |
 
 These are the providers' published limits on 31 December 2026. I check them again before we sign up.
