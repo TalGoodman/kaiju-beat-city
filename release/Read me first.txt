@@ -1,0 +1,58 @@
+KAIJU BEAT CITY
+
+You are Womp, a very heavy beast with loudspeakers growing out of its back.
+You wreck a neon city in time with whatever music your computer is playing.
+
+
+STARTING THE GAME
+
+1. Unzip the whole folder first. The game does not start from inside the zip.
+2. Double-click KaijuBeatCity.exe. The very first start takes about 20 seconds.
+
+Windows may say "Windows protected your PC". That is because this small free
+game is not signed with a paid certificate. If you got it from its page on
+GitHub (github.com/TalGoodman/kaiju-beat-city), choose "More info" and then
+"Run anyway".
+
+On a computer with Smart App Control switched on, Windows may block the game
+completely. Windows has no button to allow just one program there.
+
+
+HOW TO PLAY
+
+Survive the song. Smash everything.
+
+  A / D or arrow keys   Steer
+  Space                 Smash. Hit the beat for full power
+  B                     Start or end a Commercial Break, for adverts
+  Enter                 End the round
+  R                     Play again
+  Esc                   Pause, or go back
+
+Start any music on your computer and choose "Play with my music", or choose
+"Play a built-in song".
+
+FLASHING LIGHTS: the game has bright lights that move with the music. Settings
+has a "Reduce flashing" switch.
+
+
+PRIVACY
+
+The game listens to the sound your computer is playing, not to the microphone.
+The sound stays in memory for less than 3 seconds. It is never saved or sent
+anywhere, and the game makes no network connections of its own.
+
+
+WHAT YOU NEED
+
+64-bit Windows 11, a graphics card and 300 MB of disk space.
+
+
+REMOVING THE GAME
+
+Delete this folder. Your settings and best scores are in the registry under
+HKEY_CURRENT_USER\Software\TalGoodman\Kaiju Beat City, and the game's log is in
+AppData\LocalLow\TalGoodman in your user folder. You can delete both.
+
+
+What the game is made of, and the licences: see "Credits.txt".

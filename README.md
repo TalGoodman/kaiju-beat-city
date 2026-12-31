@@ -9,9 +9,17 @@ A Windows game made in Unity.
 
 ## How to start it
 
-There is no download yet, so [build it](#how-to-build-it) first. Then
-double-click `KaijuBeatCity.exe` in the folder you built it into. The very first
-start takes longer than later ones, about 20 seconds.
+1. Download the zip from the
+   [latest release](https://github.com/TalGoodman/kaiju-beat-city/releases/latest).
+2. Unzip the whole folder. The game does not start from inside the zip.
+3. Double-click `KaijuBeatCity.exe`. The very first start takes longer than
+   later ones, about 20 seconds.
+
+**Windows will probably warn you.** It says "Windows protected your PC", because
+the game is not signed with a paid certificate. If you got the zip from the link
+above, choose **More info**, then **Run anyway**. On a computer with Smart App
+Control switched on, Windows may block the game completely, and it has no button
+to allow just one program.
 
 ## How to play
 
@@ -80,12 +88,15 @@ It leaves its own sounds out, so Womp's roars do not set Womp off.
   of what it hears, so it plays its effects very quietly and tells you why. That
   part was tried on Windows 11 by forcing it, not on an older Windows.
 - A graphics card. It was built and tested on an NVIDIA RTX 4060 Laptop.
+- 300 MB of disk space.
 
 ## How to build it
 
 1. Install Unity `6000.7.1f1` with Windows Build Support.
 2. Open the `KaijuBeatCity` folder as a project in Unity.
-3. Choose **File > Build Profiles > Windows > Build**.
+3. Choose **File > Build Profiles > Windows > Build**, and build into
+   `Builds\KaijuBeatCity`.
+4. To pack the zip for players, run `release\make-zip.ps1`.
 
 The parts below are already built and in the repo. You only need these steps to
 change them.
