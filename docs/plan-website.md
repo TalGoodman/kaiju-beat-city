@@ -26,6 +26,12 @@ Agreed with the owner on 31 December 2026.
 | May others reuse the code? | Not for now: no licence file | People can still read the code and play the game. More can be allowed later, but it can't really be taken back |
 | Do `build-prompt.md` and this plan stay in the public repo? | Yes | They show how the game was made. They mention the laptop's model and remarks about costs, but no addresses or passwords |
 
+## The order
+
+Decided on 1 January 2027: the game goes public only once the feedback button is in it. So phase 5 is
+prepared first (steps 1 to 5), then come phases 6 and 7, and then the public step. The first public
+version already has the button. Until then the download button on the website leads nowhere for others.
+
 ## Phase 5: Go public
 
 1. Check every commit, file and pull request for personal addresses, session links and passwords.
@@ -33,7 +39,7 @@ Agreed with the owner on 31 December 2026.
 3. Set the game's version to 1.0. It still says 0.1.0.
 4. Make the download: one zip with the game and its licences, without the debugging folder Unity adds.
 5. Prepare the release on GitHub as a draft. GitHub allows files up to 2 GB, and the game is about 300 MB before zipping.
-6. With your yes: make the repo public and publish the release.
+6. After phase 7, and with your yes: make the repo public and publish the release.
 
 > **My check:** download the zip on another Windows 11 computer, or ask a friend to. Unzip it, start
 > the game and play one round. This also covers "other computers", which nobody has tested yet.
@@ -46,7 +52,7 @@ Actions. So version 1 explains the warning on the download page.
 
 ## Phase 6: The website
 
-1. Build one page in `website/`: what the game is, pictures, how to play, what you need, the download
+1. Build one page in `website/public/`: what the game is, pictures, how to play, what you need, the download
    button, the Windows warning, the flashing lights note and privacy. It has the game's midnight blue
    look, works on phones, and has no trackers and no adverts.
 2. Show it to you on your laptop first.

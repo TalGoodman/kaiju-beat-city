@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaiju Beat City</title>
+<meta name="description" content="A free Windows game. You are Womp, a giant monster that wrecks a neon city in time with whatever music your computer is playing.">
+<meta name="theme-color" content="#071226">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="womp" src="pictures/womp.webp" width="2400" height="1200" alt="Womp, a huge round orange monster with tusks and horn loudspeakers, standing in a city at night.">
+  <nav aria-label="Main">
+    <a href="#beat">The beat</a>
+    <a href="#city">The city</a>
+    <a href="#play">How to play</a>
+    <a href="#download">Download</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+  <div class="intro">
+    <h1>
+      <svg viewBox="-16 -16 624 352" role="img" aria-label="Kaiju Beat City">
+        <defs>
+          <path id="kaiju" transform="scale(1.88)" d="M0 0V100M52 0L4 56M20 40L54 100 M80 100V34Q80 0 108 0T136 34V100M80 62H136 M162 0V100 M232 0V72Q232 100 210 100Q190 100 188 80 M258 0V66Q258 100 286 100T314 66V0"/>
+          <path id="beatcity" transform="translate(0 226)" d="M0 0V100H30Q54 100 54 74T30 50H0M0 0H26Q48 0 48 25T26 50 M126 0H80V100H126M80 50H118 M152 100V34Q152 0 180 0T208 34V100M152 62H208 M234 0H290M262 0V100 M400 22Q394 0 374 0Q346 0 346 34V66Q346 100 374 100Q394 100 400 78 M426 0V100 M452 0H508M480 0V100 M534 0L562 48L590 0M562 48V100"/>
+        </defs>
+        <g class="tube pink big"><use href="#kaiju"/><use href="#kaiju"/><use href="#kaiju"/><use href="#kaiju"/></g>
+        <g class="tube cyan"><use href="#beatcity"/><use href="#beatcity"/><use href="#beatcity"/><use href="#beatcity"/></g>
+      </svg>
+    </h1>
+    <p>You are a very heavy monster. Put on any music, and wreck the city in time with it.</p>
+    <a class="button" href="https://github.com/TalGoodman/kaiju-beat-city/releases/latest">Download for Windows</a>
+    <small>Free, for Windows 11, 102 MB</small>
+  </div>
+</header>
+
+<main>
+<section id="beat" class="orange">
+  <div class="split">
+    <div>
+      <h2>Hit it on the beat</h2>
+      <p>Smash on the beat for a full-power hit, and your combo grows. Miss it, and the combo is gone. Try it here:</p>
+      <ol class="try">
+        <li>Press the loudspeaker to start the beat.</li>
+        <li>Press again each time the two bars meet.</li>
+      </ol>
+      <p class="result" aria-live="polite"><b id="result">Ready when you are</b><span id="combo"></span></p>
+      <div class="lane" aria-hidden="true"><i id="left"></i><i id="right"></i><em></em></div>
+      <label class="sound"><input type="checkbox" id="sound" checked> Play the beat out loud</label>
+    </div>
+    <button id="speaker" type="button" aria-label="Smash">
+      <svg viewBox="-100 -100 200 200" aria-hidden="true">
+        <circle r="98" fill="#4c1420"/><circle r="92" fill="#8e2c30"/>
+        <g fill="#f0b04a"><circle cx="82" r="3.4"/><circle cx="58" cy="58" r="3.4"/><circle cy="82" r="3.4"/><circle cx="-58" cy="58" r="3.4"/><circle cx="-82" r="3.4"/><circle cx="-58" cy="-58" r="3.4"/><circle cy="-82" r="3.4"/><circle cx="58" cy="-58" r="3.4"/></g>
+        <circle r="73" fill="#15101f"/><circle r="68" fill="none" stroke="#35e2ea" stroke-width="5"/>
+        <g id="cone"><circle r="60" fill="#571a28"/><circle r="48" fill="none" stroke="#15101f" stroke-width="4"/><circle r="40" fill="none" stroke="#ff7f8c" stroke-width="3"/><circle r="31" fill="none" stroke="#15101f" stroke-width="4"/><circle r="23" fill="#ff8d98"/><circle r="23" fill="none" stroke="#f0b04a" stroke-width="2.5"/><path d="M-12 -9A15 15 0 0 1 5 -14" fill="none" stroke="#ffe3e2" stroke-width="4" stroke-linecap="round"/></g>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<section id="city" class="night">
+  <h2>Your music builds the city</h2>
+  <p>The game listens to what your computer is playing, in any program, and builds the streets ahead of Womp to match.</p>
+  <div class="three">
+    <figure><img loading="lazy" src="pictures/calm.webp" width="1600" height="900" alt="Womp in a suburb of small houses and trees."><figcaption><b>Calm</b> music builds suburbs.</figcaption></figure>
+    <figure><img loading="lazy" src="pictures/city.webp" width="1600" height="900" alt="Womp between office blocks while a tower topples in front of it."><figcaption><b>Louder</b> music builds city blocks.</figcaption></figure>
+    <figure><img loading="lazy" src="pictures/heavy.webp" width="1600" height="900" alt="Womp between skyscrapers, with pieces of buildings flying through the air."><figcaption><b>Heavy</b> music builds skyscrapers.</figcaption></figure>
+  </div>
+  <div class="two">
+    <figure><img loading="lazy" src="pictures/rage.webp" width="1600" height="900" alt="The screen glows red and says Rage mode: bigger, faster, double score."><figcaption><b>The drop sets off rage.</b> For 8 seconds Womp is bigger and faster, and everything scores double.</figcaption></figure>
+    <figure><img loading="lazy" src="pictures/break.webp" width="1600" height="900" alt="Billboards for Soup Shoes and Maybe Glue rise over the city during a Commercial Break."><figcaption><b>Adverts in your music?</b> Press B. Billboards for Soup Shoes and Maybe Glue rise up, and smashing them scores double.</figcaption></figure>
+  </div>
+  <ul class="facts">
+    <li><b>Beat</b> Womp's foot lands</li>
+    <li><b>Bass</b> The shockwave gets bigger</li>
+    <li><b>Sudden peaks</b> The laser fires</li>
+    <li><b>High sounds</b> Windows and signs flicker</li>
+  </ul>
+</section>
+
+<section id="play" class="cream">
+  <h2>Survive the song. Smash everything.</h2>
+  <div class="split even">
+    <div>
+      <p>Womp walks by itself, and you steer. Tanks and helicopters shoot back, and more of them come when the music goes quiet. If you're still standing when the song ends, you win and get a rank from D to S.</p>
+      <p><b>Play with my music</b> follows anything your computer plays. The round ends when the music stops, or after 5 minutes.</p>
+      <p><b>Play a built-in song</b> has three songs made for the game. It knows them by heart, so the tallest tower stands exactly where the biggest drop hits.</p>
+    </div>
+    <dl class="keys">
+      <div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Steer. The arrow keys work too</dd></div>
+      <div><dt><kbd class="wide">Space</kbd></dt><dd>Smash</dd></div>
+      <div><dt><kbd>B</kbd></dt><dd>Start or end a Commercial Break</dd></div>
+      <div><dt><kbd>Enter</kbd></dt><dd>End the round</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>Play again</dd></div>
+      <div><dt><kbd>Esc</kbd></dt><dd>Pause, or go back</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="download" class="orange">
+  <div class="split even">
+    <div>
+      <h2>Download the game</h2>
+      <a class="button" href="https://github.com/TalGoodman/kaiju-beat-city/releases/latest">Download for Windows</a>
+      <ol>
+        <li>Download the zip, 102 MB.</li>
+        <li>Unzip the whole folder. The game doesn't start from inside the zip.</li>
+        <li>Double-click <b>KaijuBeatCity.exe</b>. The very first start takes about 20 seconds.</li>
+      </ol>
+      <p><b>You need</b> 64-bit Windows 11, a graphics card and 300 MB of space. It was built and tested on a laptop with an NVIDIA RTX 4060.</p>
+    </div>
+    <aside>
+      <h3>Windows will probably warn you</h3>
+      <p>It says "Windows protected your PC", because this small free game isn't signed with a paid certificate.</p>
+      <p>If you got the game from here, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+      <p>If Smart App Control is switched on, Windows may block the game completely. It has no button to allow just one program.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="privacy" class="night">
+  <div class="split even">
+    <div>
+      <h2>It listens, but it never tells</h2>
+      <p>To follow your music, the game listens to the sound your computer is playing. It doesn't use the microphone. The sound stays in memory for less than 3 seconds. It is never saved or sent anywhere, and the game makes no network connections of its own.</p>
+      <p>This website has no adverts, no trackers and no cookies.</p>
+    </div>
+    <div>
+      <h2>Bright lights</h2>
+      <p>The game has bright lights that move with the music. It never flashes the whole screen more than 3 times a second. The <b>Reduce flashing</b> switch in its settings dims the flashes and keeps the lights in the windows still. Falling buildings and the moving camera still change the picture.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Kaiju Beat City</span>
+  <a href="https://github.com/TalGoodman/kaiju-beat-city">See how it's made on GitHub</a>
+  <a href="https://github.com/TalGoodman/kaiju-beat-city/blob/main/CREDITS.md">Credits</a>
+</footer>
+<script src="beat.js"></script>
+</body>
+</html>
