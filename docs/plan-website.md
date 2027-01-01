@@ -83,7 +83,10 @@ does, and its backups keep deleted messages for up to 7 more days. The page's pr
 this, and that an AI assistant helps to read the messages.
 
 **Against spam:** Cloudflare's free check for humans, at most 5 messages an hour from one sender and 300
-a day in all, and a length limit. The database can't be reached from the outside, and no password is in the
+a day in all, and a length limit.
+
+**Against private details:** a clear warning above the text box. If a message seems to contain an email address
+or a phone number, the form asks the sender to take it out first. The database can't be reached from the outside, and no password is in the
 page, the game or the repo.
 
 **In the game:** the button on the title and results screens, never during a round. The README and the

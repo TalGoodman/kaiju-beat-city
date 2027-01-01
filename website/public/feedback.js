@@ -7,6 +7,7 @@
   const TROUBLE = {
     kind: 'Please choose Problem, Idea or Praise first.',
     text: 'Please write a few words, 1,000 characters at most.',
+    private: 'Is there an email address or a phone number in your message? Please take it out. If it\'s something else, press Send again.',
     wait: 'One moment, the check that you\'re human isn\'t finished. Then press Send again.',
     check: 'The check that you\'re human couldn\'t start. An ad blocker may be stopping it.',
     person: 'The check that you\'re human didn\'t work. Please try once more.',
@@ -14,10 +15,12 @@
     full: 'The mailbox is full for today. Please come back tomorrow.',
     other: 'That didn\'t work, and your message wasn\'t sent. It\'s still here, so you can try again.',
   };
-  let check, widget, token, busy = false;
+  // An email address, or nine or more digits that are written like a phone number.
+  const PRIVATE = /[^\s@]+@[^\s@]+\.[^\s@]{2,}|\+?\d(?:[\s().\/-]{0,2}\d){8,}/;
+  let check, widget, token, confirmed, busy = false;
 
   if (version) $('version').textContent = version;
-  const show = name => { for (const part of ['form', 'thanks', 'remove']) $(part).hidden = part !== name; if (name !== 'form') $(name).focus(); };
+  const show = name => { for (const part of ['form', 'thanks', 'remove']) $(part).hidden = part !== name; document.body.classList.toggle('heard', name === 'thanks'); if (name !== 'form') { $(name).focus({ preventScroll: true }); scrollTo(0, 0); } };
   const trouble = name => { $('trouble').textContent = name ? TROUBLE[name] || TROUBLE.other : ''; };
   const count = () => { $('count').textContent = `${text.value.length.toLocaleString('en')} of 1,000`; };
 
@@ -39,7 +42,7 @@
         document.head.append(script);
       });
       widget = turnstile.render('#person', {
-        sitekey, action: 'feedback', theme: 'light', size: 'flexible',
+        sitekey, action: 'feedback', theme: 'dark', size: 'flexible',
         callback: given => { token = given; if ($('trouble').textContent === TROUBLE.wait) trouble(); },
         'expired-callback': () => { token = null; },
         'error-callback': () => { token = null; trouble('check'); },
@@ -54,6 +57,7 @@
     const kind = new FormData(form).get('kind');
     if (!kind) { trouble('kind'); return form.elements.kind[0].focus(); }
     if (text.value.trim().length < 3) { trouble('text'); return text.focus(); }
+    if (PRIVATE.test(text.value) && confirmed !== text.value) { confirmed = text.value; trouble('private'); return text.focus(); }
     if (!token) { trouble('wait'); return startCheck(); }
     busy = $('send').disabled = true; $('send').textContent = 'Sending';
     const reply = await post('/api/feedback', { kind, text: text.value, version, token });

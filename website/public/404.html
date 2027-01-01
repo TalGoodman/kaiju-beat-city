@@ -8,12 +8,25 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="letter">
-<header class="top">
+<div class="sky"></div>
+<header>
   <nav aria-label="Main"><a href="/">Kaiju Beat City</a></nav>
-  <div class="say">
-    <h1>Womp sat on this page</h1>
-    <p>There's nothing here any more. <a href="/">Back to the city</a></p>
-  </div>
 </header>
+<main class="stage">
+  <div class="giant behind">
+    <picture><source media="(max-width: 600px)" srcset="/pictures/hold-narrow.webp"><img class="calm" src="/pictures/hold-wide.webp" alt=""></picture>
+    <picture><source media="(max-width: 600px)" srcset="/pictures/happy-narrow.webp"><img class="glad" src="/pictures/happy-wide.webp" alt=""></picture>
+  </div>
+  <div class="giant front" aria-hidden="true">
+    <picture><source media="(max-width: 600px)" srcset="/pictures/hold-narrow.webp"><img class="calm" src="/pictures/hold-wide.webp" alt=""></picture>
+    <picture><source media="(max-width: 600px)" srcset="/pictures/happy-narrow.webp"><img class="glad" src="/pictures/happy-wide.webp" alt=""></picture>
+  </div>
+  <div class="room"></div>
+  <div class="sign">
+    <h1>Nothing here</h1>
+    <p class="lead">Womp must have sat on this page.</p>
+    <p class="lost"><a class="button" href="/">Back to the city</a></p>
+  </div>
+</main>
 </body>
 </html>
