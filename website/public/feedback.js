@@ -22,6 +22,8 @@ const TROUBLE = {
 };
 let check, widget, token, broken, confirmed, unsure, shown, busy = false;
 
+if (version) $('version').textContent = version;
+
 const kind = () => new FormData(form).get('kind');
 const count = () => {
   $('count').textContent = `${text.value.length.toLocaleString('en')} of 1,000`;
@@ -33,7 +35,8 @@ function trouble(name) {
   const words = name ? TROUBLE[name] || TROUBLE.other : '';
   if ($('trouble').textContent !== words) $('trouble').textContent = words;
 }
-const aboutCheck = () => ['wait', 'check', 'down'].includes(shown);
+/** Is the red text about the check for humans? Then it stays until the check works. */
+const aboutCheck = () => shown === 'wait' || (broken && ['check', 'down'].includes(shown));
 function show(name) {
   for (const part of ['form', 'thanks', 'remove']) $(part).hidden = part !== name;
   document.body.classList.toggle('heard', name === 'thanks');
@@ -83,7 +86,7 @@ function startCheck() {
     });
     widget = turnstile.render('#person', {
       sitekey, action: 'feedback', theme: 'dark', size: $('person').clientWidth < 300 ? 'compact' : 'flexible',
-      callback: given => { token = given; broken = false; if (aboutCheck()) trouble(); },
+      callback: given => { token = given; if (aboutCheck()) trouble(); broken = false; },
       'expired-callback': () => { token = null; },
       'error-callback': () => { token = null; broken = true; trouble('check'); return true; },
     });

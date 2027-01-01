@@ -166,8 +166,17 @@ footer a { padding-block: 8px; }
   .womp { position: static; height: auto; aspect-ratio: 1; object-position: 77% 0; }
   .hero::after { inset: 0 0 auto; height: auto; aspect-ratio: 1; background: linear-gradient(rgb(7 18 38 / .7), rgb(7 18 38 / 0) 22%, rgb(7 18 38 / 0) 62%, var(--night)); }
   .hero nav { position: absolute; inset: 0 0 auto; gap: 0 20px; padding-block: 8px; }
+  /* The first three only lead to what comes right below, and two rows of menu would cover Womp's eyes. */
+  .hero nav a:nth-child(-n + 3) { display: none; }
   .intro { margin-top: -19vw; padding-bottom: 44px; }
   .intro > *, .intro p { max-width: 480px; }
+}
+/* Low screens, such as a small laptop with the page enlarged to 200% */
+@media (max-height: 460px) and (min-width: 561px) {
+  .hero nav { padding-block: 4px; }
+  .intro { padding-block: 0 20px; }
+  .intro h1 { max-width: 32vw; }
+  .intro p { margin: 10px 0 14px; font-size: 1.0625rem; }
 }
 @media (max-width: 600px) {
   .sky { height: 400px; }
