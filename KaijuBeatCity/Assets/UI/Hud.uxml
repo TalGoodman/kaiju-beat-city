@@ -64,9 +64,10 @@
             <ui:Button name="listenButton" text="Play with my music" class="button button--main" />
             <ui:Button name="songsButton" text="Play a built-in song" class="button" />
             <ui:Button name="settingsButton" text="Settings" class="button" />
+            <ui:Button name="feedbackButton" text="Send feedback" class="button" />
             <ui:Button name="quitButton" text="Quit" class="button" />
             <ui:Label name="best" class="note" />
-            <ui:Label text="With your music, the game listens to what your computer plays. Nothing is saved or sent." class="small-print" />
+            <ui:Label text="With your music, the game listens to what your computer plays. Nothing is saved or sent.&#10;Send feedback opens the game's website in your browser." class="small-print" />
         </ui:VisualElement>
 
         <ui:VisualElement name="songsPage" class="page page--center">
@@ -86,6 +87,7 @@
                 <ui:Label name="details" class="details" />
                 <ui:Button name="panelMain" class="button button--main" />
                 <ui:Button name="panelSettings" text="Settings" class="button" />
+                <ui:Button name="panelFeedback" text="Send feedback" class="button" />
                 <ui:Button name="panelTitle" text="Main menu" class="button" />
             </ui:VisualElement>
         </ui:VisualElement>

@@ -42,6 +42,9 @@ The game listens to the sound your computer is playing, not to the microphone.
 The sound stays in memory for less than 3 seconds. It is never saved or sent
 anywhere, and the game makes no network connections of its own.
 
+"Send feedback" opens the game's website in your browser. The link contains
+the game's version and nothing else.
+
 
 WHAT YOU NEED
 

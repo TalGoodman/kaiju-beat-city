@@ -5,7 +5,8 @@ You wreck a neon city in time with whatever music your computer is playing.
 
 ![Womp in the city](docs/design/unity-city.jpg)
 
-A Windows game made in Unity.
+A Windows game made in Unity. See it on
+[its website](https://kaiju-beat-city.tal-goodman.workers.dev).
 
 ## How to start it
 
@@ -66,6 +67,12 @@ never flashes the whole screen more than 3 times a second. **Settings** has a
 **Reduce flashing** switch, which dims the flashes and keeps the lights in the
 windows still. Falling buildings and the moving camera still change the picture.
 
+## Feedback
+
+Press **Send feedback** on the title screen or after a round, or open the
+[feedback page](https://kaiju-beat-city.tal-goodman.workers.dev/feedback). You
+don't need an account. Please don't write anything private.
+
 ## Privacy
 
 To follow your music, the game listens to the sound your computer is playing.
@@ -79,6 +86,8 @@ It does not use the microphone.
   programs, to tell a pause from a fault such as a change of headphones.
 - The game makes no network connections of its own. On the very first start,
   Windows itself may check a certificate online.
+- **Send feedback** opens the game's website in your browser. The link contains
+  the game's version and nothing else. The page says what happens to a message.
 
 It leaves its own sounds out, so Womp's roars do not set Womp off.
 

@@ -12,13 +12,16 @@ namespace KaijuBeatCity.Game
     {
         const string HiddenClass = "page--hidden";
 
+        // The game itself never goes online. This opens the player's browser, and the link carries only the version.
+        const string FeedbackPage = "https://kaiju-beat-city.tal-goodman.workers.dev/feedback?v=";
+
         [SerializeField] RoundController round;
         [SerializeField] GameSounds sounds;
 
         VisualElement title, songsPage, panelPage, settingsPage, songButtons;
         VisualElement[] pages;
         Label best, rank, heading, message, details;
-        Button panelMain, songsButton;
+        Button panelMain, panelFeedback, songsButton;
         Slider volume;
         Toggle reduceFlashing, fullscreen;
         VisualElement shown;
@@ -44,9 +47,11 @@ namespace KaijuBeatCity.Game
             OnClick(root, "songsBack", () => inSongs = false);
             OnClick(root, "settingsButton", OpenSettings);
             OnClick(root, "settingsBack", () => inSettings = false);
+            OnClick(root, "feedbackButton", OpenFeedback);
             OnClick(root, "quitButton", Application.Quit);
             panelMain = OnClick(root, "panelMain", Continue);
             OnClick(root, "panelSettings", OpenSettings);
+            panelFeedback = OnClick(root, "panelFeedback", OpenFeedback);
             OnClick(root, "panelTitle", round.ShowTitle);
 
             volume = root.Q<Slider>("volume");
@@ -99,6 +104,11 @@ namespace KaijuBeatCity.Game
                 };
                 songButtons.Add(button);
             }
+        }
+
+        static void OpenFeedback()
+        {
+            Application.OpenURL(FeedbackPage + Application.version);
         }
 
         void OpenSettings()
@@ -191,6 +201,8 @@ namespace KaijuBeatCity.Game
         {
             bool paused = round.Paused;
             rank.style.display = paused ? DisplayStyle.None : DisplayStyle.Flex;
+            // Nothing leads out of the game in the middle of a round.
+            panelFeedback.style.display = paused ? DisplayStyle.None : DisplayStyle.Flex;
             if (paused)
             {
                 heading.text = "Paused";
