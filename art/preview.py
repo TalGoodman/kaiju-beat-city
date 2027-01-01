@@ -251,9 +251,13 @@ def main():
         "in-game": ((0, 31, 19), (0, -20, 11.5), 25),
         "street": ((-5.2, 7, 2.2), (4, -30, 9), 24),
         "website": ((-10.5, -21, 5.5), (0, 0, 7.0), 30, -0.17),
+        # The city on its own, as the background of the feedback page.
+        "empty-city": ((0, 34, 15), (0, -30, 15.5), 24),
     }
     shots["commercial-break"] = shots["in-game"]
     for shot in wanted:
+        for thing in [beast, *beast.children_recursive]:
+            thing.hide_render = shot == "empty-city"
         scene.camera = camera(*shots[shot])
         scene.render.resolution_x, scene.render.resolution_y = (2400, 1200) if shot == "website" else (1920, 1080)
         scene.render.filepath = os.path.join(folder, f"{shot}-{name}.jpg")
