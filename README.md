@@ -10,14 +10,24 @@ A Windows game made in Unity. See it on
 
 ## How to start it
 
-1. Download the zip from the
+1. Download the installer, the file ending in `Setup.exe`, from the
    [latest release](https://github.com/TalGoodman/kaiju-beat-city/releases/latest).
-2. Unzip the whole folder. The game does not start from inside the zip.
-3. Double-click `KaijuBeatCity.exe`. The very first start takes longer than
+2. Double-click it and follow the steps. You don't need an administrator's
+   password.
+3. Start the game from the Start menu. The very first start takes longer than
    later ones, about 20 seconds.
 
+**To update it,** run the installer of the newer version. Your scores stay.
+
+**To remove it,** open Windows **Settings > Apps > Installed apps** and uninstall
+Kaiju Beat City. It asks whether to keep your scores and settings.
+
+**Don't want to install anything?** Download the zip from the same page. Unzip
+the whole folder, because the game does not start from inside the zip, and
+double-click `KaijuBeatCity.exe`.
+
 **Windows will probably warn you.** It says "Windows protected your PC", because
-the game is not signed with a paid certificate. If you got the zip from the link
+the game is not signed with a paid certificate. If you got the file from the link
 above, choose **More info**, then **Run anyway**. On a computer with Smart App
 Control switched on, Windows may block the game completely, and it has no button
 to allow just one program.
@@ -95,9 +105,10 @@ It leaves its own sounds out, so Womp's roars do not set Womp off.
 
 - 64-bit Windows 11. On older versions the game cannot leave its own sounds out
   of what it hears, so it plays its effects very quietly and tells you why. That
-  part was tried on Windows 11 by forcing it, not on an older Windows.
+  part was tried on Windows 11 by forcing it, not on an older Windows. The
+  installer only runs on Windows 11.
 - A graphics card. It was built and tested on an NVIDIA RTX 4060 Laptop.
-- 400 MB of free disk space. Without the zip, the game takes 300 MB.
+- 400 MB of free disk space. The game itself takes 300 MB.
 
 ## How to build it
 
@@ -105,7 +116,9 @@ It leaves its own sounds out, so Womp's roars do not set Womp off.
 2. Open the `KaijuBeatCity` folder as a project in Unity.
 3. Choose **File > Build Profiles > Windows > Build**, and build into
    `Builds\KaijuBeatCity`.
-4. To pack the zip for players, run `release\make-zip.ps1`.
+4. To pack the zip and the installer for players, get
+   [Inno Setup](https://jrsoftware.org/isinfo.php) 7 and run
+   `release\make-downloads.ps1 -InnoSetup <its folder>`.
 
 The parts below are already built and in the repo. You only need these steps to
 change them.
