@@ -22,7 +22,7 @@ Agreed with the owner on 31 December 2026.
 
 | Question | Decision | Why |
 |---|---|---|
-| Which address? | A free one from Cloudflare, ending in `workers.dev` | No yearly fee. See "Keeping a free address working" below |
+| Which address? | A free one from Cloudflare: `kaiju-beat-city.tal-goodman.workers.dev` | No yearly fee. See "Keeping a free address working" below |
 | May others reuse the code? | Not for now: no licence file | People can still read the code and play the game. More can be allowed later, but it can't really be taken back |
 | Do `build-prompt.md` and this plan stay in the public repo? | Yes | They show how the game was made. They mention the laptop's model and remarks about costs, but no addresses or passwords |
 
@@ -61,8 +61,8 @@ Actions. So version 1 explains the warning on the download page.
 
 > **My check:** open the page on your phone and your laptop, and download the game from it.
 
-Sign up with your email mask. The account's own name becomes part of the free address, so we pick a
-neutral one and not your name.
+Sign up with an email mask of its own. The middle part of the address, `tal-goodman`, belongs to the whole
+Cloudflare account, so later projects share it.
 
 **Keeping a free address working:** the address is built into every copy of the game, and it lives as
 long as the Cloudflare account and its chosen name do. So we choose the name once and don't change it.
@@ -85,9 +85,10 @@ this, and that an AI assistant helps to read the messages.
 **Against spam:** Cloudflare's free check for humans, at most 5 messages an hour from one sender and 300
 a day in all, and a length limit.
 
-**Against private details:** a clear warning above the text box. If a message seems to contain an email address
-or a phone number, the form asks the sender to take it out first. The database can't be reached from the outside, and no password is in the
-page, the game or the repo.
+The database can't be reached from the outside, and no password is in the page, the game or the repo.
+
+**Against private details:** a clear warning above the text box. If a message seems to contain an email
+address or a phone number, the form asks the sender to take it out first.
 
 **In the game:** the button on the title and results screens, never during a round. The README and the
 title's small print say that it opens your browser. This becomes version 1.1.
@@ -141,8 +142,8 @@ These are the providers' published limits on 31 December 2026. I check them agai
 ## Done means
 
 - [ ] A stranger can find the game, download it and play it, without help
-- [ ] The game still makes no network connections of its own
-- [ ] Feedback from the button reaches the list, with nothing personal stored except what people type
+- [x] The game still makes no network connections of its own
+- [x] Feedback from the button reaches the list, with nothing personal stored except what people type
 - [ ] The Site Tester can't get past the limits, read other people's messages or steer an agent
 - [ ] Nothing is built without your yes
 
