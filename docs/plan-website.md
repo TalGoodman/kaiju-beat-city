@@ -78,11 +78,12 @@ deleted after 30 days and everything else after 12 months. After sending, the pl
 link that deletes their message.
 
 The sender's internet address is not stored. To limit how often someone sends, the mailbox keeps a
-scrambled code made from it for at most a day. Cloudflare sees the address itself, as every web host
-does. The page's privacy note says all of this.
+scrambled code made from it for at most 2 hours. Cloudflare sees the address itself, as every web host
+does, and its backups keep deleted messages for up to 7 more days. The page's privacy note says all of
+this, and that an AI assistant helps to read the messages.
 
-**Against spam:** Cloudflare's free check for humans, a limit on how much one sender can send in an
-hour, and a length limit. The database can't be reached from the outside, and no password is in the
+**Against spam:** Cloudflare's free check for humans, at most 5 messages an hour from one sender and 300
+a day in all, and a length limit. The database can't be reached from the outside, and no password is in the
 page, the game or the repo.
 
 **In the game:** the button on the title and results screens, never during a round. The README and the

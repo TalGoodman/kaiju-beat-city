@@ -86,12 +86,52 @@ kbd { display: inline-grid; place-items: center; min-width: 46px; height: 46px; 
 #download ol { margin-block: 26px 18px; }
 aside { padding: clamp(22px, 3vw, 34px); border-radius: 16px; background: var(--ink); color: var(--cream); }
 
+/* The feedback page */
+.top { background: var(--night) url(pictures/womp.webp) 74% 15% / cover; position: relative; }
+.top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 18 38 / .9) 10%, rgb(7 18 38 / .6) 42%, rgb(7 18 38 / .05) 66%); }
+.top > * { position: relative; }
+.top nav a:first-child { font-weight: 800; }
+.say { padding: clamp(36px, 7vw, 96px) max(5vw, 18px, calc(50vw - 620px)) clamp(44px, 7vw, 100px); }
+.say h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1; font-weight: 850; letter-spacing: -0.028em; max-width: 11ch; }
+.say p { margin-top: 16px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.4; max-width: 30ch; }
+.letter main section { padding-block: clamp(36px, 5vw, 72px); }
+.split.form { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: start; }
+[hidden] { display: none !important; }
+#thanks, #remove { outline: none; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .ask { display: block; padding: 0; font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+.ask { margin-top: 30px; }
+.kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kinds label { position: relative; cursor: pointer; }
+.kinds input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.kinds span { display: block; height: 100%; padding: 14px 16px; border-radius: 12px; background: #fff6e4; box-shadow: inset 0 0 0 2px #c9a877; font-size: 15px; line-height: 1.35; }
+.kinds b { display: block; font-size: 19px; font-weight: 800; }
+.kinds input:checked + span { background: var(--orange); box-shadow: inset 0 0 0 3px var(--ink); }
+.kinds input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+textarea, .link input { display: block; width: 100%; padding: 14px 16px; border: 2px solid #c9a877; border-radius: 12px; background: #fff6e4; color: var(--ink); font: inherit; }
+textarea { min-height: 170px; resize: vertical; }
+textarea:focus-visible { border-radius: 12px; }
+.under { display: flex; justify-content: space-between; gap: 6px 20px; margin-top: 8px; font-size: 15px; }
+#count { flex: none; font-variant-numeric: tabular-nums; }
+#person { margin-top: 20px; max-width: 420px; }
+#trouble { margin-top: 14px; font-weight: 700; color: #8a1420; }
+#trouble:empty { display: none; }
+button.button { border: 0; font-family: inherit; cursor: pointer; }
+.cream .button { background: var(--ink); color: var(--cream); box-shadow: 0 5px 0 var(--red); }
+.cream .button:hover { background: #35202f; }
+.cream .button:disabled { opacity: .55; cursor: default; }
+#send { margin-top: 20px; min-width: 150px; }
+.sent-with { margin-top: 18px; font-size: 15px; }
+.link { display: flex; gap: 10px; margin: 16px 0 24px; }
+.link button { flex: none; min-width: 92px; border: 2px solid var(--ink); border-radius: 12px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+aside p { font-size: 16px; }
+
 footer { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; padding-block: 26px; background: var(--deep); font-size: 16px; }
 footer span { font-weight: 800; margin-right: auto; }
 footer a { padding-block: 8px; }
 
 @media (max-width: 860px) {
-  .split, .split.even, .two { grid-template-columns: minmax(0, 1fr); }
+  .split, .split.even, .split.form, .two { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #speaker { max-width: 300px; }
 }
@@ -104,5 +144,10 @@ footer a { padding-block: 8px; }
   .intro { margin-top: -19vw; padding-bottom: 44px; }
   .intro > *, .intro p { max-width: 480px; }
   .three { grid-template-columns: minmax(0, 1fr); }
+  .under { flex-direction: column; }
+  .top { background-position: 74% 0; background-size: auto 340px; background-repeat: no-repeat; }
+  .top::before { background: linear-gradient(rgb(7 18 38 / .55), rgb(7 18 38 / 0) 25%, rgb(7 18 38 / .2) 48%, var(--night) 78%); }
+  .say { padding-top: 190px; }
 }
+@media (max-width: 480px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

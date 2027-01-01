@@ -8,3 +8,5 @@
 ## Ideas after version 1
 - A website with the download and a feedback form, read by two agents. See [plan-website.md](plan-website.md).
 - A volume setting for the built-in songs.
+- An installer and uninstaller, next to the zip: a Start menu shortcut, and a clean removal of the
+  settings and scores. Windows would still show its warning, because the installer isn't signed either.

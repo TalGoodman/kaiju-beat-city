@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback for Kaiju Beat City</title>
+<meta name="description" content="Tell us what is broken, missing or great in Kaiju Beat City. No account and no email needed.">
+<meta name="theme-color" content="#071226">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="letter">
+
+<header class="top">
+  <nav aria-label="Main"><a href="/">Kaiju Beat City</a><a href="/#download">Download</a></nav>
+  <div class="say">
+    <h1>Talk to Womp</h1>
+    <p>What's broken, what's missing, or what made you smile? No account, no email.</p>
+  </div>
+</header>
+
+<main>
+<section class="cream">
+  <div class="split form">
+    <div>
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>What is it?</legend>
+          <div class="kinds">
+            <label><input type="radio" name="kind" value="problem"><span><b>Problem</b>Something is broken</span></label>
+            <label><input type="radio" name="kind" value="idea"><span><b>Idea</b>Something is missing</span></label>
+            <label><input type="radio" name="kind" value="praise"><span><b>Praise</b>Something is great</span></label>
+          </div>
+        </fieldset>
+        <label class="ask" for="text">Your message</label>
+        <textarea id="text" name="text" rows="7" maxlength="1000" aria-describedby="count hint"></textarea>
+        <div class="under"><span id="hint">Please leave out names, addresses and other personal details.</span><span id="count">0 of 1,000</span></div>
+        <div id="person"></div>
+        <p id="trouble" role="alert"></p>
+        <button class="button" id="send" type="submit">Send</button>
+        <p class="sent-with">This sends your choice, your message and the game's version: <b id="version">not known</b>.</p>
+      </form>
+
+      <div id="thanks" hidden tabindex="-1">
+        <h2>Womp heard you</h2>
+        <p>Your message has arrived. Thank you!</p>
+        <p>Changed your mind? Only this link can delete it, so keep it if you might need it:</p>
+        <div class="link"><input id="link" readonly aria-label="Link that deletes your message"><button type="button" id="copy">Copy</button></div>
+        <p><button type="button" class="button" id="again">Write another</button></p>
+      </div>
+
+      <div id="remove" hidden tabindex="-1">
+        <h2>Delete your message?</h2>
+        <p>It will be taken off the list for good.</p>
+        <p id="removed" role="status"></p>
+        <p><button type="button" class="button" id="delete">Delete it</button></p>
+      </div>
+      <noscript><p>This form needs JavaScript.</p></noscript>
+    </div>
+
+    <aside>
+      <h3>What happens to your message</h3>
+      <p>The maker of the game reads it, with help from an AI assistant. You won't get an answer, because we don't know who you are.</p>
+      <p><b>What we store:</b> your choice, your message, the game's version and the date. Spam is deleted after 30 days and everything else after 12 months. Deleted messages stay in our host's backups for up to 7 more days.</p>
+      <p><b>What we don't store:</b> your internet address. To stop floods of messages, we keep a scrambled code made from it for at most 2 hours.</p>
+      <p><b>Cloudflare</b> runs this website and the check that you're human. The check starts when you begin to fill in the form, and looks at your internet address and your browser. Here is <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">what Cloudflare does with that</a>.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Kaiju Beat City</span>
+  <a href="/#privacy">Privacy in the game</a>
+  <a href="https://github.com/TalGoodman/kaiju-beat-city">See how it's made on GitHub</a>
+</footer>
+<script src="feedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+// How Cloudflare runs the website and its mailbox. No passwords in here: see mailbox/README.md.
+{
+  "name": "kaiju-beat-city",
+  "main": "mailbox/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public/",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "kaiju-feedback", "database_id": "filled in when the database is made" }
+  ],
+  // Every hour: throws away what is too old to keep.
+  "triggers": { "crons": ["17 * * * *"] },
+  // No logs, because they can hold visitors' internet addresses.
+  "observability": { "enabled": false },
+  // Cloudflare's own test key, which lets everyone through. The real one comes with the account.
+  "vars": { "TURNSTILE_SITEKEY": "1x00000000000000000000AA" }
+}
