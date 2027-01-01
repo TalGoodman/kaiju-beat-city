@@ -30,7 +30,9 @@ Agreed with the owner on 31 December 2026.
 
 Decided on 1 January 2027: the game goes public only once the feedback button is in it. So phase 5 is
 prepared first (steps 1 to 5), then come phases 6 and 7, and then the public step. The first public
-version already has the button. Until then the download button on the website leads nowhere for others.
+version already has the button.
+
+The game went public on 1 January 2027, as version 1.1.0.
 
 ## Phase 5: Go public
 
