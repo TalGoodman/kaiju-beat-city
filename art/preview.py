@@ -57,9 +57,10 @@ def light(kind, at, target, color, power, size=8.0, shadow=True):
     lamp.rotation_euler = (Vector(target) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
 
 
-def camera(at, target, lens):
+def camera(at, target, lens, aside=0.0):
+    """Aside moves the whole picture sideways, to leave room for text next to Womp."""
     data = bpy.data.cameras.new("Camera")
-    data.lens, data.clip_end = lens, 1200
+    data.lens, data.clip_end, data.shift_x = lens, 1200, aside
     made = bpy.data.objects.new("Camera", data)
     bpy.context.scene.collection.objects.link(made)
     made.location = at
@@ -221,7 +222,7 @@ def main():
     army = [city.tank(), city.helicopter()]
     boards = [city.billboard(i) for i in range(3)]
     ads = "commercial-break" in wanted
-    street(blocks, mood, {(-2, -2): boards[0], (2, -2): boards[1], (-2, -6): boards[2]} if ads else {}, "womp-front" in wanted)
+    street(blocks, mood, {(-2, -2): boards[0], (2, -2): boards[1], (-2, -6): boards[2]} if ads else {}, "womp-front" in wanted or "website" in wanted)
     copy(army[0], (-8.0, -14, 0.1), 215, 0.8)
     copy(army[0], (8.3, -13, 0.1), 150, 0.8)
     copy(army[1], (7.5, -20, 17), 210, 0.8)
@@ -249,11 +250,12 @@ def main():
         "womp-back": ((10, 20, 14), (0, 0.8, 6.4), 36),
         "in-game": ((0, 31, 19), (0, -20, 11.5), 25),
         "street": ((-5.2, 7, 2.2), (4, -30, 9), 24),
+        "website": ((-10.5, -21, 5.5), (0, 0, 7.0), 30, -0.17),
     }
     shots["commercial-break"] = shots["in-game"]
     for shot in wanted:
-        at, target, lens = shots[shot]
-        scene.camera = camera(at, target, lens)
+        scene.camera = camera(*shots[shot])
+        scene.render.resolution_x, scene.render.resolution_y = (2400, 1200) if shot == "website" else (1920, 1080)
         scene.render.filepath = os.path.join(folder, f"{shot}-{name}.jpg")
         bpy.ops.render.render(write_still=True)
         print("SAVED", shot, name)
