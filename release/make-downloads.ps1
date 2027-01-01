@@ -1,5 +1,7 @@
-# Packs the finished Windows build into the zip that players download.
-# Build the game first, into Builds\KaijuBeatCity. Then run: release\make-zip.ps1
+# Packs the finished Windows build into what players download: the zip and the installer.
+# Build the game first, into Builds\KaijuBeatCity. Then run: release\make-downloads.ps1
+# The installer needs Inno Setup 7, by default from C:\claude-dev\tools\inno-setup.
+param([switch]$InstallerOnly, [string]$InnoSetup = 'C:\claude-dev\tools\inno-setup')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $build = "$root\Builds\KaijuBeatCity"
@@ -14,8 +16,9 @@ if (-not $inside.Contains("$version`0")) { throw "The build in $build is not ver
 $out = "$root\Builds\Download"
 $folder = "$out\Kaiju Beat City"
 $zip = "$out\KaijuBeatCity-$version-Windows.zip"
-if (Test-Path $out) { Remove-Item $out -Recurse -Force }
-New-Item -ItemType Directory $folder | Out-Null
+$installer = "$out\KaijuBeatCity-$version-Setup.exe"
+foreach ($old in $(if ($InstallerOnly) { $folder, $installer } else { $out })) { if (Test-Path $old) { Remove-Item $old -Recurse -Force } }
+New-Item -ItemType Directory $folder -Force | Out-Null
 
 # Unity puts files for finding faults into a "DontShip" folder. Players don't need them.
 Get-ChildItem $build | Where-Object { $_.Name -notlike '*DontShip*' } | Copy-Item -Destination $folder -Recurse
@@ -25,9 +28,15 @@ foreach ($paper in @(@("$PSScriptRoot\Read me first.txt", 'Read me first.txt'), 
     [IO.File]::WriteAllText("$folder\$($paper[1])", $lines, $text)
 }
 
-& "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $out 'Kaiju Beat City'
-if ($LASTEXITCODE -ne 0) { throw 'Packing the zip failed.' }
+if (-not $InstallerOnly) {
+    & "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $out 'Kaiju Beat City'
+    if ($LASTEXITCODE -ne 0) { throw 'Packing the zip failed.' }
+}
+& "$InnoSetup\ISCC.exe" /Q "/DVersion=$version" "/DFolder=$folder" "/DOut=$out" "$PSScriptRoot\installer\installer.iss"
+if ($LASTEXITCODE -ne 0) { throw 'Making the installer failed.' }
 Remove-Item $folder -Recurse -Force
 
-"{0}: {1:0} MB" -f $zip, ((Get-Item $zip).Length / 1MB)
-"SHA-256: " + (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+foreach ($file in $(if ($InstallerOnly) { $installer } else { $zip, $installer })) {
+    "{0}: {1:0} MB" -f $file, ((Get-Item $file).Length / 1MB)
+    "SHA-256: " + (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+}

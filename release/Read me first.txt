@@ -6,8 +6,12 @@ You wreck a neon city in time with whatever music your computer is playing.
 
 STARTING THE GAME
 
-1. Unzip the whole folder first. The game does not start from inside the zip.
-2. Double-click KaijuBeatCity.exe. The very first start takes about 20 seconds.
+With the installer: start Kaiju Beat City from the Start menu.
+
+With the zip: unzip the whole folder first, because the game does not start
+from inside the zip. Then double-click KaijuBeatCity.exe.
+
+The very first start takes about 20 seconds.
 
 Windows may say "Windows protected your PC". That is because this small free
 game is not signed with a paid certificate. If you got it from its page on
@@ -34,6 +38,14 @@ Start any music on your computer and choose "Play with my music", or choose
 
 FLASHING LIGHTS: the game has bright lights that move with the music. Settings
 has a "Reduce flashing" switch.
+
+
+REMOVING THE GAME
+
+With the installer: open Windows Settings > Apps > Installed apps, and uninstall
+Kaiju Beat City there. It asks whether to delete your scores and settings too.
+
+With the zip: delete the folder.
 
 
 PRIVACY
