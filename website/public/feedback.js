@@ -79,8 +79,10 @@
   $('delete').addEventListener('click', async () => {
     $('delete').disabled = true;
     const reply = await post('/api/delete', { code: location.hash.slice('#delete='.length) });
-    $('removed').textContent = reply.ok ? 'Done. Your message is deleted.' : reply.error === 'gone' ? 'There is no message for this link. It may be deleted already.' : 'That didn\'t work. Please try again.';
-    if (reply.ok || reply.error === 'gone') $('delete').hidden = true; else $('delete').disabled = false;
+    $('removed').textContent = reply.ok ? 'It\'s off the list for good.' : reply.error === 'gone' ? 'There is no message for this link. It may be deleted already.' : 'That didn\'t work. Please try again.';
+    if (!reply.ok && reply.error !== 'gone') { $('delete').disabled = false; return; }
+    $('delete').hidden = $('warning').hidden = true;
+    $('question').textContent = reply.ok ? 'Message deleted' : 'Nothing to delete';
   });
   const look = () => { if (location.hash.startsWith('#delete=')) show('remove'); };
   addEventListener('hashchange', () => location.reload());
