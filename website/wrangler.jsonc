@@ -12,7 +12,7 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "kaiju-feedback", "database_id": "filled in when the database is made" }
+    { "binding": "DB", "database_name": "kaiju-feedback", "database_id": "86e569e8-d7c5-4e40-894c-cfd3759632a3" }
   ],
   // Every hour: throws away what is too old to keep.
   "triggers": { "crons": ["17 * * * *"] },
