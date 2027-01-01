@@ -97,7 +97,7 @@ It leaves its own sounds out, so Womp's roars do not set Womp off.
   of what it hears, so it plays its effects very quietly and tells you why. That
   part was tried on Windows 11 by forcing it, not on an older Windows.
 - A graphics card. It was built and tested on an NVIDIA RTX 4060 Laptop.
-- 300 MB of disk space.
+- 400 MB of free disk space. Without the zip, the game takes 300 MB.
 
 ## How to build it
 

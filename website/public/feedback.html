@@ -30,7 +30,8 @@
   <div class="sign">
     <h1>Talk to Womp</h1>
     <p class="lead">What's broken, what's missing, or what made you smile? No account, no email.</p>
-    <form id="form" novalidate>
+    <noscript><p class="lead"><b>This form needs JavaScript.</b> Please switch it on for this page, then load the page again.</p></noscript>
+    <form id="form" novalidate hidden>
       <fieldset>
         <legend>What is it?</legend>
         <div class="kinds">
@@ -44,7 +45,7 @@
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 38 36H2Z" fill="#160d16" stroke="#160d16" stroke-width="3" stroke-linejoin="round"/><path d="M20 14v11" stroke="#ffc061" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="31" r="2.3" fill="#ffc061"/></svg>
         <span><b>Don't write anything private.</b> No names, emails, phone numbers or passwords.</span>
       </p>
-      <textarea id="text" name="text" rows="7" maxlength="1000" aria-describedby="careful count"></textarea>
+      <textarea id="text" name="text" rows="7" aria-describedby="careful count"></textarea>
       <span id="count">0 of 1,000</span>
       <div id="person"></div>
       <p id="trouble" role="alert"></p>
@@ -61,22 +62,23 @@
     </div>
 
     <div id="remove" hidden tabindex="-1">
-      <h2 id="question">Delete your message?</h2>
+      <h2 id="question" tabindex="-1">Delete your message?</h2>
       <p id="warning">It will be taken off the list for good.</p>
       <p id="removed" role="status"></p>
       <p><button type="button" class="button" id="delete">Delete it</button></p>
     </div>
-    <noscript><p class="lead">This form needs JavaScript.</p></noscript>
   </div>
 </div>
 
 <section class="promise">
   <h2>What happens to your message</h2>
   <div>
-    <p>The maker of the game reads it, with help from an AI assistant. You won't get an answer, because we don't know who you are.</p>
-    <p><b>What we store:</b> your choice, your message, the game's version and the date. Spam is deleted after 30 days and everything else after 12 months. Deleted messages stay in our host's backups for up to 7 more days.</p>
-    <p><b>What we don't store:</b> your internet address. To stop floods of messages, we keep a scrambled code made from it for at most 2 hours.</p>
+    <p>The maker of the game reads it, with help from Claude, an AI assistant made by Anthropic. You won't get an answer, because we don't know who you are.</p>
+    <p><b>What we store:</b> your choice, your message, the game's version and the date. What we mark as spam is deleted 30 days later, and everything else after 12 months.</p>
+    <p><b>What we don't store:</b> your internet address. To stop floods of messages, we keep scrambled codes made from it for at most 2 hours.</p>
+    <p><b>Backups:</b> our host keeps deleted messages and deleted codes for up to 7 more days.</p>
     <p><b>Cloudflare</b> runs this website and the check that you're human. The check starts when you begin to fill in the form, and looks at your internet address and your browser. Here is <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">what Cloudflare does with that</a>.</p>
+    <p><b>On your side:</b> this website sets no cookies. Until you send your message, it stays in this browser tab. Questions? Ask on <a href="https://github.com/TalGoodman/kaiju-beat-city">the game's GitHub page</a>.</p>
   </div>
 </section>
 </main>
@@ -86,6 +88,6 @@
   <a href="/#privacy">Privacy in the game</a>
   <a href="https://github.com/TalGoodman/kaiju-beat-city">See how it's made on GitHub</a>
 </footer>
-<script src="feedback.js"></script>
+<script type="module" src="feedback.js"></script>
 </body>
 </html>

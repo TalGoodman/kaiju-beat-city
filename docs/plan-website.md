@@ -79,7 +79,7 @@ link that deletes their message.
 
 The sender's internet address is not stored. To limit how often someone sends, the mailbox keeps a
 scrambled code made from it for at most 2 hours. Cloudflare sees the address itself, as every web host
-does, and its backups keep deleted messages for up to 7 more days. The page's privacy note says all of
+does, and its backups keep deleted messages and codes for up to 7 more days. The page's privacy note says all of
 this, and that an AI assistant helps to read the messages.
 
 **Against spam:** Cloudflare's free check for humans, at most 5 messages an hour from one sender and 300

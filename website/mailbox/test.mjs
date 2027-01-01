@@ -1,7 +1,8 @@
 // Tests the mailbox without Cloudflare: node --test mailbox/test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { LIMITS, clean, home } from './worker.js';
+import worker, { LIMITS, clean, senders } from './worker.js';
+import { looksPrivate } from '../public/private.js';
 import { database, settings } from './local.mjs';
 
 const SITE = 'https://game.example';
@@ -15,19 +16,21 @@ globalThis.fetch = async (url, options) => {
 
 const fresh = () => { asked = []; return settings(database()); };
 const good = { kind: 'idea', text: 'Let Womp dance', version: '1.1.0', token: 'person' };
+let codes = 0;
+const newCode = () => `code-${String(++codes).padStart(17, '0')}`;
 async function send(env, letter, { path = '/api/feedback', ip = '203.0.113.5', method = 'POST', headers = {} } = {}) {
+  if (path === '/api/feedback' && typeof letter === 'object') letter = { code: newCode(), ...letter };
   const body = typeof letter === 'string' ? letter : JSON.stringify(letter);
   const all = { Origin: SITE, 'Content-Type': 'application/json', 'Content-Length': String(Buffer.byteLength(body)), 'CF-Connecting-IP': ip, ...headers };
   for (const name of Object.keys(all)) if (all[name] === null) delete all[name];
   const reply = await worker.fetch(new Request(SITE + path, { method, headers: all, body: method === 'GET' ? undefined : body }), env);
-  return { status: reply.status, ...(await reply.json()) };
+  return { code: letter.code, status: reply.status, ...(await reply.json()) };
 }
 const rows = async (env, table = 'messages') => (await env.DB.prepare(`SELECT * FROM ${table}`).all()).results;
 
 test('stores a message, and nothing about its sender', async () => {
   const env = fresh(), reply = await send(env, good);
   assert.equal(reply.status, 201);
-  assert.match(reply.code, /^[\w-]{22}$/);
   const [row] = await rows(env);
   assert.deepEqual(Object.keys(row), ['id', 'day', 'kind', 'version', 'text', 'delete_code', 'spam_since']);
   assert.deepEqual([row.kind, row.version, row.text, row.spam_since], ['idea', '1.1.0', 'Let Womp dance', null]);
@@ -40,7 +43,8 @@ test('stores a message, and nothing about its sender', async () => {
 test('refuses wrong messages', async () => {
   const env = fresh();
   for (const wrong of [{ kind: 'spam' }, { kind: undefined }, { text: '' }, { text: '  \n ' }, { text: 'ab' }, { text: 7 }, { text: null }, { text: ['a', 'b', 'c'] },
-    { text: 'x'.repeat(LIMITS.longest + 1) }, { text: '\u200b\u202e\u2066  ' }]) {
+    { text: 'x'.repeat(LIMITS.longest + 1) }, { text: '\u200b\u202e\u2066  ' },
+    { text: '\u{1f44d}\u{1f44d}' }, { text: '\u3164\u2800\ufe0f\u{e0101}\u115f' }, { code: 'short' }, { code: 7 }, { code: 'x'.repeat(23) }]) {
     assert.equal((await send(env, { ...good, ...wrong })).status, 400, JSON.stringify(wrong).slice(0, 60));
   }
   for (const raw of ['', '{', 'null', '7', '"text"']) assert.equal((await send(env, raw)).status, 400, raw);
@@ -130,12 +134,42 @@ test('cleans the text', () => {
   assert.equal(clean('  a\r\nb\u0000c\td\n\n\n\n\ne\u202ef  '), 'a\nb c d\n\nef');
   assert.equal(clean('<script>alert(1)</script>'), '<script>alert(1)</script>', 'text stays text; pages that show it must escape it');
   assert.equal(clean('hi\u{e0041}\u{e0042}'), 'hi', 'no hidden messages');
+  assert.equal(clean('a\ufe01\u{e0120}b\u200c\u200d\u2062c\ue000\u2800\u3164d\ud800'), 'abcd');
+  assert.equal(clean('a  b\u00a0\u2003c \n\t d'), 'a b c\nd', 'nothing hides in the spaces');
+  for (const text of ['\u2764\ufe0f', '1\ufe0f\u20e3', '\u{1f469}\u{1f3fd}\u200d\u{1f680}', '\u{1f3f3}\ufe0f\u200d\u{1f308}', '\u{1f1ee}\u{1f1f1}', '\u05e9\u05dc\u05d5\u05dd, \u0645\u0631\u062d\u0628\u0627!']) assert.equal(clean(text), text);
+  assert.equal(clean('\u{1f44d}\ufe0f\ufe0f\u200d\u200d'), '\u{1f44d}\ufe0f');
 });
 
 test('sees one home as one sender', () => {
-  assert.equal(home('203.0.113.5'), '203.0.113.5');
-  assert.equal(home('2001:db8:1:2:aaaa::1'), '2001:db8:1:2');
-  assert.equal(home('2001:0DB8:0001:0002:ffff:1:2:3'), '2001:db8:1:2');
-  assert.equal(home('2001:db8::5'), '2001:db8:0:0');
-  assert.equal(home('::1'), '0:0:0:0');
+  const names = address => senders(address).map(([name]) => name);
+  assert.deepEqual(names('203.0.113.5'), ['203.0.113.5']);
+  assert.deepEqual(names('2001:db8:1:1234:aaaa::1'), ['2001:db8:1:12xx', '2001:db8:1']);
+  assert.deepEqual(names('2001:0DB8:0001:12ff:ffff:1:2:3'), ['2001:db8:1:12xx', '2001:db8:1']);
+  assert.deepEqual(names('2001:db8::5'), ['2001:db8:0:0xx', '2001:db8:0']);
+  assert.deepEqual(names('::1'), ['0:0:0:0xx', '0:0:0']);
+});
+
+test('limits one home with many addresses', async () => {
+  const env = fresh(), count = async make => { let n = 0; for (let i = 0; i < 20; i++) if ((await send(env, good, { ip: make(i) })).status === 201) n++; return n; };
+  assert.equal(await count(i => `2001:db8:1:12${i + 10}::1`), LIMITS.perHour, 'many addresses of one home');
+  assert.equal(await count(i => `2001:db8:1:${i + 20}00::1`), LIMITS.perBlock - LIMITS.perHour, 'and the whole block');
+  assert.equal(await count(i => `2001:db8:2:${i}::1`), LIMITS.perHour, 'another home can still send');
+  assert.ok(LIMITS.perBlock * 24 < LIMITS.perDay, 'one home alone never fills the day');
+  assert.ok((await rows(env, 'senders')).every(row => row.at % 600 === 0), 'no exact time of sending');
+});
+
+test('takes back what may have arrived', async () => {
+  const env = fresh(), code = newCode();
+  await send(env, { ...good, code });
+  assert.equal((await send(env, { ...good, code })).status, 500, 'the same code never stores a second message');
+  assert.equal((await send(env, { code }, { path: '/api/delete' })).status, 200);
+  assert.equal((await send(env, good)).status, 201);
+  assert.equal((await rows(env)).length, 1);
+});
+
+test('notices private details, and lets problem reports through', () => {
+  for (const text of ['write me at a.b@mail.example', 'me(at)example.com', 'me [at] example.com', 'call 054-123 4567', '054 - 123 - 4567', '054\u2013123\u20134567', '+972 54 1234567', '(02) 1234-5678',
+    '555.123.4567', '01.23.45.67.89', '12.34.56.78', '9123 4567', '91234567', '\u0660\u0665\u0664\u0661\u0662\u0663\u0664\u0665\u0666\u0667', '054\u200b1234567', 'Windows 10.0.26100.4652, call 0541234567']) assert.ok(looksPrivate(text), text);
+  for (const text of ['my score was 1204500 at 128 BPM', 'version 1.1.0, Windows 11 24H2, 1920x1080', 'GTX 1060, 16 GB, 60 fps, 2027-01-01', 'Windows 10.0.26100.4652.', 'driver 32.0.15.6094', 'build 26100.4652',
+    '2027-01-01 14:30', '01/02/2027 at 14:30', '120 130 140 bpm', 'I scored 1,234,567 and then 2,345,678', 'look @ the moon']) assert.ok(!looksPrivate(text), text);
 });
