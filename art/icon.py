@@ -29,14 +29,14 @@ def light(at, target, color, power, size):
     lamp.rotation_euler = (Vector(target) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
 
 
-def face(path):
-    """Womp on its own, with nothing behind it."""
+def studio(width, height):
+    """An empty scene with nothing behind it, so that what is in it can be cut out."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"
     scene.eevee.taa_render_samples = 128
     scene.eevee.use_raytracing = True
-    scene.render.resolution_x = scene.render.resolution_y = SIZE
+    scene.render.resolution_x, scene.render.resolution_y = width, height
     scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
@@ -45,6 +45,11 @@ def face(path):
     scene.world = bpy.data.worlds.new("Night")
     scene.world.color = linear("1F3A66")[:3]
     GLOW["NeonPink"] = ("FF5A6E", 2.2)
+    return scene
+
+
+def face(path):
+    scene = studio(SIZE, SIZE)
     womp.build()
 
     middle = (0, -1.5, 10.4)
@@ -107,4 +112,5 @@ def main():
     print("SAVED", target)
 
 
-main()
+if __name__ == "__main__":
+    main()
