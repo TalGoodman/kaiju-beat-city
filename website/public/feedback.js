@@ -8,7 +8,7 @@
     kind: 'Please choose Problem, Idea or Praise first.',
     text: 'Please write a few words, 1,000 characters at most.',
     private: 'Is there an email address or a phone number in your message? Please take it out. If it\'s something else, press Send again.',
-    wait: 'One moment, the check that you\'re human isn\'t finished. Then press Send again.',
+    wait: 'The check that you\'re human isn\'t finished. If there\'s a box to tick above, tick it. Then press Send again.',
     check: 'The check that you\'re human couldn\'t start. An ad blocker may be stopping it.',
     person: 'The check that you\'re human didn\'t work. Please try once more.',
     often: 'You\'ve sent several messages already. Please wait an hour.',

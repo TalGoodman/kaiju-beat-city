@@ -18,6 +18,6 @@
   "triggers": { "crons": ["17 * * * *"] },
   // No logs, because they can hold visitors' internet addresses.
   "observability": { "enabled": false },
-  // Cloudflare's own test key, which lets everyone through. The real one comes with the account.
-  "vars": { "TURNSTILE_SITEKEY": "1x00000000000000000000AA" }
+  // The public key of the check for humans. Its secret partner is stored only at Cloudflare.
+  "vars": { "TURNSTILE_SITEKEY": "0x4AAAAAAHL8bIgYMkiKCLXV" }
 }
