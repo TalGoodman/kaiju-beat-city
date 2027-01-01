@@ -37,3 +37,7 @@ mono_crash.*
 
 # Python cache from the Blender scripts
 __pycache__/
+
+# Temporary files of the tool that puts the website online
+.wrangler/
+.dev.vars
